@@ -7,15 +7,14 @@ import fnmatch
 
 
 class ImportedModules:
-    def __init__(self, filePath):
-        self.FilePath = filePath
+    def __init__(self, FilePath):
+        self.FilePath = FilePath
         self.Script = ""
         self.tree = ""
         self.ImportedModules_3rd = set()
         self.ImportedMethods_pkg = []
         self.LocalMethods = set()
-        
-        
+    
     def ReadScript(self):
         with open(self.FilePath, "r") as file:
             self.Script = file.read()

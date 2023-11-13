@@ -6,19 +6,23 @@ import os
 import fnmatch
 
 
-testFile = '/Users/muyeedahmed/Desktop/Gitcode/ForkedLibrary/scikit-learn/sklearn/cluster/_spectral.py'
+# testFile = '/Users/muyeedahmed/Desktop/Gitcode/ForkedLibrary/scikit-learn/sklearn/cluster/_spectral.py'
+testFile = 'TestScript/File.py'
 
+# from ImportedModules import ImportedModules
 
-from ImportedModules import ImportedModules
+# IMod = ImportedModules(testFile)
 
-IMod = ImportedModules(testFile)
+# imported_modules = IMod.getImportedMethods()
 
-imported_modules = IMod.getImportedMethods()
+# for im in imported_modules:
+#     print(im)
 
-for im in imported_modules:
-    print(im)
+from AddTrace import ModifyLibraryFile
 
+MLF = ModifyLibraryFile(testFile)
 
+MLF.CreateNewFileWithDecorator()
 
 
 

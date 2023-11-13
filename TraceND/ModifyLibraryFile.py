@@ -1,0 +1,152 @@
+import os
+import ast
+import shutil
+import pandas as pd
+
+class ModifyLibraryFile:
+    def __init__(self, FilePath):
+        self.FilePath = FilePath
+        self.OriginalCodeTemporaryPath = self.FilePath[:-3]+"_Original.py"
+        self.OutputFilePath = self.FilePath[:-3]+"_Output.py"
+        
+        self.VariableDF = pd.DataFrame()
+        
+        
+    # def fit(self):
+        '''Read File And Create Tree'''
+        with open(self.FilePath, 'r') as file:
+            self.code = file.read()
+        self.tree = ast.parse(self.code)
+        
+        
+
+        ''' Save Original Source Code '''
+        if os.path.exists(self.OriginalCodeTemporaryPath) == 0:            
+            shutil.copy(self.FilePath, self.OriginalCodeTemporaryPath)
+        
+        self.NewFile = open(self.OutputFilePath, 'w')
+        
+        if not os.path.exists("VariableValues/"):
+            os.makedirs("VariableValues")
+        if not os.path.exists("TraceOutput/"):
+            os.makedirs("TraceOutput")
+            
+    def reset(self):
+        os.remove(self.FilePath)
+        os.rename(self.OriginalCodeTemporaryPath, self.FilePath)
+        os.system('rm -rf VariableValues/*')
+        
+    def init_decorator(self):
+        '''
+        First run: Add decorator to save variables
+        '''
+        self.NewFile.write("import pickle\n")
+        self.NewFile.write("import os\n")
+        self.NewFile.write("import numpy\n")
+        
+        self.NewFile.write("def record_variable():\n")
+        self.NewFile.write("    def inner(f):\n")
+        self.NewFile.write("        def init(*args, **kwargs):\n")
+        self.NewFile.write("            saveFileName = 'VariableValues/'+args[2]+'_'+args[1]+'_'+str(args[3])+'.pkl'\n")
+        self.NewFile.write("            output = open(saveFileName, 'ab')\n")
+        self.NewFile.write("            pickle.dump(args[0], output)\n")
+        self.NewFile.write("            output.close()\n")
+        self.NewFile.write("        return init\n")
+        self.NewFile.write("    return inner\n")
+        self.NewFile.write("@record_variable()\n")
+        self.NewFile.write("def _store_variable(v, vn, f, k):\n")
+        self.NewFile.write("    pass\n")
+             
+        '''
+        Second run: Compare variables with run1
+        '''
+        
+        self.NewFile.write("def second_run_compare(variable, variableName, functionName, lineCount):\n")
+        self.NewFile.write("    filePath = f'VariableValues/{functionName}_{variableName}_{lineCount}.pkl'\n")
+        self.NewFile.write("    iterationFilePath = f'VariableValues/{functionName}_{variableName}_{lineCount}.txt'\n")
+        self.NewFile.write("    sameValue = 1\n")
+        self.NewFile.write("    if os.path.exists(filePath):\n")
+        self.NewFile.write("        iteration = 1\n")
+        self.NewFile.write("        if os.path.exists(iterationFilePath):\n")
+        self.NewFile.write("            with open(iterationFilePath) as f:\n")
+        self.NewFile.write("                line = f.readline().rstrip()\n")
+        self.NewFile.write("                iteration = int(line)+1\n")
+        self.NewFile.write("            iterationFile = open(iterationFilePath, 'w')\n")
+        self.NewFile.write("            iterationFile.write(str(iteration))\n")
+        self.NewFile.write("            iterationFile.close()\n")
+        self.NewFile.write("        else:\n")
+        self.NewFile.write("            iterationFile = open(iterationFilePath, 'w')\n")
+        self.NewFile.write("            iterationFile.write('1')\n")
+        self.NewFile.write("            iterationFile.close()\n")
+        self.NewFile.write("        with open(filePath, 'rb') as f:\n")
+        self.NewFile.write("            for i in range(iteration):\n")
+        self.NewFile.write("                try:\n")
+        self.NewFile.write("                    _old_variable = pickle.load(f)\n")
+        self.NewFile.write("                except EOFError:\n")
+        self.NewFile.write("                    print(f'During Run 1, variable {variableName} in line {lineCount} changed {iteration-1} times. But in Run 2 it changed more than that')\n")    
+        self.NewFile.write("                    break\n")
+        self.NewFile.write("        if type(variable) is not numpy.ndarray:\n")
+        self.NewFile.write("            if _old_variable != variable:\n")
+        self.NewFile.write("                sameValue = 0\n")
+        self.NewFile.write("                print(f'Difference at line {lineCount} and variable {variableName}')\n")
+        self.NewFile.write("        else:\n")
+        self.NewFile.write("            if (_old_variable == variable).all() == False:\n")
+        self.NewFile.write("                sameValue = 0\n")
+        self.NewFile.write("                print(f'Difference at line {lineCount} and variable {variableName}')\n")
+        self.NewFile.write("        trace = open('TraceOutput/Trace.csv', 'a')\n")
+        self.NewFile.write("        trace.write(f\"{str(variableName)},{str(functionName)},{str(lineCount)},{str(iteration)},{str(sameValue)}\\n\")\n")
+        self.NewFile.write("        trace.close()\n")
+        
+    def add_decorator(self, spaces, functionName, variableName, lineCount):
+        self.NewFile.write(f"#<SecondRun>{spaces}second_run_compare({variableName}, '{variableName}', '{functionName}', {lineCount})\n") 
+        self.NewFile.write(f"{spaces}_store_variable({variableName}, '{variableName}', '{functionName}', {lineCount}) #<FirstRun>\n")
+
+
+    def GetVariableNamesAndLineNumber(self):
+        var_dict = []
+        # function_name = None
+        for node in ast.walk(self.tree):
+            # if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            #     function_name = node.name
+            #     print("FuntionName: ", function_name)
+                
+            if isinstance(node, ast.Assign):
+                for target in node.targets:
+                    if isinstance(target, ast.Name):
+                        var_dict.append({"LineNumber":node.lineno, "VariableName": target.id})
+                    else:
+                        variable_names = [target.id for target in node.targets[0].elts if isinstance(target, ast.Name)]
+                        for v in variable_names:
+                            var_dict.append({"LineNumber":node.lineno, "VariableName": v})
+                            # var_dict.append({"LineNumber":node.lineno, "VariableName": v, "Class_Def":function_name})
+        self.VariableDF = pd.DataFrame(var_dict)
+        
+        
+    def CreateNewFileWithDecorator(self):
+        self.GetVariableNamesAndLineNumber()
+        
+        self.init_decorator()
+        
+        '''Read Source File'''
+        OrginalFile = open(self.OriginalCodeTemporaryPath, 'r')
+        OrginalFileLines = OrginalFile.readlines()
+        OFLines = iter(OrginalFileLines)
+        
+        lineCount = 0
+        for line in OFLines:
+            self.NewFile.write(line)
+            lineCount+=1
+            filtered_df = self.VariableDF[self.VariableDF["LineNumber"] == lineCount]
+            if filtered_df.shape[0] > 0:
+                num_spaces = len(line) - len(line.lstrip(' '))
+                spaces = ' ' * num_spaces
+                for index, row in filtered_df.iterrows():
+                    self.add_decorator(spaces, "Global", row["VariableName"], row["LineNumber"])    
+        
+        os.remove(self.FilePath)
+        os.rename(self.OutputFilePath, self.FilePath)
+        
+
+        
+        
+        
