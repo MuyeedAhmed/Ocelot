@@ -13,7 +13,7 @@ def EditBeforeRun1(libFile):
     imported_modules = im.getImportedMethods()
     
     mlf = ModifyLibraryFile(FilePath=libFile)
-    mlf.CreateNewFileWithDecorator()
+    mlf.fit()
     
 def EditBeforeRun2(libFile):
     newFilePath = libFile[:-3]+'New.py'

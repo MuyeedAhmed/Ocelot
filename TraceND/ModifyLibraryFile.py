@@ -11,21 +11,6 @@ class ModifyLibraryFile:
         
         self.VariableDF = pd.DataFrame()
         
-        
-    # def fit(self):
-        '''Read File And Create Tree'''
-        with open(self.FilePath, 'r') as file:
-            self.code = file.read()
-        self.tree = ast.parse(self.code)
-        
-        
-
-        ''' Save Original Source Code '''
-        if os.path.exists(self.OriginalCodeTemporaryPath) == 0:            
-            shutil.copy(self.FilePath, self.OriginalCodeTemporaryPath)
-        
-        self.NewFile = open(self.OutputFilePath, 'w')
-        
         if not os.path.exists("VariableValues/"):
             os.makedirs("VariableValues")
         if not os.path.exists("TraceOutput/"):
@@ -114,6 +99,20 @@ class ModifyLibraryFile:
                 for target in node.targets:
                     if isinstance(target, ast.Name):
                         var_dict.append({"LineNumber":node.end_lineno, "VariableName": target.id})
+                    elif isinstance(target, ast.Attribute) and isinstance(target.value, ast.Name) and target.value.id == 'self':
+                        s = f'self.{target.attr}'
+                        var_dict.append({"LineNumber":node.end_lineno, "VariableName": s})
+                    
+                    
+                    elif isinstance(target, ast.Subscript):
+                        # e[:, it % convergence_iter] = E
+                        if isinstance(target.value, ast.Name):
+                            var_dict.append({"LineNumber":node.end_lineno, "VariableName": target.value.id})
+                        # S.flat[:: (n_samples + 1)] = preference
+                        elif isinstance(target.value.value, ast.Name):
+                            var_dict.append({"LineNumber":node.end_lineno, "VariableName": target.value.value.id})
+
+                    # a, b = 5, 7
                     else:
                         try:
                             variable_names = [target.id for target in node.targets[0].elts if isinstance(target, ast.Name)]
@@ -121,14 +120,14 @@ class ModifyLibraryFile:
                                 var_dict.append({"LineNumber":node.end_lineno, "VariableName": v})
                                 # var_dict.append({"LineNumber":node.lineno, "VariableName": v, "Class_Def":function_name})
                         except:
+                            print("Error in ", node.lineno)
                             pass
-                            # print("Error in ", node.lineno)
-            if isinstance(node, ast.AugAssign):
+            elif isinstance(node, ast.AugAssign):
                 if isinstance(node.target, ast.Name):
                     var_dict.append({"LineNumber":node.end_lineno, "VariableName": node.target.id})
-        
+            
+            
         self.VariableDF = pd.DataFrame(var_dict)
-        
         # print(self.VariableDF)
         
     def CreateNewFileWithDecorator(self):
@@ -150,8 +149,23 @@ class ModifyLibraryFile:
                 num_spaces = len(line) - len(line.lstrip(' '))
                 spaces = ' ' * num_spaces
                 for index, row in filtered_df.iterrows():
-                    self.add_decorator(spaces, "Global", row["VariableName"], row["LineNumber"])    
+                    self.add_decorator(spaces, "Global", row["VariableName"], row["LineNumber"])
+
+                
+    
+    def fit(self):
+        ''' Save Original Source Code '''
+        if os.path.exists(self.OriginalCodeTemporaryPath) == 0:            
+            shutil.copy(self.FilePath, self.OriginalCodeTemporaryPath)
+            
+        '''Read File And Create Tree'''
+        with open(self.FilePath, 'r') as file:
+            self.code = file.read()
+        self.tree = ast.parse(self.code)
         
+        self.NewFile = open(self.OutputFilePath, 'w')
+        
+        self.CreateNewFileWithDecorator()
         os.remove(self.FilePath)
         os.rename(self.OutputFilePath, self.FilePath)
         

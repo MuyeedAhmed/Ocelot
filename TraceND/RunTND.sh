@@ -18,10 +18,6 @@ else
 fi
 
 
-
-
-
-
 python3 "$ModifyFile" $input_arg "R1"
 
 python3 "$RunFile" "$input_arg"
@@ -31,4 +27,3 @@ python3 "$ModifyFile" $input_arg "R2"
 python3 "$RunFile" "$input_arg"
 
 python3 "$ModifyFile" $input_arg "Reset"
-
