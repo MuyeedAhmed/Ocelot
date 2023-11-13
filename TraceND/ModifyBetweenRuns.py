@@ -1,0 +1,66 @@
+import sys
+import os
+
+
+
+from ImportedModules import ImportedModules
+from ModifyLibraryFile import ModifyLibraryFile
+
+
+
+def EditBeforeRun1(libFile):
+    im = ImportedModules(FilePath=libFile)
+    imported_modules = im.getImportedMethods()
+    
+    mlf = ModifyLibraryFile(FilePath=libFile)
+    mlf.CreateNewFileWithDecorator()
+    
+def EditBeforeRun2(libFile):
+    newFilePath = libFile[:-3]+'New.py'
+
+    file1 = open(libFile, 'r')
+    Lines = file1.readlines()
+    
+    newFile = open(newFilePath, 'w')
+
+    for line in Lines:
+        line = line.replace('#<SecondRun>', '')
+        if '#<FirstRun>' not in line:
+            newFile.write(line)
+    os.remove(libFile)
+    os.rename(newFilePath, libFile)
+
+def Reset(libFile):
+    mlf = ModifyLibraryFile(FilePath=libFile)
+    mlf.reset()
+
+if __name__ == "__main__":
+    libFile = ""
+    args = sys.argv
+    if os.path.exists(args[1]):
+        libFile = args[1]
+    else:
+        if args[1] == "AP":
+            libFile = "/Users/muyeedahmed/Desktop/Gitcode/ForkedLibrary/scikit-learn/sklearn/cluster/_affinity_propagation.py"
+        elif args[1] == "SC":
+            libFile = "/Users/muyeedahmed/Desktop/Gitcode/ForkedLibrary/scikit-learn/sklearn/cluster/_spectral.py"
+            
+    if libFile == "":
+        print("Invalid source code directory")
+        sys.exit()
+        
+    if args[2] == "R1":
+        EditBeforeRun1(libFile)
+    elif args[2] == "R2":
+        EditBeforeRun2(libFile)
+    elif args[2] == "Reset":
+        Reset(libFile)
+    
+        
+    
+    
+    
+
+
+
+
