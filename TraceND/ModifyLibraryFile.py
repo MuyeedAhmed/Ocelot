@@ -113,14 +113,23 @@ class ModifyLibraryFile:
             if isinstance(node, ast.Assign):
                 for target in node.targets:
                     if isinstance(target, ast.Name):
-                        var_dict.append({"LineNumber":node.lineno, "VariableName": target.id})
+                        var_dict.append({"LineNumber":node.end_lineno, "VariableName": target.id})
                     else:
-                        variable_names = [target.id for target in node.targets[0].elts if isinstance(target, ast.Name)]
-                        for v in variable_names:
-                            var_dict.append({"LineNumber":node.lineno, "VariableName": v})
-                            # var_dict.append({"LineNumber":node.lineno, "VariableName": v, "Class_Def":function_name})
+                        try:
+                            variable_names = [target.id for target in node.targets[0].elts if isinstance(target, ast.Name)]
+                            for v in variable_names:
+                                var_dict.append({"LineNumber":node.end_lineno, "VariableName": v})
+                                # var_dict.append({"LineNumber":node.lineno, "VariableName": v, "Class_Def":function_name})
+                        except:
+                            pass
+                            # print("Error in ", node.lineno)
+            if isinstance(node, ast.AugAssign):
+                if isinstance(node.target, ast.Name):
+                    var_dict.append({"LineNumber":node.end_lineno, "VariableName": node.target.id})
+        
         self.VariableDF = pd.DataFrame(var_dict)
         
+        # print(self.VariableDF)
         
     def CreateNewFileWithDecorator(self):
         self.GetVariableNamesAndLineNumber()

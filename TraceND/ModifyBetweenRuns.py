@@ -33,6 +33,8 @@ def EditBeforeRun2(libFile):
 def Reset(libFile):
     mlf = ModifyLibraryFile(FilePath=libFile)
     mlf.reset()
+    
+    os.rename("TraceOutput/Trace.csv",  "TraceOutput/Trace_"+libFile.split("/")[-1].split(".")[0]+".csv")
 
 if __name__ == "__main__":
     libFile = ""

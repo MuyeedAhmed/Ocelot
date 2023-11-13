@@ -1,26 +1,34 @@
 #!/bin/bash
 
-# Define the paths to your Python scripts
-script1="ModifyBetweenRuns.py"
+ModifyFile="ModifyBetweenRuns.py"
+RunFile="RunAlgo.py"
+
+if [ -z "$1" ]; then
+    echo "Usage: $0 <argument>"
+    exit 1
+fi
+
+input_arg="$1"
 
 
-# Define the arguments for each script
-args="../TestScript/File.py 0"
+if [ -e "$input_arg" ]; then
+    RunFile=$input_arg
+else
+    RunFile="RunAlgo.py"
+fi
 
 
-# Run the first Python script with arguments
-echo "Running $script1 with arguments: $args"
-python3 "$script1" $args
 
-python3 ../TestScript/File.py
 
-# Run the second Python script with arguments
-echo "Running $script2 with arguments: $args"
-python3 "$script1" $args
 
-echo "Running final"
-python3 ../TestScript/File.py
 
-echo "Resetting path"
-python3 "$script1" $args""
+python3 "$ModifyFile" $input_arg "R1"
+
+python3 "$RunFile" "$input_arg"
+
+python3 "$ModifyFile" $input_arg "R2"
+
+python3 "$RunFile" "$input_arg"
+
+python3 "$ModifyFile" $input_arg "Reset"
 
