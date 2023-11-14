@@ -46,7 +46,11 @@ if __name__ == "__main__":
             libFile = "/Users/muyeedahmed/Desktop/Gitcode/ForkedLibrary/scikit-learn/sklearn/cluster/_affinity_propagation.py"
         elif args[1] == "SC":
             libFile = "/Users/muyeedahmed/Desktop/Gitcode/ForkedLibrary/scikit-learn/sklearn/cluster/_spectral.py"
-            
+        elif args[1] == "KM":
+            libFile = "/Users/muyeedahmed/Desktop/Gitcode/ForkedLibrary/scikit-learn/sklearn/cluster/_kmeans.py"
+        elif args[1] == "GM":
+            libFile = "/Users/muyeedahmed/Desktop/Gitcode/ForkedLibrary/scikit-learn/sklearn/mixture/_base.py"
+        
     if libFile == "":
         print("Invalid source code directory")
         sys.exit()

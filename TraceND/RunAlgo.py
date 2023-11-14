@@ -4,6 +4,8 @@ import pandas as pd
 
 from sklearn.cluster import AffinityPropagation
 from sklearn.cluster import SpectralClustering
+from sklearn.cluster import KMeans
+from sklearn.mixture import GaussianMixture
 
 
 if __name__ == "__main__":
@@ -15,5 +17,9 @@ if __name__ == "__main__":
         clustering = AffinityPropagation().fit(X)
     elif args[1] == "SC":
         clustering = SpectralClustering().fit(X)
+    elif args[1] == "KM":
+        clustering = KMeans().fit(X)
+    elif args[1] == "GM":
+        clustering = GaussianMixture().fit(X)
     
 
