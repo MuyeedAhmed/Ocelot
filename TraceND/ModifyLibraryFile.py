@@ -93,7 +93,7 @@ class ModifyLibraryFile:
         self.NewFile.write("                    sameValue = 0\n")
         self.NewFile.write("                    print(f'Difference at line {lineCount} and variable {variableName}')\n")
         self.NewFile.write("        trace = open('TraceOutput/Trace.csv', 'a')\n")
-        self.NewFile.write("        trace.write(f\"{str(variableName)},{str(functionName)},{str(lineCount)},{str(iteration)},{str(sameValue)}\\n\")\n")
+        self.NewFile.write("        trace.write(f\"{str(variableName)},{str(os.path.basename(__file__))},{str(lineCount)},{str(iteration)},{str(sameValue)}\\n\")\n")
         self.NewFile.write("        trace.close()\n")
         
     def add_decorator(self, spaces, functionName, variableName, lineCount):

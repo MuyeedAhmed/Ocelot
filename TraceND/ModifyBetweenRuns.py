@@ -1,6 +1,6 @@
 import sys
 import os
-
+import pandas as pd
 
 
 from ImportedModules import ImportedModules
@@ -11,10 +11,20 @@ from ModifyLibraryFile import ModifyLibraryFile
 def EditBeforeRun1(libFile):
     im = ImportedModules(FilePath=libFile)
     imported_modules = im.getImportedMethods()
-    
+    imported_modules = pd.DataFrame(imported_modules)
+    imported_modules_path = list(set(imported_modules["Path"].to_numpy()))
+    imported_modules_path.remove("")
+    print(imported_modules_path)
     mlf = ModifyLibraryFile(FilePath=libFile)
     mlf.fit()
     
+    for p in imported_modules_path:
+        try:
+            mlf = ModifyLibraryFile(FilePath=p)
+            mlf.fit()
+        except:
+            print("Error in", p)
+            
 def EditBeforeRun2(libFile):
     newFilePath = libFile[:-3]+'New.py'
 
@@ -29,11 +39,45 @@ def EditBeforeRun2(libFile):
             newFile.write(line)
     os.remove(libFile)
     os.rename(newFilePath, libFile)
+    
+    im = ImportedModules(FilePath=libFile)
+    imported_modules = im.getImportedMethods()
+    imported_modules = pd.DataFrame(imported_modules)
+    imported_modules_path = list(set(imported_modules["Path"].to_numpy()))
+    imported_modules_path.remove("")
 
+    for p in imported_modules_path:
+        newFilePath = p[:-3]+'New.py'
+
+        file1 = open(p, 'r')
+        Lines = file1.readlines()
+        
+        newFile = open(newFilePath, 'w')
+
+        for line in Lines:
+            line = line.replace('#<SecondRun>', '')
+            if '#<FirstRun>' not in line:
+                newFile.write(line)
+        os.remove(p)
+        os.rename(newFilePath, p)
+    
+    
 def Reset(libFile):
     mlf = ModifyLibraryFile(FilePath=libFile)
     mlf.reset()
     
+    im = ImportedModules(FilePath=libFile)
+    imported_modules = im.getImportedMethods()
+    imported_modules = pd.DataFrame(imported_modules)
+    imported_modules_path = list(set(imported_modules["Path"].to_numpy()))
+    imported_modules_path.remove("")
+    
+    for p in imported_modules_path:
+        try:
+            mlf = ModifyLibraryFile(FilePath=p)
+            mlf.reset()
+        except:
+            print("Error in", p)
     os.rename("TraceOutput/Trace.csv",  "TraceOutput/Trace_"+libFile.split("/")[-1].split(".")[0]+".csv")
 
 if __name__ == "__main__":
