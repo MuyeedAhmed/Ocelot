@@ -72,7 +72,6 @@ class ModifyLibraryFile:
         self.NewFile.write("                    break\n")
         self.NewFile.write("        if type(variable) is not numpy.ndarray:\n")
         self.NewFile.write("            try:\n")
-        
         self.NewFile.write("                if _old_variable != variable:\n")
         self.NewFile.write("                    sameValue = 0\n")
         self.NewFile.write("                    print(f'Difference at line {lineCount} and variable {variableName}')\n")
@@ -83,9 +82,7 @@ class ModifyLibraryFile:
         self.NewFile.write("                        if not e1 != e2:\n")
         self.NewFile.write("                            sameValue = 0\n")
         self.NewFile.write("                            print(f'Difference at line {lineCount} and variable {variableName}')\n")
-        self.NewFile.write("                            break\n")
-        # self.NewFile.write("                else:\n")
-        # self.NewFile.write("                    print(\"Error\")\n")        
+        self.NewFile.write("                            break\n")      
         self.NewFile.write("        else:\n")
         self.NewFile.write("            try:\n")
         self.NewFile.write("                if (_old_variable == variable).all() == False:\n")
