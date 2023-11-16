@@ -91,8 +91,6 @@ class ModifyLibraryFile:
         self.NewFile.write("                        sameValue = 2\n")
         self.NewFile.write("                        print(f\"Failed to compare {variableName}, with type {type(variable)}\")\n")
         self.NewFile.write("                        print(\"I tried again and failed\")\n")
-        
-        
         self.NewFile.write("            else:\n")
         self.NewFile.write("                try:\n")
         self.NewFile.write("                    if _old_variable != variable:\n")
@@ -112,7 +110,6 @@ class ModifyLibraryFile:
         self.NewFile.write("        trace = open('TraceOutput/Trace.csv', 'a')\n")
         self.NewFile.write("        trace.write(f\"{str(variableName)},{str(os.path.basename(__file__))},{str(lineCount)},{str(iteration)},{str(sameValue)}\\n\")\n")
         self.NewFile.write("        trace.close()\n")
-        
         
         self.NewFile.write("def recursive_dict_compare(dict1, dict2):\n")
         self.NewFile.write("    for key in dict1.keys():\n")
@@ -134,7 +131,7 @@ class ModifyLibraryFile:
 
 
     def GetVariableNamesAndLineNumber(self):
-        var_dict = []
+        var_dict = {'LineNumber': [], 'VariableName': []}
         # function_name = None
         for node in ast.walk(self.tree):
             # if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
@@ -144,35 +141,39 @@ class ModifyLibraryFile:
             if isinstance(node, ast.Assign):
                 for target in node.targets:
                     if isinstance(target, ast.Name):
-                        var_dict.append({"LineNumber":node.end_lineno, "VariableName": target.id})
+                        var_dict['LineNumber'].append(node.end_lineno)
+                        var_dict['VariableName'].append(target.id)
                     elif isinstance(target, ast.Attribute) and isinstance(target.value, ast.Name):
                         if target.value.id == 'self':
                             s = f'self.{target.attr}'
-                            var_dict.append({"LineNumber":node.end_lineno, "VariableName": s})
                         else:
                             s = f'{target.value.id}.{target.attr}'
-                            var_dict.append({"LineNumber":node.end_lineno, "VariableName": s})
+                        var_dict['LineNumber'].append(node.end_lineno)
+                        var_dict['VariableName'].append(s)
                     elif isinstance(target, ast.Subscript):
                         # e[:, it % convergence_iter] = E
                         if isinstance(target.value, ast.Name):
-                            var_dict.append({"LineNumber":node.end_lineno, "VariableName": target.value.id})
+                            var_dict['LineNumber'].append(node.end_lineno)
+                            var_dict['VariableName'].append(target.value.id)
                         # S.flat[:: (n_samples + 1)] = preference
                         elif isinstance(target.value.value, ast.Name):
-                            var_dict.append({"LineNumber":node.end_lineno, "VariableName": target.value.value.id})
+                            var_dict['LineNumber'].append(node.end_lineno)
+                            var_dict['VariableName'].append(target.value.value.id)
 
                     # a, b = 5, 7
                     else:
                         try:
                             variable_names = [target.id for target in node.targets[0].elts if isinstance(target, ast.Name)]
                             for v in variable_names:
-                                var_dict.append({"LineNumber":node.end_lineno, "VariableName": v})
-                                # var_dict.append({"LineNumber":node.lineno, "VariableName": v, "Class_Def":function_name})
+                                var_dict['LineNumber'].append(node.end_lineno)
+                                var_dict['VariableName'].append(v)
                         except:
                             print("Error in ", node.lineno, self.FilePath)
                             pass
             elif isinstance(node, ast.AugAssign):
                 if isinstance(node.target, ast.Name):
-                    var_dict.append({"LineNumber":node.end_lineno, "VariableName": node.target.id})
+                    var_dict['LineNumber'].append(node.end_lineno)
+                    var_dict['VariableName'].append(node.target.id)
             
             
         self.VariableDF = pd.DataFrame(var_dict)

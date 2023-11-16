@@ -18,11 +18,11 @@ def EditBeforeRun1(libFile):
     mlf.fit()
     
     for p in imported_modules_path:
-        try:
-            mlf = ModifyLibraryFile(FilePath=p)
-            mlf.fit()
-        except:
-            print("Error in", p)
+        # try:
+        mlf = ModifyLibraryFile(FilePath=p)
+        mlf.fit()
+        # except:
+        #     print("Error in", p)
             
 def EditBeforeRun2(libFile):
     newFilePath = libFile[:-3]+'New.py'
