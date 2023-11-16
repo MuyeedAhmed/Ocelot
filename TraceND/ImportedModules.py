@@ -34,6 +34,8 @@ class ImportedModules:
                 for name in node.names:
                     if node.module:
                         module_path = self.findImportPath(line, name.name)
+                        if module_path == None:
+                            continue
                         row = {"LineNo": lineNumber, "Line": line, "LineNo": lineNumber, 
                                "ModuleName": node.module, "MethodName": name.name, "Path": module_path}                    
                         self.ImportedMethods_pkg.append(row)
@@ -81,7 +83,8 @@ class ImportedModules:
                                     mod_path = mod_folder+"/"+file
                                     return mod_path
             else:
-                print(imported_classOrMethod_name, "not found")
+                # print(imported_classOrMethod_name, "not found")
+                return None
         
 
                 

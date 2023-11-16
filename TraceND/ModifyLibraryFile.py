@@ -32,6 +32,8 @@ class ModifyLibraryFile:
         self.NewFile.write("def record_variable():\n")
         self.NewFile.write("    def inner(f):\n")
         self.NewFile.write("        def init(*args, **kwargs):\n")
+        self.NewFile.write("            if type(args[0]).__module__== '_thread' or type(args[0]).__module__ == 'threadpoolctl':\n")
+        self.NewFile.write("                return\n")
         self.NewFile.write("            saveFileName = 'VariableValues/'+args[2]+'_'+args[1]+'_'+str(args[3])+'.pkl'\n")
         self.NewFile.write("            output = open(saveFileName, 'ab')\n")
         self.NewFile.write("            pickle.dump(args[0], output)\n")
@@ -47,6 +49,8 @@ class ModifyLibraryFile:
         '''
         
         self.NewFile.write("def second_run_compare(variable, variableName, functionName, lineCount):\n")
+        self.NewFile.write("    if type(variable).__module__== '_thread' or type(variable).__module__ == 'threadpoolctl':\n")
+        self.NewFile.write("        return\n")
         self.NewFile.write("    filePath = f'VariableValues/{functionName}_{variableName}_{lineCount}.pkl'\n")
         self.NewFile.write("    iterationFilePath = f'VariableValues/{functionName}_{variableName}_{lineCount}.txt'\n")
         self.NewFile.write("    sameValue = 1\n")
@@ -71,30 +75,59 @@ class ModifyLibraryFile:
         self.NewFile.write("                    print(f'During Run 1, variable {variableName} in line {lineCount} changed {iteration-1} times. But in Run 2 it changed more than that')\n")    
         self.NewFile.write("                    break\n")
         self.NewFile.write("        if type(variable) is not numpy.ndarray:\n")
-        self.NewFile.write("            try:\n")
-        self.NewFile.write("                if _old_variable != variable:\n")
-        self.NewFile.write("                    sameValue = 0\n")
-        self.NewFile.write("                    print(f'Difference at line {lineCount} and variable {variableName}')\n")
-        self.NewFile.write("            except:\n")
-        self.NewFile.write("                print(type(variable))\n")
-        self.NewFile.write("                if type(variable) is tuple:\n")
-        self.NewFile.write("                    for e1, e2 in zip(_old_variable, variable):\n")
-        self.NewFile.write("                        if not e1 != e2:\n")
+        self.NewFile.write("            if type(variable) is tuple:\n")
+        self.NewFile.write("                for e1, e2 in zip(_old_variable, variable):\n")
+        self.NewFile.write("                    if not e1 != e2:\n")
+        self.NewFile.write("                        sameValue = 0\n")
+        # self.NewFile.write("                        print(f'Difference at line {lineCount} and variable {variableName}')\n")
+        self.NewFile.write("                        break\n")
+        self.NewFile.write("            elif isinstance(variable, dict):\n")
+        self.NewFile.write("                try:\n")
+        self.NewFile.write("                    if _old_variable != variable:\n")
+        self.NewFile.write("                        sameValue = 0\n")
+        # self.NewFile.write("                        print(f'Difference at line {lineCount} and variable {variableName}')\n")
+        self.NewFile.write("                except:\n")
+        self.NewFile.write("                    try:\n")
+        self.NewFile.write("                        if recursive_dict_compare(_old_variable, variable) == False:\n")
         self.NewFile.write("                            sameValue = 0\n")
-        self.NewFile.write("                            print(f'Difference at line {lineCount} and variable {variableName}')\n")
-        self.NewFile.write("                            break\n")      
+        # self.NewFile.write("                            print(f'Difference at line {lineCount} and variable {variableName}')\n")
+        self.NewFile.write("                    except:\n")
+        self.NewFile.write("                        sameValue = 2\n")
+        self.NewFile.write("                        print(f\"Failed to compare {variableName}, with type {type(variable)}\")\n")
+        self.NewFile.write("                        print(\"I tried again and failed\")\n")
+        self.NewFile.write("            else:\n")
+        self.NewFile.write("                try:\n")
+        self.NewFile.write("                    if _old_variable != variable:\n")
+        self.NewFile.write("                        sameValue = 0\n")
+        # self.NewFile.write("                        print(f'Difference at line {lineCount} and variable {variableName}')\n")
+        self.NewFile.write("                except:\n")
+        self.NewFile.write("                    print(type(variable))\n")
         self.NewFile.write("        else:\n")
         self.NewFile.write("            try:\n")
         self.NewFile.write("                if (_old_variable == variable).all() == False:\n")
         self.NewFile.write("                    sameValue = 0\n")
-        self.NewFile.write("                    print(f'Difference at line {lineCount} and variable {variableName}')\n")
+        # self.NewFile.write("                    print(f'Difference at line {lineCount} and variable {variableName}')\n")
         self.NewFile.write("            except:\n")
         self.NewFile.write("                if _old_variable == variable == False:\n")
         self.NewFile.write("                    sameValue = 0\n")
-        self.NewFile.write("                    print(f'Difference at line {lineCount} and variable {variableName}')\n")
+        # self.NewFile.write("                    print(f'Difference at line {lineCount} and variable {variableName}')\n")
         self.NewFile.write("        trace = open('TraceOutput/Trace.csv', 'a')\n")
-        self.NewFile.write("        trace.write(f\"{str(variableName)},{str(functionName)},{str(lineCount)},{str(iteration)},{str(sameValue)}\\n\")\n")
+        self.NewFile.write("        trace.write(f\"{str(variableName)},{str(os.path.basename(__file__))},{str(lineCount)},{str(iteration)},{str(sameValue)}\\n\")\n")
         self.NewFile.write("        trace.close()\n")
+        
+        self.NewFile.write("def recursive_dict_compare(dict1, dict2):\n")
+        self.NewFile.write("    for key in dict1.keys():\n")
+        self.NewFile.write("        if isinstance(dict1[key], dict):\n")
+        self.NewFile.write("            if not recursive_dict_compare(dict1[key], dict2[key]):\n")
+        self.NewFile.write("                return False\n")
+        self.NewFile.write("        elif isinstance(dict1[key], numpy.ndarray) and isinstance(dict2[key], numpy.ndarray):\n")
+        self.NewFile.write("            if not numpy.array_equal(dict1[key], dict2[key]):\n")
+        self.NewFile.write("                return False\n")
+        self.NewFile.write("        else:\n")
+        self.NewFile.write("            if dict1[key] != dict2[key]:\n")
+        self.NewFile.write("                return False\n")
+        self.NewFile.write("    return True\n")
+                
         
     def add_decorator(self, spaces, functionName, variableName, lineCount):
         self.NewFile.write(f"#<SecondRun>{spaces}second_run_compare({variableName}, '{variableName}', '{functionName}', {lineCount})\n") 
@@ -102,7 +135,7 @@ class ModifyLibraryFile:
 
 
     def GetVariableNamesAndLineNumber(self):
-        var_dict = []
+        var_dict = {'LineNumber': [], 'VariableName': []}
         # function_name = None
         for node in ast.walk(self.tree):
             # if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
@@ -112,33 +145,39 @@ class ModifyLibraryFile:
             if isinstance(node, ast.Assign):
                 for target in node.targets:
                     if isinstance(target, ast.Name):
-                        var_dict.append({"LineNumber":node.end_lineno, "VariableName": target.id})
-                    elif isinstance(target, ast.Attribute) and isinstance(target.value, ast.Name) and target.value.id == 'self':
-                        s = f'self.{target.attr}'
-                        var_dict.append({"LineNumber":node.end_lineno, "VariableName": s})
-                    
-                    
+                        var_dict['LineNumber'].append(node.end_lineno)
+                        var_dict['VariableName'].append(target.id)
+                    elif isinstance(target, ast.Attribute) and isinstance(target.value, ast.Name):
+                        if target.value.id == 'self':
+                            s = f'self.{target.attr}'
+                        else:
+                            s = f'{target.value.id}.{target.attr}'
+                        var_dict['LineNumber'].append(node.end_lineno)
+                        var_dict['VariableName'].append(s)
                     elif isinstance(target, ast.Subscript):
                         # e[:, it % convergence_iter] = E
                         if isinstance(target.value, ast.Name):
-                            var_dict.append({"LineNumber":node.end_lineno, "VariableName": target.value.id})
+                            var_dict['LineNumber'].append(node.end_lineno)
+                            var_dict['VariableName'].append(target.value.id)
                         # S.flat[:: (n_samples + 1)] = preference
                         elif isinstance(target.value.value, ast.Name):
-                            var_dict.append({"LineNumber":node.end_lineno, "VariableName": target.value.value.id})
+                            var_dict['LineNumber'].append(node.end_lineno)
+                            var_dict['VariableName'].append(target.value.value.id)
 
                     # a, b = 5, 7
                     else:
                         try:
                             variable_names = [target.id for target in node.targets[0].elts if isinstance(target, ast.Name)]
                             for v in variable_names:
-                                var_dict.append({"LineNumber":node.end_lineno, "VariableName": v})
-                                # var_dict.append({"LineNumber":node.lineno, "VariableName": v, "Class_Def":function_name})
+                                var_dict['LineNumber'].append(node.end_lineno)
+                                var_dict['VariableName'].append(v)
                         except:
-                            print("Error in ", node.lineno)
+                            print("Error in ", node.lineno, self.FilePath)
                             pass
             elif isinstance(node, ast.AugAssign):
                 if isinstance(node.target, ast.Name):
-                    var_dict.append({"LineNumber":node.end_lineno, "VariableName": node.target.id})
+                    var_dict['LineNumber'].append(node.end_lineno)
+                    var_dict['VariableName'].append(node.target.id)
             
             
         self.VariableDF = pd.DataFrame(var_dict)
@@ -169,7 +208,7 @@ class ModifyLibraryFile:
     
     def fit(self):
         ''' Save Original Source Code '''
-        if os.path.exists(self.OriginalCodeTemporaryPath) == 0:            
+        if os.path.exists(self.OriginalCodeTemporaryPath) == 0:
             shutil.copy(self.FilePath, self.OriginalCodeTemporaryPath)
             
         '''Read File And Create Tree'''
@@ -180,6 +219,7 @@ class ModifyLibraryFile:
         self.NewFile = open(self.OutputFilePath, 'w')
         
         self.CreateNewFileWithDecorator()
+        
         os.remove(self.FilePath)
         os.rename(self.OutputFilePath, self.FilePath)
         
