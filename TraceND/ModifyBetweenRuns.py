@@ -14,7 +14,6 @@ def EditBeforeRun1(libFile):
     imported_modules = pd.DataFrame(imported_modules)
     imported_modules_path = list(set(imported_modules["Path"].to_numpy()))
     imported_modules_path.remove("")
-    print(imported_modules_path)
     mlf = ModifyLibraryFile(FilePath=libFile)
     mlf.fit()
     
@@ -40,7 +39,7 @@ def EditBeforeRun2(libFile):
     os.remove(libFile)
     os.rename(newFilePath, libFile)
     
-    im = ImportedModules(FilePath=libFile)
+    im = ImportedModules(FilePath=libFile[:-3]+"_Original.py")
     imported_modules = im.getImportedMethods()
     imported_modules = pd.DataFrame(imported_modules)
     imported_modules_path = list(set(imported_modules["Path"].to_numpy()))
@@ -73,11 +72,11 @@ def Reset(libFile):
     imported_modules_path.remove("")
     
     for p in imported_modules_path:
-        try:
-            mlf = ModifyLibraryFile(FilePath=p)
-            mlf.reset()
-        except:
-            print("Error in", p)
+        # try:
+        mlf = ModifyLibraryFile(FilePath=p)
+        mlf.reset()
+        # except:
+        #     print("Error in", p)
     os.rename("TraceOutput/Trace.csv",  "TraceOutput/Trace_"+libFile.split("/")[-1].split(".")[0]+".csv")
 
 if __name__ == "__main__":
