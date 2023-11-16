@@ -15,7 +15,6 @@ def EditBeforeRun1(libFile):
     imported_modules_path = list(set(imported_modules["Path"].to_numpy()))
     imported_modules_path.remove("")
     
-    print("huehue", imported_modules_path)
     mlf = ModifyLibraryFile(FilePath=libFile)
     mlf.fit()
     

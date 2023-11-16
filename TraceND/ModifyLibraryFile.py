@@ -32,7 +32,7 @@ class ModifyLibraryFile:
         self.NewFile.write("def record_variable():\n")
         self.NewFile.write("    def inner(f):\n")
         self.NewFile.write("        def init(*args, **kwargs):\n")
-        self.NewFile.write("            if type(args[0]).__module__== '_thread':\n")
+        self.NewFile.write("            if type(args[0]).__module__== '_thread' or type(args[0]).__module__ == 'threadpoolctl':\n")
         self.NewFile.write("                return\n")
         self.NewFile.write("            saveFileName = 'VariableValues/'+args[2]+'_'+args[1]+'_'+str(args[3])+'.pkl'\n")
         self.NewFile.write("            output = open(saveFileName, 'ab')\n")
@@ -49,7 +49,7 @@ class ModifyLibraryFile:
         '''
         
         self.NewFile.write("def second_run_compare(variable, variableName, functionName, lineCount):\n")
-        self.NewFile.write("    if type(variable).__module__== '_thread':\n")
+        self.NewFile.write("    if type(variable).__module__== '_thread' or type(variable).__module__ == 'threadpoolctl':\n")
         self.NewFile.write("        return\n")
         self.NewFile.write("    filePath = f'VariableValues/{functionName}_{variableName}_{lineCount}.pkl'\n")
         self.NewFile.write("    iterationFilePath = f'VariableValues/{functionName}_{variableName}_{lineCount}.txt'\n")
