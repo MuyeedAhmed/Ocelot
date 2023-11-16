@@ -44,7 +44,9 @@ def EditBeforeRun2(libFile):
     imported_modules = pd.DataFrame(imported_modules)
     imported_modules_path = list(set(imported_modules["Path"].to_numpy()))
     imported_modules_path.remove("")
+    imported_modules_path = [s.replace("_Original","") for s in imported_modules_path]
 
+    
     for p in imported_modules_path:
         newFilePath = p[:-3]+'New.py'
 
@@ -70,6 +72,7 @@ def Reset(libFile):
     imported_modules = pd.DataFrame(imported_modules)
     imported_modules_path = list(set(imported_modules["Path"].to_numpy()))
     imported_modules_path.remove("")
+    imported_modules_path = [s.replace("_Original","") for s in imported_modules_path]
     
     for p in imported_modules_path:
         # try:
