@@ -14,6 +14,8 @@ def EditBeforeRun1(libFile):
     imported_modules = pd.DataFrame(imported_modules)
     imported_modules_path = list(set(imported_modules["Path"].to_numpy()))
     imported_modules_path.remove("")
+    
+    print("huehue", imported_modules_path)
     mlf = ModifyLibraryFile(FilePath=libFile)
     mlf.fit()
     
@@ -42,10 +44,10 @@ def EditBeforeRun2(libFile):
     im = ImportedModules(FilePath=libFile[:-3]+"_Original.py")
     imported_modules = im.getImportedMethods()
     imported_modules = pd.DataFrame(imported_modules)
-    imported_modules_path = list(set(imported_modules["Path"].to_numpy()))
-    imported_modules_path.remove("")
+    imported_modules_path = imported_modules["Path"].to_numpy().tolist()
     imported_modules_path = [s.replace("_Original","") for s in imported_modules_path]
-
+    imported_modules_path = list(set(imported_modules_path))
+    imported_modules_path.remove("")
     
     for p in imported_modules_path:
         newFilePath = p[:-3]+'New.py'
@@ -66,13 +68,13 @@ def EditBeforeRun2(libFile):
 def Reset(libFile):
     mlf = ModifyLibraryFile(FilePath=libFile)
     mlf.reset()
-    
     im = ImportedModules(FilePath=libFile)
     imported_modules = im.getImportedMethods()
     imported_modules = pd.DataFrame(imported_modules)
-    imported_modules_path = list(set(imported_modules["Path"].to_numpy()))
-    imported_modules_path.remove("")
+    imported_modules_path = imported_modules["Path"].to_numpy().tolist()
     imported_modules_path = [s.replace("_Original","") for s in imported_modules_path]
+    imported_modules_path = list(set(imported_modules_path))
+    imported_modules_path.remove("")
     
     for p in imported_modules_path:
         # try:

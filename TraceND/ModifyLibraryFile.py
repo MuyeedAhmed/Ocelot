@@ -32,6 +32,8 @@ class ModifyLibraryFile:
         self.NewFile.write("def record_variable():\n")
         self.NewFile.write("    def inner(f):\n")
         self.NewFile.write("        def init(*args, **kwargs):\n")
+        self.NewFile.write("            if type(args[0]).__module__== '_thread':\n")
+        self.NewFile.write("                return\n")
         self.NewFile.write("            saveFileName = 'VariableValues/'+args[2]+'_'+args[1]+'_'+str(args[3])+'.pkl'\n")
         self.NewFile.write("            output = open(saveFileName, 'ab')\n")
         self.NewFile.write("            pickle.dump(args[0], output)\n")
@@ -47,6 +49,8 @@ class ModifyLibraryFile:
         '''
         
         self.NewFile.write("def second_run_compare(variable, variableName, functionName, lineCount):\n")
+        self.NewFile.write("    if type(variable).__module__== '_thread':\n")
+        self.NewFile.write("        return\n")
         self.NewFile.write("    filePath = f'VariableValues/{functionName}_{variableName}_{lineCount}.pkl'\n")
         self.NewFile.write("    iterationFilePath = f'VariableValues/{functionName}_{variableName}_{lineCount}.txt'\n")
         self.NewFile.write("    sameValue = 1\n")
@@ -204,7 +208,7 @@ class ModifyLibraryFile:
     
     def fit(self):
         ''' Save Original Source Code '''
-        if os.path.exists(self.OriginalCodeTemporaryPath) == 0:            
+        if os.path.exists(self.OriginalCodeTemporaryPath) == 0:
             shutil.copy(self.FilePath, self.OriginalCodeTemporaryPath)
             
         '''Read File And Create Tree'''
@@ -215,6 +219,7 @@ class ModifyLibraryFile:
         self.NewFile = open(self.OutputFilePath, 'w')
         
         self.CreateNewFileWithDecorator()
+        
         os.remove(self.FilePath)
         os.rename(self.OutputFilePath, self.FilePath)
         

@@ -27,4 +27,3 @@ python3 "$ModifyFile" $input_arg "R2"
 python3 "$RunFile" "$input_arg"
 
 python3 "$ModifyFile" $input_arg "Reset"
-#https://www.youtube.com/watch?v=LLxhCPWfBhg
