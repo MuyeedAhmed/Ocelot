@@ -23,3 +23,24 @@ if __name__ == "__main__":
 
 # pyan DDG_Test.py --dot > dependencies.dot
 # dot -Tpng dependencies.dot -o dependencies.png
+
+
+import sys
+import linecache
+
+def trace_func(frame, event, arg):
+    if event == 'line':
+        filename = frame.f_code.co_filename
+        line_number = frame.f_lineno
+        line_content = linecache.getline(filename, line_number).strip()
+        print(f"Executing line {line_number} in file {filename}: {line_content}")
+
+    return trace_func
+
+# Enable tracing
+sys.settrace(trace_func)
+
+# Your code here
+
+# Disable tracing when done
+sys.settrace(None)
