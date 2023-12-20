@@ -29,7 +29,6 @@ def parse_svg(svg_file):
             continue
         
         if 'node' in g_class:
-            print(title_content)
             graph.add_node(title_content, title=title_content, text=text_contents, g_content=g_contents)
     
         elif 'edge' in g_class:
@@ -43,10 +42,14 @@ def parse_svg(svg_file):
             
                 # Add the edge if matching nodes are found
                 if source_candidates and target_candidates:
-                    graph.add_edge(source_candidates[0], target_candidates[0], title=title_content)
+                    graph.add_edge(source_candidates[0], target_candidates[0], title=title_content, text_contents=text_contents)
+                    
+                    if "calls" in text_contents:
+                    #     print(f"Edge {source_candidates[0]} calls {target_candidates[0]} with text_contents: {text_contents}")
+                    #     # Print the text content of the target node
+                        print(f"Target Node {target_candidates[0]} text content: {graph.nodes[target_candidates[0]]['text']}")
 
-    print(graph)    
-    graph_viz(graph)
+    # graph_viz(graph)
     return graph
 
 
@@ -68,13 +71,20 @@ if __name__ == "__main__":
     svg_file_path = "qsort_cfg.svg"
     graph = parse_svg(svg_file_path)
 
-    # Print nodes
-    print("Nodes:")
-    for node, data in graph.nodes(data=True):
-        print(f"Node {node}: {data}")
-        print()
-    # Print edges
-    print("\nEdges:")
-    for source, target, data in graph.edges(data=True):
-        print(f"Edge {source} -> {target}: {data}")
+    # print("Nodes:")
+    # for node, data in graph.nodes(data=True):
+    #     print(f"Node {node}: {data}")
+    #     print()
+
+    # print("\nEdges:")
+    # for source, target, data in graph.edges(data=True):
+    #     print(f"Edge {source} -> {target}: {data}")
+    print()
+    for edge_src, edge_dst, edge_attrs in graph.edges(data=True):
+        edge_label = edge_attrs.get('title', '')
+        text_contents = edge_attrs.get('text_contents', [])
+        if "calls" in text_contents:
+            # print(f"Edge {source_candidates[0]} calls {target_candidates[0]} with text_contents: {text_contents}")
+            # Print the text content of the target node
+            print(f"Target Node {edge_dst} text content: {graph.nodes[edge_dst]['text']}")
 

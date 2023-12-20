@@ -10,3 +10,4 @@ def qsort(a):
             print("k")
         else:
             print(a)
+            
