@@ -2,12 +2,12 @@ import sys
 import linecache
 import pandas as pd
 from sklearn.cluster import AffinityPropagation
+import numpy as np
 
-# Initialize a list to store the trace information as dictionaries
 trace_data = []
 
 def trace_function(frame, event, arg):
-    global trace_data  # Declare trace_data as a global variable
+    global trace_data
 
     if event == 'call' and frame.f_code.co_filename.endswith('.py'):
         filename = frame.f_code.co_filename
@@ -32,7 +32,7 @@ def main():
     sys.settrace(None)
     
     trace_df = pd.DataFrame(trace_data)
-    trace_df.to_csv("AP.csv")
+    trace_df.to_csv("Trace_Function_AP.csv")
 
 
 if __name__ == "__main__":
