@@ -18,8 +18,7 @@ def main():
     cube_result = calculate_cube(num)
     print("Cube result:", cube_result)
 
-if __name__ == "__main__":
-    main()
+
 
 # pyan DDG_Test.py --dot > dependencies.dot
 # dot -Tpng dependencies.dot -o dependencies.png
@@ -37,10 +36,11 @@ def trace_func(frame, event, arg):
 
     return trace_func
 
-# Enable tracing
 sys.settrace(trace_func)
 
-# Your code here
 
-# Disable tracing when done
+if __name__ == "__main__":
+    main()
+    
+    
 sys.settrace(None)
