@@ -1,4 +1,3 @@
-
 import ast
 import astor
 
@@ -112,7 +111,7 @@ def foo(q, r, s):
 
 # Analyze dependencies in the provided code snippet
 dependencies = analyze_dependencies(complete_source_code)
-
+print(dependencies)
 # Build a dependency graph
 dependency_graph = build_dependency_graph(dependencies)
 
