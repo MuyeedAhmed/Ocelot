@@ -11,6 +11,10 @@ from AddTaint import AddTaint
 def AddTaintToAllFiles(libFile):
     im = ImportedModules(FilePath=libFile)
     imported_modules = im.getImportedMethods()
+    if len(imported_modules) == 0:
+        mlf = AddTaint(FilePath=libFile)
+        mlf.fit()
+        return
     imported_modules = pd.DataFrame(imported_modules)
     imported_modules_path = list(set(imported_modules["Path"].to_numpy()))
     imported_modules_path.remove("")
@@ -30,8 +34,11 @@ def AddTaintToAllFiles(libFile):
 def Reset(libFile):
     mlf = AddTaint(FilePath=libFile)
     mlf.reset()
+        
     im = ImportedModules(FilePath=libFile)
     imported_modules = im.getImportedMethods()
+    if len(imported_modules) == 0:
+        return
     imported_modules = pd.DataFrame(imported_modules)
     imported_modules_path = imported_modules["Path"].to_numpy().tolist()
     imported_modules_path = [s.replace("_Original","") for s in imported_modules_path]
@@ -60,6 +67,8 @@ if __name__ == "__main__":
             libFile = "/Users/muyeedahmed/Desktop/Gitcode/Sklearn_pysa/scikit-learn/sklearn/cluster/_kmeans.py"
         elif args[1] == "GM":
             libFile = "/Users/muyeedahmed/Desktop/Gitcode/Sklearn_pysa/scikit-learn/sklearn/mixture/_base.py"
+        elif args[1] == "test":
+            libFile = "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Script_Test/File.py"
         
     if libFile == "":
         print("Invalid source code directory")
