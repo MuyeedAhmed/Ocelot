@@ -11,20 +11,23 @@ from AddTaint import AddTaint
 def AddTaintToAllFiles(libFile):
     im = ImportedModules(FilePath=libFile)
     imported_modules = im.getImportedMethods()
+    
+    NDTraceFilePath = "../TraceND/TraceOutput/Trace_"+libFile.split("/")[-1].split(".")[0]+".csv"
+
     if len(imported_modules) == 0:
-        mlf = AddTaint(FilePath=libFile)
+        mlf = AddTaint(FilePath=libFile, ndTrace=NDTraceFilePath)
         mlf.fit()
         return
     imported_modules = pd.DataFrame(imported_modules)
     imported_modules_path = list(set(imported_modules["Path"].to_numpy()))
     imported_modules_path.remove("")
     
-    mlf = AddTaint(FilePath=libFile)
+    mlf = AddTaint(FilePath=libFile, ndTrace=NDTraceFilePath)
     mlf.fit()
     
     for p in imported_modules_path:
         # try:
-        mlf = AddTaint(FilePath=p)
+        mlf = AddTaint(FilePath=p, ndTrace=NDTraceFilePath)
         mlf.fit()
         # except:
         #     print("Error in", p)
@@ -60,7 +63,7 @@ if __name__ == "__main__":
         libFile = args[1]
     else:
         if args[1] == "AP":
-            libFile = "/Users/muyeedahmed/Desktop/Gitcode/Sklearn_pysa/scikit-learn/sklearn/cluster/_affinity_propagation.py"
+            libFile = "/Users/muyeedahmed/Desktop/Gitcode/ForkedLibrary/scikit-learn/sklearn/cluster/_affinity_propagation.py"
         elif args[1] == "SC":
             libFile = "/Users/muyeedahmed/Desktop/Gitcode/Sklearn_pysa/scikit-learn/sklearn/cluster/_spectral.py"
         elif args[1] == "KM":

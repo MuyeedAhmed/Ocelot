@@ -4,11 +4,14 @@ import shutil
 import pandas as pd
 
 class AddTaint:
-    def __init__(self, FilePath):
+    def __init__(self, FilePath, ndTrace = ""):
         self.FilePath = FilePath
         self.OriginalCodeTemporaryPath = self.FilePath[:-3]+"_Original.py"
         self.OutputFilePath = self.FilePath[:-3]+"_Output.py"
-        
+        self.NDTrace = pd.DataFrame([])
+        if os.path.exists(ndTrace):
+            self.NDTrace = pd.read_csv(ndTrace, header=None)
+            self.NDTrace.columns = ["VariableName", "FileName", "LineNo", "Iteration", "ND"]
         self.VariableDF = pd.DataFrame()
             
     def reset(self):
@@ -188,7 +191,15 @@ class AddTaint:
                 num_spaces = len(line) - len(line.lstrip(' '))
                 spaces = ' ' * num_spaces
                 for index, row in filtered_df.iterrows():
-                    self.add_taint(spaces, "Global", row["VariableName"], row["LineNumber"])
+                    libFileName = self.FilePath.split("/")[-1]
+                    nd = self.NDTrace[(self.NDTrace["VariableName"] == row["VariableName"]) & (self.NDTrace["FileName"] == libFileName) & (self.NDTrace["LineNo"] == row["LineNumber"])]
+                    if nd.empty == 0:
+                        # print(row["VariableName"], libFileName, row["LineNumber"])
+                        if nd['ND'].iloc[-1] == 0: # Check the last value of the iteration
+                            self.add_taint(spaces, "Global", row["VariableName"], row["LineNumber"])
+                    # else:
+                    #     print(row["VariableName"], libFileName, row["LineNumber"])
+                        
 
                 
     
