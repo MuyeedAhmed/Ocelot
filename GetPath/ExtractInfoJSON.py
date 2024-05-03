@@ -1,0 +1,122 @@
+import json
+
+
+def extract_issue_details(taint_output_path):
+    sink = []
+    source = []
+    with open(taint_output_path, 'r') as file:
+        for line in file:
+            try:
+                entry = json.loads(line)
+                if entry.get("kind") == "issue":
+                    issue_data = entry["data"]
+                    
+                    callable_sink = issue_data["callable"]
+                    sink_line = issue_data["line"]
+                    sink_start = issue_data["start"]
+                    sink_end = issue_data["end"]
+                    sink_filepath = issue_data["filename"]
+
+                    sink.append({
+                        "callable": callable_sink,
+                        "line": sink_line,
+                        "start": sink_start,
+                        "end": sink_end,
+                        "filepath": sink_filepath
+                    })
+
+                    if "traces" in issue_data:
+                        for trace in issue_data["traces"]:
+                            if trace["name"] == "forward":
+                                source_info = trace["roots"][0]["call"]
+                                callable_source = source_info["resolves_to"][0]
+                                source_filepath = source_info["position"]["filename"]
+                                source_line = source_info["position"]["line"]
+                                source_line_start = source_info["position"]["start"]
+                                source_line_end = source_info["position"]["end"]
+
+                    source.append({
+                        "callable": callable_source,
+                        "line": source_line,
+                        "start": source_line_start,
+                        "end": source_line_end,
+                        "filepath": source_filepath
+                    })          
+                                
+                    # tito_positions = issue_data.get("tito_positions", []) 
+                    
+                    # source_line = None
+                    # if "traces" in issue_data:
+                    #     for trace in issue_data["traces"]:
+                    #         for root in trace.get("roots", []):
+                    #             if "tito_positions" in root:
+                    #                 tito_positions = root["tito_positions"]
+                    #             if "origin" in root:
+                    #                 source_line = root["origin"]["line"]
+                    #                 break
+                    #         if source_line:
+                    #             break
+
+                    
+                    break 
+            except json.JSONDecodeError as e:
+                print(f"Error decoding JSON: {e}")
+                continue
+
+    return source, sink
+
+
+def extract_model_details(file_path, callable):
+    results = []
+    with open(file_path, 'r') as file:
+        for line in file:
+            try:
+                entry = json.loads(line)
+                if "data" not in entry:
+                    continue
+                if entry.get("kind") == "model":
+                    data = entry["data"]
+                    callable_info = data["callable"]
+                    if callable_info == callable:
+                        titos = data['tito']
+                        for tito in titos:
+                            port = tito['port']
+                            tito_positions = tito["tito_positions"]
+                            for tito_pos in tito_positions:
+                                line = tito_pos["line"]
+                                start = tito_pos["start"]
+                                end = tito_pos["end"]
+
+
+                    
+                    sink_line = data["line"]
+                    
+                    
+                    tito_positions = issue_data.get("tito_positions", []) 
+                    
+                    source_line = None
+                    if "traces" in issue_data:
+                        for trace in issue_data["traces"]:
+                            for root in trace.get("roots", []):
+                                if "tito_positions" in root:
+                                    tito_positions = root["tito_positions"] 
+                                if "origin" in root:
+                                    source_line = root["origin"]["line"]
+                                    break
+                            if source_line:
+                                break
+
+                    results.append({
+                        "callable": callable_info,
+                        "sink_line": sink_line,
+                        "source_line": source_line,
+                        "tito_positions": tito_positions
+                    })
+                    break 
+            except json.JSONDecodeError as e:
+                print(f"Error decoding JSON: {e}")
+                continue
+
+    return results
+
+
