@@ -1,9 +1,10 @@
 import ast
 import json
 import os
+import shutil
 
 
-from ExtractInfoJSON import extract_issue_details, extract_model_details
+from ExtractInfoJSON import extract_issue_details
 from FilterJSON import filterJ
 from GetFunctionDef import TypeAwareCallVisitor
 
@@ -51,30 +52,83 @@ class SourceToSink:
             if os.path.exists(FunctionCallPath+'.py'):
                 FunctionCallPath = FunctionCallPath
                 break
-        functionName = Path.replace(FunctionCallPath, "")
+        class_function_name = Path.replace(FunctionCallPath, "")
 
-        return FunctionCallPath+".py", functionName
+        return FunctionCallPath+".py", class_function_name
 
-    
+    def CreateNewCodeFile(self, code_file_path):
+        directory, filename = os.path.split(code_file_path)
+        name, ext = os.path.splitext(filename)
+        new_filename = f"{name}_ndtrace{ext}"
+        new_filepath = os.path.join(directory, new_filename)
+        if os.path.exists(new_filepath):
+            # print("File already exists.")
+            return new_filepath
+        else:
+            shutil.copyfile(code_file_path, new_filepath)
+        return new_filepath
+
+    def ExtractModelDetails_EditSourceCode(self, code_file_path, callable):
+        new_code_file_path = self.CreateNewCodeFile(code_file_path)
+        with open(new_code_file_path, 'r') as file:
+            code_lines = file.readlines()
+
+        with open(self.taint_output_path, 'r') as file:
+            for json_line in file:
+                entry = json.loads(json_line)
+                if "data" not in entry:
+                    continue
+                if entry.get("kind") == "model":
+                    data = entry["data"]
+                    callable_info = data["callable"]
+                    if callable_info == callable:
+                        titos = data['tito']
+                        for tito in titos:
+                            port = tito['port']
+                            taint = tito['taint']
+                            tito_positions = taint[0]["tito_positions"]
+                            for tito_pos in tito_positions:
+                                line = tito_pos["line"]-1
+                                start = tito_pos["start"]
+                                end = tito_pos["end"]
+
+                                code_line = code_lines[line]
+                                variable_string = code_line[start:end]
+                                comment_taint = f" # {port}: {variable_string}"
+                                if comment_taint not in code_lines[line]:
+                                    code_lines[line] = code_line.rstrip('\n') + comment_taint + '\n'
+                            
+        with open(new_code_file_path, 'w') as file:
+            file.writelines(code_lines)
+            
+
 
 
 
     def ExtractJSON(self):
-        source, sink = extract_issue_details(self.taint_output_path)
-        
-        source_callable =source[0]["callable"]
-        print(source_callable)
+        source, sink = extract_issue_details(self.taint_output_path)        
+        source_callable = source[0]["callable"]
+        source_filepath, source_class_function = self.getFunctionCallPath(source_callable)
         FunctionCalls = self.getFunctionCalls(source_callable)
-        print(FunctionCalls)
-        for fc in FunctionCalls:
-            fc_path = self.getFunctionCallPath(fc)
-            # titos = extract_model_details(fc)
-            print(fc)
-        
-        # print("Source", source)
-        # print()
-        # print("Sink", sink)
+        self.ExtractModelDetails_EditSourceCode(source_filepath, source_callable)
+        self.EditCalledFunctions(FunctionCalls)
 
+    def EditCalledFunctions(self, FunctionCalls_callables):
+        for f_callable in FunctionCalls_callables:
+            fc_path, class_function_name = self.getFunctionCallPath(f_callable)
+            class_function_name_split = class_function_name.split("/")
+            if len(class_function_name_split)==2:
+                class_name = "Global"
+                function_name = class_function_name_split[1]
+            elif len(class_function_name_split)==3:
+                class_name = class_function_name_split[1]
+                function_name = class_function_name_split[2]
+            else:
+                print("Error: Callable class and function count missmatch. Callable:", f_callable)
+            self.ExtractModelDetails_EditSourceCode(fc_path, f_callable)
+            
+            FunctionCalls = self.getFunctionCalls(f_callable)
+            self.EditCalledFunctions(FunctionCalls)
 
 
 
