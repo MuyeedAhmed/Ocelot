@@ -107,9 +107,12 @@ class SourceToSink:
 
     def ExtractJSON(self):
         source, sink = extract_issue_details(self.taint_output_path)        
+        # print(source, sink)
         source_callable = source[0]["callable"]
         source_filepath, source_class_function = self.getFunctionCallPath(source_callable)
         FunctionCalls = self.getFunctionCalls(source_callable)
+        # print("FunctionCalls")
+        # print(FunctionCalls)
         self.ExtractModelDetails_EditSourceCode(source_filepath, source_callable)
         self.EditCalledFunctions(FunctionCalls)
 
@@ -124,7 +127,7 @@ class SourceToSink:
                 class_name = class_function_name_split[1]
                 function_name = class_function_name_split[2]
             else:
-                print("Error: Callable class and function count missmatch. Callable:", f_callable)
+                print("Error: Callable:", f_callable)
             self.ExtractModelDetails_EditSourceCode(fc_path, f_callable)
             
             FunctionCalls = self.getFunctionCalls(f_callable)
