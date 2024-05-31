@@ -4,7 +4,7 @@ import os
 import shutil
 
 
-from ExtractInfoJSON import extract_issue_details
+from ExtractInfoJSON import extract_issue_details, GetTitoLines
 from FilterJSON import filterJ
 from GetFunctionDef import TypeAwareCallVisitor
 
@@ -157,12 +157,66 @@ class SourceToSink:
         self.ExtractModelDetails_EditSourceCode(source_filepath, source_callable)
         self.EditCalledFunctions(FunctionCalls)
 
+    def RecurseGetMethodSq(self, callable):
+        # print(callable)
+        filePath = self.getFunctionCallPath(callable)[0]
+        functionCalls = self.getFunctionCalls(callable)
+        tito_lines = GetTitoLines(self.taint_output_path, callable)
+        if len(tito_lines) == 0:
+            return
+        
+        # print(tito_lines)
+        # print(filePath)
+        results = self.check_line_in_function_call(filePath, tito_lines)
+        # print(results)
+        for line_number, (is_in_call, func_name, func_line) in results.items():
+            if is_in_call and func_name is not None:
+                # print(func_name)
+                for functionCall in functionCalls:
+                    functionName = functionCall.split('.')[-1]
+                    # print("\t", functionName)
+                    if func_name == functionName:
+                        print(functionCall)
+                        self.RecurseGetMethodSq(functionCall)
 
-
+               
+                
+    
+    
+    def check_line_in_function_call(self, filePath, line_numbers):
+        with open(filePath, 'r') as file:
+            code = file.read()
+        tree = ast.parse(code)
+        results = {}
+        for line_number in line_numbers:
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Call):
+                    start_line = getattr(node, 'lineno', None)
+                    end_line = getattr(node, 'end_lineno', None)
+                    if start_line and end_line and start_line <= line_number <= end_line:
+                        func_name = getattr(node.func, 'id', None) if isinstance(node.func, ast.Name) else None
+                        func_line = getattr(node.func, 'lineno', None)
+                        results[line_number] = (True, func_name, func_line)
+                        break
+            else:
+                results[line_number] = (False, None, None)
+        return results
+        
+    def GetMethodSequence(self):
+        source, sink = extract_issue_details(self.taint_output_path)
+        self.RecurseGetMethodSq(source[0]["callable"])
+        
+        
+        # print("tito_lines", tito_lines)
+        # if tito_lines is None:
+        #     print("None")
+        #     return
+        
 
 s2s = SourceToSink("sklearn", ProjectPath)
 # print(s2s.getFunctionCallPath("sklearn.cluster._affinity_propagation.AffinityPropagation.fit"))
-s2s.GetSourceToSink()
+# s2s.GetSourceToSink()
+s2s.GetMethodSequence()
 
 
     

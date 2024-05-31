@@ -1,5 +1,5 @@
 import json
-
+import sys
 
 def extract_issue_details(taint_output_path):
     sink = []
@@ -132,3 +132,58 @@ def extract_model_details(file_path, callable):
     return results
 
 
+def GetTitoLines(taint_output_path, callable):
+    # sink = []
+    # source = []
+    tito_lines = []
+    with open(taint_output_path, 'r') as file:
+        for line in file:
+            try:
+                entry = json.loads(line)
+                # print(entry)
+                if "data" not in entry:
+                    continue
+                if entry.get("kind") == "issue":
+                    data = entry["data"]
+                    callable_info = data["callable"]
+                    if callable_info != callable:
+                        continue
+                    if "traces" in data:
+                        for trace in data["traces"]:
+                            if trace["name"] == "forward":
+                                if "tito_positions" in trace["roots"][0]:
+                                    tito_positions = trace["roots"][0]["tito_positions"]
+                                    
+                                    for tito_position in tito_positions:
+                                        print("line")
+                                        line = tito_position["line"]
+                                        tito_lines.append(line)
+                                    print(tito_lines)
+                                    # return tito_lines
+                    break
+                elif  entry.get("kind") == "model":
+                    data = entry["data"]
+                    callable_info = data["callable"]
+                    if callable_info == callable:
+                        titos = data['tito']
+                        
+                        for tito in titos:
+                            port = tito['port']
+                            taint = tito['taint']
+                            if "tito_positions" not in taint[0]:
+                                continue
+                            tito_positions = taint[0]["tito_positions"]
+                            for tito_pos in tito_positions:
+                                line = tito_pos["line"]
+                                tito_lines.append(line)
+                        break 
+            except json.JSONDecodeError as e:
+                print(f"Error decoding JSON: {e}")
+                continue
+    return sorted(set(tito_lines))
+    # return source, sink
+
+# taint_output_path = "/Users/muyeedahmed/Desktop/Gitcode/Sklearn_pysa/scikit-learn/pysa-runs/taint-output.json"
+# callable = "sklearn.cluster._kmeans.KMeans.fit"
+
+# extract_function_calls(taint_output_path, callable)
