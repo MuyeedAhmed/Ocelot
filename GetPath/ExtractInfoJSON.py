@@ -28,12 +28,24 @@ def extract_issue_details(taint_output_path):
                     if "traces" in issue_data:
                         for trace in issue_data["traces"]:
                             if trace["name"] == "forward":
-                                source_info = trace["roots"][0]["call"]
-                                callable_source = source_info["resolves_to"][0]
-                                source_filepath = source_info["position"]["filename"]
-                                source_line = source_info["position"]["line"]
-                                source_line_start = source_info["position"]["start"]
-                                source_line_end = source_info["position"]["end"]
+                                if "call" in trace["roots"][0]:
+                                    source_info = trace["roots"][0]["call"]
+                                    callable_source = source_info["resolves_to"][0]
+                                    source_filepath = source_info["position"]["filename"]
+                                    source_line = source_info["position"]["line"]
+                                    source_line_start = source_info["position"]["start"]
+                                    source_line_end = source_info["position"]["end"]
+                                elif "origin" in trace["roots"][0]:
+                                    source_info = trace["roots"][0]["origin"]
+                                    callable_source = callable_sink
+                                    source_filepath = source_info["filename"]
+                                    source_line = source_info["line"]
+                                    source_line_start = source_info["start"]
+                                    source_line_end = source_info["end"]
+                                else:
+                                    print("Error in trace ExtractInfoJson.py")
+                                
+                                
 
                     source.append({
                         "callable": callable_source,

@@ -44,6 +44,7 @@ class SourceToSink:
     def getFunctionCallPath(self, FunctionCall):
         Path = self.ProjectPath + FunctionCall.replace(".", "/")
         FunctionCallPath = Path
+        Found = False
         while(True):
             PathSplit = FunctionCallPath.split('/')
             defName = PathSplit[-1]
@@ -53,9 +54,24 @@ class SourceToSink:
                 break
             if os.path.exists(FunctionCallPath+'.py'):
                 FunctionCallPath = FunctionCallPath
+                Found = True
                 break
-        class_function_name = Path.replace(FunctionCallPath, "")
+        if Found:
+            class_function_name = Path.replace(FunctionCallPath, "")
+        else:
+            FunctionCallPath = Path
+            PathSplit = FunctionCallPath.split('/')
+            defName = PathSplit[-1]
+            remaing_parts = PathSplit[:-1]
+            FunctionCallPath = '/'.join(remaing_parts) + "/__init__"
+            
+            if not os.path.exists(FunctionCallPath+".py"):
+                print("Error. File not found: ", FunctionCallPath, FunctionCall)
+                return None, None
+            # print(FunctionCallPath, defName)
+            return FunctionCallPath+".py", "/"+defName
 
+        
         return FunctionCallPath+".py", class_function_name
 
     def CreateNewCodeFile(self, code_file_path):
@@ -104,13 +120,33 @@ class SourceToSink:
                                     code_lines[line] = code_line.rstrip('\n') + comment_taint + '\n'
                             
         with open(new_code_file_path, 'w') as file:
-            file.writelines(code_lines)
+            file.writelines(code_lines)            
+
+    def EditCalledFunctions(self, FunctionCalls_callables):
+        for f_callable in FunctionCalls_callables:
+            fc_path, class_function_name = self.getFunctionCallPath(f_callable)
+            if fc_path == None:
+                continue
+            class_function_name_split = class_function_name.split("/")
+            if len(class_function_name_split)==2:
+                class_name = "Global"
+                function_name = class_function_name_split[1]
+            elif len(class_function_name_split)==3:
+                class_name = class_function_name_split[1]
+                function_name = class_function_name_split[2]
+            elif len(class_function_name_split) == 4:
+                class_name = class_function_name_split[1]
+                function_name = class_function_name_split[2]
+                nested_function_name = class_function_name_split[3]
+            else:
+                print("Error: more than 3. Callable:", f_callable, len(class_function_name_split))
+            # print(fc_path, f_callable)
+            self.ExtractModelDetails_EditSourceCode(fc_path, f_callable)
             
+            FunctionCalls = self.getFunctionCalls(f_callable)
+            self.EditCalledFunctions(FunctionCalls)
 
-
-
-
-    def ExtractJSON(self):
+    def GetSourceToSink(self):
         source, sink = extract_issue_details(self.taint_output_path)        
         print(source, sink)
         source_callable = source[0]["callable"]
@@ -121,32 +157,12 @@ class SourceToSink:
         self.ExtractModelDetails_EditSourceCode(source_filepath, source_callable)
         self.EditCalledFunctions(FunctionCalls)
 
-    def EditCalledFunctions(self, FunctionCalls_callables):
-        for f_callable in FunctionCalls_callables:
-            fc_path, class_function_name = self.getFunctionCallPath(f_callable)
-            class_function_name_split = class_function_name.split("/")
-            if len(class_function_name_split)==2:
-                class_name = "Global"
-                function_name = class_function_name_split[1]
-            elif len(class_function_name_split)==3:
-                class_name = class_function_name_split[1]
-                function_name = class_function_name_split[2]
-            else:
-                print("Error: Callable:", f_callable)
-            self.ExtractModelDetails_EditSourceCode(fc_path, f_callable)
-            
-            FunctionCalls = self.getFunctionCalls(f_callable)
-            self.EditCalledFunctions(FunctionCalls)
-
-
-
-
 
 
 
 s2s = SourceToSink("sklearn", ProjectPath)
 # print(s2s.getFunctionCallPath("sklearn.cluster._affinity_propagation.AffinityPropagation.fit"))
-s2s.ExtractJSON()
+s2s.GetSourceToSink()
 
 
     
@@ -166,7 +182,7 @@ def analyze_specific_lines(code, lines):
 
 
 def Main():
-    source, sink = ExtractJSON()
+    source, sink = GetSourceToSink()
     
     lines_of_interest = tito_lines
     lines_of_interest.append(521)
