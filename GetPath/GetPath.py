@@ -49,6 +49,8 @@ class SourceToSink:
             defName = PathSplit[-1]
             remaing_parts = PathSplit[:-1]
             FunctionCallPath = '/'.join(remaing_parts)
+            if FunctionCallPath == "":
+                break
             if os.path.exists(FunctionCallPath+'.py'):
                 FunctionCallPath = FunctionCallPath
                 break
@@ -83,9 +85,12 @@ class SourceToSink:
                     callable_info = data["callable"]
                     if callable_info == callable:
                         titos = data['tito']
+                        
                         for tito in titos:
                             port = tito['port']
                             taint = tito['taint']
+                            if "tito_positions" not in taint[0]:
+                                continue
                             tito_positions = taint[0]["tito_positions"]
                             for tito_pos in tito_positions:
                                 line = tito_pos["line"]-1
@@ -107,12 +112,12 @@ class SourceToSink:
 
     def ExtractJSON(self):
         source, sink = extract_issue_details(self.taint_output_path)        
-        # print(source, sink)
+        print(source, sink)
         source_callable = source[0]["callable"]
         source_filepath, source_class_function = self.getFunctionCallPath(source_callable)
         FunctionCalls = self.getFunctionCalls(source_callable)
-        # print("FunctionCalls")
-        # print(FunctionCalls)
+        print("FunctionCalls")
+        print(FunctionCalls)
         self.ExtractModelDetails_EditSourceCode(source_filepath, source_callable)
         self.EditCalledFunctions(FunctionCalls)
 
