@@ -215,12 +215,6 @@ class SourceToSink:
         return results
         
         
-        
-        # print("tito_lines", tito_lines)
-        # if tito_lines is None:
-        #     print("None")
-        #     return
-        
 s2s = SourceToSink("sklearn", ProjectPath)
 # s2s.GetSourceToSink()
 s2s.GetMethodSequence()
