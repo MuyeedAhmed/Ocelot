@@ -187,14 +187,37 @@ class SourceToSink:
                         self.NextMethod(functionCall, space+4)
                         break
                 if not found:
-                    # print("Error: Function not found in the dependency_graph.json.",callable, func_name, line_number)
-                    for functionCall in functionCalls:
-                        functionName = functionCall.split('.')[-1]
-                        if func_name in functionName:
-                            print(""*24, "Error: Function found through substring matching.")
-                            print(space*" ", functionCall)
-                            found=True
-                            self.NextMethod(functionCall, space+4)
+                    with open(self.call_graph_path, 'r') as file:
+                        for line in file:
+                            entry = json.loads(line)
+                            if "data" not in entry:
+                                continue
+                            data = entry["data"]
+                            calls = data["calls"]
+                            for key, value in calls.items():
+                                lines = key.split("-")
+                                if len(lines) != 2:
+                                    continue
+                                start_line = lines[0].split(":")[0]
+                                end_line = lines[1].split(":")[0]
+                                if int(start_line) <= line_number <= int(end_line):
+                                    if 'singleton' in value and 'call' in value['singleton'] and 'calls' in value['singleton']['call']:
+                                        for call in value['singleton']['call']['calls']:
+                                            target = call['target']
+                                            if target in functionCalls:
+                                                print(space*" ", target)
+                                                self.NextMethod(target, space+4)
+                                    break
+
+
+                    # # print("Error: Function not found in the dependency_graph.json.",callable, func_name, line_number)
+                    # for functionCall in functionCalls:
+                    #     functionName = functionCall.split('.')[-1]
+                    #     if func_name in functionName:
+                    #         print(""*24, "Error: Function found through substring matching.")
+                    #         print(space*" ", functionCall)
+                    #         found=True
+                    #         self.NextMethod(functionCall, space+4)
                
     def check_line_in_function_call(self, filePath, line_numbers):
         with open(filePath, 'r') as file:
@@ -222,6 +245,7 @@ class SourceToSink:
         
 s2s = SourceToSink("sklearn", ProjectPath)
 # s2s.GetSourceToSink()
+s2s.RemoveRedundantJsonEntry()
 s2s.GetMethodSequence()
 
 
