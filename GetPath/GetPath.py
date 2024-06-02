@@ -154,6 +154,7 @@ class SourceToSink:
         FunctionCalls = self.getFunctionCalls(source_callable)
         print("FunctionCalls")
         print(FunctionCalls)
+        # Edit source code
         self.ExtractModelDetails_EditSourceCode(source_filepath, source_callable)
         self.EditCalledFunctions(FunctionCalls)
 
@@ -213,7 +214,11 @@ class SourceToSink:
             else:
                 results[line_number] = (False, None, None)
         return results
-        
+    """
+    
+    End - Get method sequence from source to sink 
+
+    """
         
 s2s = SourceToSink("sklearn", ProjectPath)
 # s2s.GetSourceToSink()
