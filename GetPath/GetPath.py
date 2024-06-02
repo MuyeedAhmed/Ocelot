@@ -157,12 +157,16 @@ class SourceToSink:
         self.ExtractModelDetails_EditSourceCode(source_filepath, source_callable)
         self.EditCalledFunctions(FunctionCalls)
 
+    """
+    
+    Get method sequence from source to sink
 
+    """
     def GetMethodSequence(self):
         source, sink = extract_issue_details(self.taint_output_path)
         print(source)
         self.NextMethod(source[0]["callable"], 0)
-        
+
     def NextMethod(self, callable, space):
         filePath = self.getFunctionCallPath(callable)[0]
         functionCalls = self.getFunctionCalls(callable)
