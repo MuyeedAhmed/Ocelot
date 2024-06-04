@@ -2,6 +2,7 @@ import ast
 import json
 import os
 import shutil
+import re
 
 
 from ExtractInfoJSON import extract_issue_details, GetTitoLines
@@ -124,6 +125,9 @@ class SourceToSink:
 
     def EditCalledFunctions(self, FunctionCalls_callables):
         for f_callable in FunctionCalls_callables:
+            if "Ovr{" in f_callable:
+                f_callable = re.sub(r'Ovr\{([^}]*)\}', r'\1', f_callable)
+
             fc_path, class_function_name = self.getFunctionCallPath(f_callable)
             if fc_path == None:
                 continue
@@ -172,11 +176,21 @@ class SourceToSink:
         filePath = self.getFunctionCallPath(callable)[0]
         functionCalls = self.getFunctionCalls(callable)
         tito_lines = GetTitoLines(self.taint_output_path, callable)
+        # print(tito_lines)
+        
         if len(tito_lines) == 0:
             return
         
         results = self.check_line_in_function_call(filePath, tito_lines)
-        for line_number, (is_in_call, func_name, func_line) in results.items():
+        
+        unique_results = {}
+        seen_values = set()
+        for key, value in results.items():
+            if value not in seen_values:
+                unique_results[key] = value
+                seen_values.add(value)
+                
+        for line_number, (is_in_call, func_name, func_line) in unique_results.items():
             if is_in_call and func_name is not None:
                 found = False
                 for functionCall in functionCalls:
@@ -230,7 +244,12 @@ class SourceToSink:
                     start_line = getattr(node, 'lineno', None)
                     end_line = getattr(node, 'end_lineno', None)
                     if start_line and end_line and start_line <= line_number <= end_line:
-                        func_name = getattr(node.func, 'id', None) if isinstance(node.func, ast.Name) else None
+                        if isinstance(node.func, ast.Name):
+                            func_name = getattr(node.func, 'id', None)
+                        elif isinstance(node.func, ast.Attribute):
+                            func_name = node.func.attr  # self.method()
+                        else:
+                            func_name = None
                         func_line = getattr(node.func, 'lineno', None)
                         results[line_number] = (True, func_name, func_line)
                         break
@@ -245,7 +264,7 @@ class SourceToSink:
         
 s2s = SourceToSink("sklearn", ProjectPath)
 # s2s.GetSourceToSink()
-s2s.RemoveRedundantJsonEntry()
+# s2s.RemoveRedundantJsonEntry()
 s2s.GetMethodSequence()
 
 

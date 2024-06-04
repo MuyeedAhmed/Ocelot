@@ -155,10 +155,10 @@ def GetTitoLines(taint_output_path, callable):
                                     tito_positions = trace["roots"][0]["tito_positions"]
                                     
                                     for tito_position in tito_positions:
-                                        print("line")
+                                        # print("line")
                                         line = tito_position["line"]
                                         tito_lines.append(line)
-                                    print(tito_lines)
+                                    # print(tito_lines)
                                     # return tito_lines
                     break
                 elif  entry.get("kind") == "model":
@@ -173,6 +173,34 @@ def GetTitoLines(taint_output_path, callable):
                             if "tito_positions" not in taint[0]:
                                 continue
                             tito_positions = taint[0]["tito_positions"]
+                            for tito_pos in tito_positions:
+                                line = tito_pos["line"]
+                                tito_lines.append(line)
+                        """ Source titos"""
+                        if "sources" not in data:
+                            continue
+                        sources = data['sources']
+                        for source in sources:
+                            if "taint" not in source:
+                                continue
+
+                            taint = source["taint"][0]
+                            if "tito_positions" not in taint:
+                                continue
+                            tito_positions = taint["tito_positions"]
+                            for tito_pos in tito_positions:
+                                line = tito_pos["line"]
+                                tito_lines.append(line)
+
+                        """ Sink titos"""
+                        sinks = data['sinks']
+                        for sink in sinks:
+                            if "taint" not in sink:
+                                continue
+                            taint = sink["taint"][0]
+                            if "tito_positions" not in taint:
+                                continue
+                            tito_positions = taint["tito_positions"]
                             for tito_pos in tito_positions:
                                 line = tito_pos["line"]
                                 tito_lines.append(line)
