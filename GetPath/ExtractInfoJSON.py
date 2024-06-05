@@ -193,17 +193,18 @@ def GetTitoLines(taint_output_path, callable):
                                 tito_lines.append(line)
 
                         """ Sink titos"""
-                        sinks = data['sinks']
-                        for sink in sinks:
-                            if "taint" not in sink:
-                                continue
-                            taint = sink["taint"][0]
-                            if "tito_positions" not in taint:
-                                continue
-                            tito_positions = taint["tito_positions"]
-                            for tito_pos in tito_positions:
-                                line = tito_pos["line"]
-                                tito_lines.append(line)
+                        if 'sinks' in data:
+                            sinks = data['sinks']
+                            for sink in sinks:
+                                if "taint" not in sink:
+                                    continue
+                                taint = sink["taint"][0]
+                                if "tito_positions" not in taint:
+                                    continue
+                                tito_positions = taint["tito_positions"]
+                                for tito_pos in tito_positions:
+                                    line = tito_pos["line"]
+                                    tito_lines.append(line)
                         break 
             except json.JSONDecodeError as e:
                 print(f"Error decoding JSON: {e}")

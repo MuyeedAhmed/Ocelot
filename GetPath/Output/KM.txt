@@ -1,23 +1,112 @@
-sklearn.utils.validation.check_random_state
+ sklearn.base.BaseEstimator._validate_data
+     sklearn.utils.validation.check_array
+         sklearn.utils._array_api.get_namespace
+         sklearn.utils.validation._ensure_sparse_format
+         sklearn.utils._array_api._asarray_with_order
+             sklearn.utils._array_api.get_namespace
+         sklearn.utils._array_api._asarray_with_order
+             sklearn.utils._array_api.get_namespace
+         sklearn.utils._array_api._asarray_with_order
+             sklearn.utils._array_api.get_namespace
+         sklearn.utils._array_api._asarray_with_order
+             sklearn.utils._array_api.get_namespace
+     sklearn.utils.validation._check_y
+         sklearn.utils.validation.check_array
+             sklearn.utils._array_api.get_namespace
+             sklearn.utils.validation._ensure_sparse_format
+             sklearn.utils._array_api._asarray_with_order
+                 sklearn.utils._array_api.get_namespace
+             sklearn.utils._array_api._asarray_with_order
+                 sklearn.utils._array_api.get_namespace
+             sklearn.utils._array_api._asarray_with_order
+                 sklearn.utils._array_api.get_namespace
+             sklearn.utils._array_api._asarray_with_order
+                 sklearn.utils._array_api.get_namespace
+         sklearn.utils.validation.column_or_1d
+             sklearn.utils._array_api.get_namespace
+             sklearn.utils.validation.check_array
+                 sklearn.utils._array_api.get_namespace
+                 sklearn.utils.validation._ensure_sparse_format
+                 sklearn.utils._array_api._asarray_with_order
+                     sklearn.utils._array_api.get_namespace
+                 sklearn.utils._array_api._asarray_with_order
+                     sklearn.utils._array_api.get_namespace
+                 sklearn.utils._array_api._asarray_with_order
+                     sklearn.utils._array_api.get_namespace
+                 sklearn.utils._array_api._asarray_with_order
+                     sklearn.utils._array_api.get_namespace
+             sklearn.utils._array_api._asarray_with_order
+                 sklearn.utils._array_api.get_namespace
+             sklearn.utils._array_api._asarray_with_order
+                 sklearn.utils._array_api.get_namespace
+     sklearn.utils.validation.check_array
+         sklearn.utils._array_api.get_namespace
+         sklearn.utils.validation._ensure_sparse_format
+         sklearn.utils._array_api._asarray_with_order
+             sklearn.utils._array_api.get_namespace
+         sklearn.utils._array_api._asarray_with_order
+             sklearn.utils._array_api.get_namespace
+         sklearn.utils._array_api._asarray_with_order
+             sklearn.utils._array_api.get_namespace
+         sklearn.utils._array_api._asarray_with_order
+             sklearn.utils._array_api.get_namespace
+     sklearn.utils.validation.check_array
+         sklearn.utils._array_api.get_namespace
+         sklearn.utils.validation._ensure_sparse_format
+         sklearn.utils._array_api._asarray_with_order
+             sklearn.utils._array_api.get_namespace
+         sklearn.utils._array_api._asarray_with_order
+             sklearn.utils._array_api.get_namespace
+         sklearn.utils._array_api._asarray_with_order
+             sklearn.utils._array_api.get_namespace
+         sklearn.utils._array_api._asarray_with_order
+             sklearn.utils._array_api.get_namespace
+     sklearn.utils.validation.check_X_y
+         sklearn.utils.validation.check_array
+             sklearn.utils._array_api.get_namespace
+             sklearn.utils.validation._ensure_sparse_format
+             sklearn.utils._array_api._asarray_with_order
+                 sklearn.utils._array_api.get_namespace
+             sklearn.utils._array_api._asarray_with_order
+                 sklearn.utils._array_api.get_namespace
+             sklearn.utils._array_api._asarray_with_order
+                 sklearn.utils._array_api.get_namespace
+             sklearn.utils._array_api._asarray_with_order
+                 sklearn.utils._array_api.get_namespace
+         sklearn.utils.validation._check_y
+             sklearn.utils.validation.check_array
+                 sklearn.utils._array_api.get_namespace
+                 sklearn.utils.validation._ensure_sparse_format
+                 sklearn.utils._array_api._asarray_with_order
+                     sklearn.utils._array_api.get_namespace
+                 sklearn.utils._array_api._asarray_with_order
+                     sklearn.utils._array_api.get_namespace
+                 sklearn.utils._array_api._asarray_with_order
+                     sklearn.utils._array_api.get_namespace
+                 sklearn.utils._array_api._asarray_with_order
+                     sklearn.utils._array_api.get_namespace
+             sklearn.utils.validation.column_or_1d
+                 sklearn.utils._array_api.get_namespace
+                 sklearn.utils.validation.check_array
+                     sklearn.utils._array_api.get_namespace
+                     sklearn.utils.validation._ensure_sparse_format
+                     sklearn.utils._array_api._asarray_with_order
+                         sklearn.utils._array_api.get_namespace
+                     sklearn.utils._array_api._asarray_with_order
+                         sklearn.utils._array_api.get_namespace
+                     sklearn.utils._array_api._asarray_with_order
+                         sklearn.utils._array_api.get_namespace
+                     sklearn.utils._array_api._asarray_with_order
+                         sklearn.utils._array_api.get_namespace
+                 sklearn.utils._array_api._asarray_with_order
+                     sklearn.utils._array_api.get_namespace
+                 sklearn.utils._array_api._asarray_with_order
+                     sklearn.utils._array_api.get_namespace
+ sklearn.utils.validation.check_random_state
  sklearn.utils.validation._check_sample_weight
      sklearn.utils.validation._num_samples
      sklearn.utils.validation.check_array
          sklearn.utils._array_api.get_namespace
-         sklearn.utils.validation._ensure_sparse_format
-         sklearn.utils.validation._ensure_sparse_format
-         sklearn.utils.validation._ensure_sparse_format
-         sklearn.utils._array_api._asarray_with_order
-             sklearn.utils._array_api.get_namespace
-         sklearn.utils._array_api._asarray_with_order
-             sklearn.utils._array_api.get_namespace
-         sklearn.utils._array_api._asarray_with_order
-             sklearn.utils._array_api.get_namespace
-         sklearn.utils._array_api._asarray_with_order
-             sklearn.utils._array_api.get_namespace
-     sklearn.utils.validation.check_array
-         sklearn.utils._array_api.get_namespace
-         sklearn.utils.validation._ensure_sparse_format
-         sklearn.utils.validation._ensure_sparse_format
          sklearn.utils.validation._ensure_sparse_format
          sklearn.utils._array_api._asarray_with_order
              sklearn.utils._array_api.get_namespace
@@ -30,8 +119,6 @@ sklearn.utils.validation.check_random_state
  sklearn.utils.validation.check_array
      sklearn.utils._array_api.get_namespace
      sklearn.utils.validation._ensure_sparse_format
-     sklearn.utils.validation._ensure_sparse_format
-     sklearn.utils.validation._ensure_sparse_format
      sklearn.utils._array_api._asarray_with_order
          sklearn.utils._array_api.get_namespace
      sklearn.utils._array_api._asarray_with_order
@@ -40,11 +127,44 @@ sklearn.utils.validation.check_random_state
          sklearn.utils._array_api.get_namespace
      sklearn.utils._array_api._asarray_with_order
          sklearn.utils._array_api.get_namespace
- sklearn.base.BaseEstimator._validate_data
+ sklearn.cluster._kmeans._BaseKMeans._init_centroids
+     sklearn.cluster._kmeans._kmeans_plusplus
+         sklearn.metrics.pairwise._euclidean_distances
+             sklearn.utils.extmath.row_norms
+             sklearn.utils.extmath.row_norms
+             sklearn.metrics.pairwise._euclidean_distances_upcast
+                 sklearn.utils.extmath.safe_sparse_dot
+                 sklearn.utils.gen_batches
+                 sklearn.utils.extmath.row_norms
+                 sklearn.utils.gen_batches
+                 sklearn.utils.extmath.row_norms
+                 sklearn.utils.extmath.safe_sparse_dot
+             sklearn.utils.extmath.safe_sparse_dot
+         sklearn.metrics.pairwise._euclidean_distances
+             sklearn.utils.extmath.row_norms
+             sklearn.utils.extmath.row_norms
+             sklearn.metrics.pairwise._euclidean_distances_upcast
+                 sklearn.utils.extmath.safe_sparse_dot
+                 sklearn.utils.gen_batches
+                 sklearn.utils.extmath.row_norms
+                 sklearn.utils.gen_batches
+                 sklearn.utils.extmath.row_norms
+                 sklearn.utils.extmath.safe_sparse_dot
+             sklearn.utils.extmath.safe_sparse_dot
      sklearn.utils.validation.check_array
          sklearn.utils._array_api.get_namespace
          sklearn.utils.validation._ensure_sparse_format
-         sklearn.utils.validation._ensure_sparse_format
+         sklearn.utils._array_api._asarray_with_order
+             sklearn.utils._array_api.get_namespace
+         sklearn.utils._array_api._asarray_with_order
+             sklearn.utils._array_api.get_namespace
+         sklearn.utils._array_api._asarray_with_order
+             sklearn.utils._array_api.get_namespace
+         sklearn.utils._array_api._asarray_with_order
+             sklearn.utils._array_api.get_namespace
+ sklearn.base.BaseEstimator._validate_data
+     sklearn.utils.validation.check_array
+         sklearn.utils._array_api.get_namespace
          sklearn.utils.validation._ensure_sparse_format
          sklearn.utils._array_api._asarray_with_order
              sklearn.utils._array_api.get_namespace
@@ -57,8 +177,6 @@ sklearn.utils.validation.check_random_state
      sklearn.utils.validation._check_y
          sklearn.utils.validation.check_array
              sklearn.utils._array_api.get_namespace
-             sklearn.utils.validation._ensure_sparse_format
-             sklearn.utils.validation._ensure_sparse_format
              sklearn.utils.validation._ensure_sparse_format
              sklearn.utils._array_api._asarray_with_order
                  sklearn.utils._array_api.get_namespace
@@ -73,21 +191,6 @@ sklearn.utils.validation.check_random_state
              sklearn.utils.validation.check_array
                  sklearn.utils._array_api.get_namespace
                  sklearn.utils.validation._ensure_sparse_format
-                 sklearn.utils.validation._ensure_sparse_format
-                 sklearn.utils.validation._ensure_sparse_format
-                 sklearn.utils._array_api._asarray_with_order
-                     sklearn.utils._array_api.get_namespace
-                 sklearn.utils._array_api._asarray_with_order
-                     sklearn.utils._array_api.get_namespace
-                 sklearn.utils._array_api._asarray_with_order
-                     sklearn.utils._array_api.get_namespace
-                 sklearn.utils._array_api._asarray_with_order
-                     sklearn.utils._array_api.get_namespace
-             sklearn.utils.validation.check_array
-                 sklearn.utils._array_api.get_namespace
-                 sklearn.utils.validation._ensure_sparse_format
-                 sklearn.utils.validation._ensure_sparse_format
-                 sklearn.utils.validation._ensure_sparse_format
                  sklearn.utils._array_api._asarray_with_order
                      sklearn.utils._array_api.get_namespace
                  sklearn.utils._array_api._asarray_with_order
@@ -103,8 +206,6 @@ sklearn.utils.validation.check_random_state
      sklearn.utils.validation.check_array
          sklearn.utils._array_api.get_namespace
          sklearn.utils.validation._ensure_sparse_format
-         sklearn.utils.validation._ensure_sparse_format
-         sklearn.utils.validation._ensure_sparse_format
          sklearn.utils._array_api._asarray_with_order
              sklearn.utils._array_api.get_namespace
          sklearn.utils._array_api._asarray_with_order
@@ -115,8 +216,6 @@ sklearn.utils.validation.check_random_state
              sklearn.utils._array_api.get_namespace
      sklearn.utils.validation.check_array
          sklearn.utils._array_api.get_namespace
-         sklearn.utils.validation._ensure_sparse_format
-         sklearn.utils.validation._ensure_sparse_format
          sklearn.utils.validation._ensure_sparse_format
          sklearn.utils._array_api._asarray_with_order
              sklearn.utils._array_api.get_namespace
@@ -130,47 +229,6 @@ sklearn.utils.validation.check_random_state
          sklearn.utils.validation.check_array
              sklearn.utils._array_api.get_namespace
              sklearn.utils.validation._ensure_sparse_format
-             sklearn.utils.validation._ensure_sparse_format
-             sklearn.utils.validation._ensure_sparse_format
-             sklearn.utils._array_api._asarray_with_order
-                 sklearn.utils._array_api.get_namespace
-             sklearn.utils._array_api._asarray_with_order
-                 sklearn.utils._array_api.get_namespace
-             sklearn.utils._array_api._asarray_with_order
-                 sklearn.utils._array_api.get_namespace
-             sklearn.utils._array_api._asarray_with_order
-                 sklearn.utils._array_api.get_namespace
-         sklearn.utils.validation.check_array
-             sklearn.utils._array_api.get_namespace
-             sklearn.utils.validation._ensure_sparse_format
-             sklearn.utils.validation._ensure_sparse_format
-             sklearn.utils.validation._ensure_sparse_format
-             sklearn.utils._array_api._asarray_with_order
-                 sklearn.utils._array_api.get_namespace
-             sklearn.utils._array_api._asarray_with_order
-                 sklearn.utils._array_api.get_namespace
-             sklearn.utils._array_api._asarray_with_order
-                 sklearn.utils._array_api.get_namespace
-             sklearn.utils._array_api._asarray_with_order
-                 sklearn.utils._array_api.get_namespace
-         sklearn.utils.validation.check_array
-             sklearn.utils._array_api.get_namespace
-             sklearn.utils.validation._ensure_sparse_format
-             sklearn.utils.validation._ensure_sparse_format
-             sklearn.utils.validation._ensure_sparse_format
-             sklearn.utils._array_api._asarray_with_order
-                 sklearn.utils._array_api.get_namespace
-             sklearn.utils._array_api._asarray_with_order
-                 sklearn.utils._array_api.get_namespace
-             sklearn.utils._array_api._asarray_with_order
-                 sklearn.utils._array_api.get_namespace
-             sklearn.utils._array_api._asarray_with_order
-                 sklearn.utils._array_api.get_namespace
-         sklearn.utils.validation.check_array
-             sklearn.utils._array_api.get_namespace
-             sklearn.utils.validation._ensure_sparse_format
-             sklearn.utils.validation._ensure_sparse_format
-             sklearn.utils.validation._ensure_sparse_format
              sklearn.utils._array_api._asarray_with_order
                  sklearn.utils._array_api.get_namespace
              sklearn.utils._array_api._asarray_with_order
@@ -182,8 +240,6 @@ sklearn.utils.validation.check_random_state
          sklearn.utils.validation._check_y
              sklearn.utils.validation.check_array
                  sklearn.utils._array_api.get_namespace
-                 sklearn.utils.validation._ensure_sparse_format
-                 sklearn.utils.validation._ensure_sparse_format
                  sklearn.utils.validation._ensure_sparse_format
                  sklearn.utils._array_api._asarray_with_order
                      sklearn.utils._array_api.get_namespace
@@ -198,21 +254,6 @@ sklearn.utils.validation.check_random_state
                  sklearn.utils.validation.check_array
                      sklearn.utils._array_api.get_namespace
                      sklearn.utils.validation._ensure_sparse_format
-                     sklearn.utils.validation._ensure_sparse_format
-                     sklearn.utils.validation._ensure_sparse_format
-                     sklearn.utils._array_api._asarray_with_order
-                         sklearn.utils._array_api.get_namespace
-                     sklearn.utils._array_api._asarray_with_order
-                         sklearn.utils._array_api.get_namespace
-                     sklearn.utils._array_api._asarray_with_order
-                         sklearn.utils._array_api.get_namespace
-                     sklearn.utils._array_api._asarray_with_order
-                         sklearn.utils._array_api.get_namespace
-                 sklearn.utils.validation.check_array
-                     sklearn.utils._array_api.get_namespace
-                     sklearn.utils.validation._ensure_sparse_format
-                     sklearn.utils.validation._ensure_sparse_format
-                     sklearn.utils.validation._ensure_sparse_format
                      sklearn.utils._array_api._asarray_with_order
                          sklearn.utils._array_api.get_namespace
                      sklearn.utils._array_api._asarray_with_order
@@ -225,194 +266,5 @@ sklearn.utils.validation.check_random_state
                      sklearn.utils._array_api.get_namespace
                  sklearn.utils._array_api._asarray_with_order
                      sklearn.utils._array_api.get_namespace
- sklearn.cluster._kmeans._kmeans_single_elkan
- sklearn.cluster._kmeans._kmeans_single_lloyd
- sklearn.base.BaseEstimator._validate_data
-     sklearn.utils.validation.check_array
-         sklearn.utils._array_api.get_namespace
-         sklearn.utils.validation._ensure_sparse_format
-         sklearn.utils.validation._ensure_sparse_format
-         sklearn.utils.validation._ensure_sparse_format
-         sklearn.utils._array_api._asarray_with_order
-             sklearn.utils._array_api.get_namespace
-         sklearn.utils._array_api._asarray_with_order
-             sklearn.utils._array_api.get_namespace
-         sklearn.utils._array_api._asarray_with_order
-             sklearn.utils._array_api.get_namespace
-         sklearn.utils._array_api._asarray_with_order
-             sklearn.utils._array_api.get_namespace
-     sklearn.utils.validation._check_y
-         sklearn.utils.validation.check_array
-             sklearn.utils._array_api.get_namespace
-             sklearn.utils.validation._ensure_sparse_format
-             sklearn.utils.validation._ensure_sparse_format
-             sklearn.utils.validation._ensure_sparse_format
-             sklearn.utils._array_api._asarray_with_order
-                 sklearn.utils._array_api.get_namespace
-             sklearn.utils._array_api._asarray_with_order
-                 sklearn.utils._array_api.get_namespace
-             sklearn.utils._array_api._asarray_with_order
-                 sklearn.utils._array_api.get_namespace
-             sklearn.utils._array_api._asarray_with_order
-                 sklearn.utils._array_api.get_namespace
-         sklearn.utils.validation.column_or_1d
-             sklearn.utils._array_api.get_namespace
-             sklearn.utils.validation.check_array
-                 sklearn.utils._array_api.get_namespace
-                 sklearn.utils.validation._ensure_sparse_format
-                 sklearn.utils.validation._ensure_sparse_format
-                 sklearn.utils.validation._ensure_sparse_format
-                 sklearn.utils._array_api._asarray_with_order
-                     sklearn.utils._array_api.get_namespace
-                 sklearn.utils._array_api._asarray_with_order
-                     sklearn.utils._array_api.get_namespace
-                 sklearn.utils._array_api._asarray_with_order
-                     sklearn.utils._array_api.get_namespace
-                 sklearn.utils._array_api._asarray_with_order
-                     sklearn.utils._array_api.get_namespace
-             sklearn.utils.validation.check_array
-                 sklearn.utils._array_api.get_namespace
-                 sklearn.utils.validation._ensure_sparse_format
-                 sklearn.utils.validation._ensure_sparse_format
-                 sklearn.utils.validation._ensure_sparse_format
-                 sklearn.utils._array_api._asarray_with_order
-                     sklearn.utils._array_api.get_namespace
-                 sklearn.utils._array_api._asarray_with_order
-                     sklearn.utils._array_api.get_namespace
-                 sklearn.utils._array_api._asarray_with_order
-                     sklearn.utils._array_api.get_namespace
-                 sklearn.utils._array_api._asarray_with_order
-                     sklearn.utils._array_api.get_namespace
-             sklearn.utils._array_api._asarray_with_order
-                 sklearn.utils._array_api.get_namespace
-             sklearn.utils._array_api._asarray_with_order
-                 sklearn.utils._array_api.get_namespace
-     sklearn.utils.validation.check_array
-         sklearn.utils._array_api.get_namespace
-         sklearn.utils.validation._ensure_sparse_format
-         sklearn.utils.validation._ensure_sparse_format
-         sklearn.utils.validation._ensure_sparse_format
-         sklearn.utils._array_api._asarray_with_order
-             sklearn.utils._array_api.get_namespace
-         sklearn.utils._array_api._asarray_with_order
-             sklearn.utils._array_api.get_namespace
-         sklearn.utils._array_api._asarray_with_order
-             sklearn.utils._array_api.get_namespace
-         sklearn.utils._array_api._asarray_with_order
-             sklearn.utils._array_api.get_namespace
-     sklearn.utils.validation.check_array
-         sklearn.utils._array_api.get_namespace
-         sklearn.utils.validation._ensure_sparse_format
-         sklearn.utils.validation._ensure_sparse_format
-         sklearn.utils.validation._ensure_sparse_format
-         sklearn.utils._array_api._asarray_with_order
-             sklearn.utils._array_api.get_namespace
-         sklearn.utils._array_api._asarray_with_order
-             sklearn.utils._array_api.get_namespace
-         sklearn.utils._array_api._asarray_with_order
-             sklearn.utils._array_api.get_namespace
-         sklearn.utils._array_api._asarray_with_order
-             sklearn.utils._array_api.get_namespace
-     sklearn.utils.validation.check_X_y
-         sklearn.utils.validation.check_array
-             sklearn.utils._array_api.get_namespace
-             sklearn.utils.validation._ensure_sparse_format
-             sklearn.utils.validation._ensure_sparse_format
-             sklearn.utils.validation._ensure_sparse_format
-             sklearn.utils._array_api._asarray_with_order
-                 sklearn.utils._array_api.get_namespace
-             sklearn.utils._array_api._asarray_with_order
-                 sklearn.utils._array_api.get_namespace
-             sklearn.utils._array_api._asarray_with_order
-                 sklearn.utils._array_api.get_namespace
-             sklearn.utils._array_api._asarray_with_order
-                 sklearn.utils._array_api.get_namespace
-         sklearn.utils.validation.check_array
-             sklearn.utils._array_api.get_namespace
-             sklearn.utils.validation._ensure_sparse_format
-             sklearn.utils.validation._ensure_sparse_format
-             sklearn.utils.validation._ensure_sparse_format
-             sklearn.utils._array_api._asarray_with_order
-                 sklearn.utils._array_api.get_namespace
-             sklearn.utils._array_api._asarray_with_order
-                 sklearn.utils._array_api.get_namespace
-             sklearn.utils._array_api._asarray_with_order
-                 sklearn.utils._array_api.get_namespace
-             sklearn.utils._array_api._asarray_with_order
-                 sklearn.utils._array_api.get_namespace
-         sklearn.utils.validation.check_array
-             sklearn.utils._array_api.get_namespace
-             sklearn.utils.validation._ensure_sparse_format
-             sklearn.utils.validation._ensure_sparse_format
-             sklearn.utils.validation._ensure_sparse_format
-             sklearn.utils._array_api._asarray_with_order
-                 sklearn.utils._array_api.get_namespace
-             sklearn.utils._array_api._asarray_with_order
-                 sklearn.utils._array_api.get_namespace
-             sklearn.utils._array_api._asarray_with_order
-                 sklearn.utils._array_api.get_namespace
-             sklearn.utils._array_api._asarray_with_order
-                 sklearn.utils._array_api.get_namespace
-         sklearn.utils.validation.check_array
-             sklearn.utils._array_api.get_namespace
-             sklearn.utils.validation._ensure_sparse_format
-             sklearn.utils.validation._ensure_sparse_format
-             sklearn.utils.validation._ensure_sparse_format
-             sklearn.utils._array_api._asarray_with_order
-                 sklearn.utils._array_api.get_namespace
-             sklearn.utils._array_api._asarray_with_order
-                 sklearn.utils._array_api.get_namespace
-             sklearn.utils._array_api._asarray_with_order
-                 sklearn.utils._array_api.get_namespace
-             sklearn.utils._array_api._asarray_with_order
-                 sklearn.utils._array_api.get_namespace
-         sklearn.utils.validation._check_y
-             sklearn.utils.validation.check_array
-                 sklearn.utils._array_api.get_namespace
-                 sklearn.utils.validation._ensure_sparse_format
-                 sklearn.utils.validation._ensure_sparse_format
-                 sklearn.utils.validation._ensure_sparse_format
-                 sklearn.utils._array_api._asarray_with_order
-                     sklearn.utils._array_api.get_namespace
-                 sklearn.utils._array_api._asarray_with_order
-                     sklearn.utils._array_api.get_namespace
-                 sklearn.utils._array_api._asarray_with_order
-                     sklearn.utils._array_api.get_namespace
-                 sklearn.utils._array_api._asarray_with_order
-                     sklearn.utils._array_api.get_namespace
-             sklearn.utils.validation.column_or_1d
-                 sklearn.utils._array_api.get_namespace
-                 sklearn.utils.validation.check_array
-                     sklearn.utils._array_api.get_namespace
-                     sklearn.utils.validation._ensure_sparse_format
-                     sklearn.utils.validation._ensure_sparse_format
-                     sklearn.utils.validation._ensure_sparse_format
-                     sklearn.utils._array_api._asarray_with_order
-                         sklearn.utils._array_api.get_namespace
-                     sklearn.utils._array_api._asarray_with_order
-                         sklearn.utils._array_api.get_namespace
-                     sklearn.utils._array_api._asarray_with_order
-                         sklearn.utils._array_api.get_namespace
-                     sklearn.utils._array_api._asarray_with_order
-                         sklearn.utils._array_api.get_namespace
-                 sklearn.utils.validation.check_array
-                     sklearn.utils._array_api.get_namespace
-                     sklearn.utils.validation._ensure_sparse_format
-                     sklearn.utils.validation._ensure_sparse_format
-                     sklearn.utils.validation._ensure_sparse_format
-                     sklearn.utils._array_api._asarray_with_order
-                         sklearn.utils._array_api.get_namespace
-                     sklearn.utils._array_api._asarray_with_order
-                         sklearn.utils._array_api.get_namespace
-                     sklearn.utils._array_api._asarray_with_order
-                         sklearn.utils._array_api.get_namespace
-                     sklearn.utils._array_api._asarray_with_order
-                         sklearn.utils._array_api.get_namespace
-                 sklearn.utils._array_api._asarray_with_order
-                     sklearn.utils._array_api.get_namespace
-                 sklearn.utils._array_api._asarray_with_order
-                     sklearn.utils._array_api.get_namespace
- sklearn.cluster._kmeans._kmeans_single_elkan
- sklearn.cluster._kmeans._kmeans_single_lloyd
  sklearn.cluster._kmeans._kmeans_single_elkan
  sklearn.cluster._kmeans._kmeans_single_lloyd
