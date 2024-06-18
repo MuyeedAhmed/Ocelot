@@ -22,7 +22,7 @@ def Min(*args):
         return Min(Min(*args[:mid]), Min(*args[mid:]))
 
 
-def funct(X, n_samples, dimension, max_iter=20, damping=0.5):
+def funct(X, n_samples, dimension, max_iter=1, damping=0.5):
         
     Sdist = -euclidean_distances(X, squared=True)
     # print(Sdist)
@@ -101,16 +101,12 @@ def funct(X, n_samples, dimension, max_iter=20, damping=0.5):
                     A1[i][k] = damping * A_old1[i][k] + (1 - damping) * sum_Rp1
                     A2[i][k] = damping * A_old2[i][k] + (1 - damping) * sum_Rp2
 
-        
     exemplars1 = [Bool(f'exemplar_{i}') for i in range(n_samples)]
     exemplars2 = [Bool(f'exemplar_{i}') for i in range(n_samples)]
     for i in range(n_samples):
         exemplars1[i] = (A1[i][i] + R1[i][i] > 0)
         exemplars2[i] = (A2[i][i] + R2[i][i] > 0)
         
-        
-    # s.add((exemplars1[1] != exemplars2[1]))
-    
     s.add(Or([exemplars1[i] != exemplars2[i] for i in range(n_samples)]))
     
     # s.add(Or([R1[i][j] != R2[i][j] for i in range(n_samples) for j in range(n_samples)]))
@@ -127,6 +123,8 @@ def funct(X, n_samples, dimension, max_iter=20, damping=0.5):
         exemplars1_values = [i for i in range(n_samples) if m.eval(exemplars1[i])]
         exemplars2_values = [i for i in range(n_samples) if m.eval(exemplars2[i])]
         
+        print(exemplars1_values)
+        print(exemplars2_values)
         # print("X:")
         # print(result_X)
         print("noise1:")
@@ -134,12 +132,11 @@ def funct(X, n_samples, dimension, max_iter=20, damping=0.5):
         print("noise2:")
         print(result_noise2)
         
-        for i in range(n_samples):
-            print(f'exemplar1_{i}:', m[exemplars1[i]])
+        # for i in range(n_samples):
+        #     print(f'exemplar1_{i}:', m[exemplars1[i]])
     
-        print("Exemplars2 values:")
-        for i in range(n_samples):
-            print(f'exemplar2_{i}:', m[exemplars2[i]])
+        # for i in range(n_samples):
+        #     print(f'exemplar2_{i}:', m[exemplars2[i]])
     else:
         print("Sat: False")
 
