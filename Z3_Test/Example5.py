@@ -21,10 +21,10 @@ def Min(*args):
         return Min(Min(*args[:mid]), Min(*args[mid:]))
 
 
-def funct(n_samples, dimension, max_iter=20, damping=0.5):
+def funct(X, n_samples, dimension, max_iter=20, damping=0.5):
     s = Solver()
 
-    X = [[Real(f'x_{i}_{j}') for j in range(dimension)] for i in range(n_samples)]
+    # X = [[Real(f'x_{i}_{j}') for j in range(dimension)] for i in range(n_samples)]
     
     Sdist = [[Real(f'S1_{i}_{j}') for j in range(n_samples)] for i in range(n_samples)]
     
@@ -54,11 +54,16 @@ def funct(n_samples, dimension, max_iter=20, damping=0.5):
             s.add(S1[i][j] == Sdist[i][j] + noise1[i][j])
             s.add(S2[i][j] == Sdist[i][j] + noise2[i][j])
             
-            s.add(noise1[i][j] >= -0.000000000000001)
-            s.add(noise1[i][j] <= 0.000000000000001)
-            s.add(noise2[i][j] >= -0.000000000000001)
-            s.add(noise2[i][j] <= 0.000000000000001)
+            # s.add(noise1[i][j] >= -0.000000000000001)
+            # s.add(noise1[i][j] <= 0.000000000000001)
+            # s.add(noise2[i][j] >= -0.000000000000001)
+            # s.add(noise2[i][j] <= 0.000000000000001)
 
+            s.add(noise1[i][j] >= -0.1)
+            s.add(noise1[i][j] <= 0.1)
+            s.add(noise2[i][j] >= -0.1)
+            s.add(noise2[i][j] <= 0.1)
+            
     A1 = [[Real(f'A1_{i}_{j}') for j in range(n_samples)] for i in range(n_samples)]
     A2 = [[Real(f'A2_{i}_{j}') for j in range(n_samples)] for i in range(n_samples)]
     R1 = [[Real(f'R1_{i}_{j}') for j in range(n_samples)] for i in range(n_samples)]
@@ -139,7 +144,7 @@ def funct(n_samples, dimension, max_iter=20, damping=0.5):
         exemplars1_values = [i for i in range(n_samples) if m.eval(exemplars1[i])]
         exemplars2_values = [i for i in range(n_samples) if m.eval(exemplars2[i])]
         
-        print("X:")
+        # print("X:")
         # print(result_X)
         print("noise1:")
         print(result_noise1)
@@ -151,17 +156,12 @@ def funct(n_samples, dimension, max_iter=20, damping=0.5):
     else:
         print("Sat: False")
 
-# X = [
-#     [1.1, 2.2],  
-#     [3.3, 4.4],
-#     [5.5, 6.6],
-#     [7.7, 8.8],
-#     [9.9, 10.0],
-#     [11.1, 12.2]
-# ]
+X = [[1.1, 2.2], [3.3, 4.4], [5.5, 6.6], [7.7, 8.8], [9.9, 10.0], [11.1, 12.2]]
+
+
 # X = [[0.125 , -0.5],
 #  [0.5, -0.5],
 #  [1, 3.72973]]
 
-funct(6,2)
+funct(X, 6,2)
 
