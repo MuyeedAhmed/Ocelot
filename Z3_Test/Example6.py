@@ -68,12 +68,14 @@ def funct(X, n_samples, dimension, max_iter=1, damping=0.5):
             
             
     for iteration in range(max_iter):
-        R_old1 = [[Real(f'R_old1_{i}_{j}') for j in range(n_samples)] for i in range(n_samples)]
-        R_old2 = [[Real(f'R_old2_{i}_{j}') for j in range(n_samples)] for i in range(n_samples)]
-        for i in range(n_samples):
-            for j in range(n_samples):
-                R_old1[i][j] = R1[i][j]
-                R_old2[i][j] = R2[i][j]
+        R_old1 = [[Real(f'R_old1_{i}_{j}_{iteration}') for j in range(n_samples)] for i in range(n_samples)]
+        R_old2 = [[Real(f'R_old2_{i}_{j}_{iteration}') for j in range(n_samples)] for i in range(n_samples)]
+        R_old1 = R1
+        R_old2 = R2
+        # for i in range(n_samples):
+        #     for j in range(n_samples):
+        #         R_old1[i][j] = R1[i][j]
+        #         R_old2[i][j] = R2[i][j]
         
         for i in range(n_samples):
             for k in range(n_samples):
@@ -82,14 +84,18 @@ def funct(X, n_samples, dimension, max_iter=1, damping=0.5):
 
                 R1[i][k] = damping * R_old1[i][k] + (1 - damping) * (S1[i][k] - max_AS1)
                 R2[i][k] = damping * R_old2[i][k] + (1 - damping) * (S2[i][k] - max_AS2)
-        
+                # s.add(R1[i][k] == damping * R_old1[i][k] + (1 - damping) * (S1[i][k] - max_AS1))
+                # s.add(R2[i][k] == damping * R_old2[i][k] + (1 - damping) * (S2[i][k] - max_AS2))
 
-        A_old1 = [[Real(f'A_old1_{i}_{j}') for j in range(n_samples)] for i in range(n_samples)]
-        A_old2 = [[Real(f'A_old2_{i}_{j}') for j in range(n_samples)] for i in range(n_samples)]
-        for i in range(n_samples):
-            for j in range(n_samples):
-                A_old1[i][j] = A1[i][j]
-                A_old2[i][j] = A2[i][j]
+        A_old1 = [[Real(f'A_old1_{i}_{j}_{iteration}') for j in range(n_samples)] for i in range(n_samples)]
+        A_old2 = [[Real(f'A_old2_{i}_{j}_{iteration}') for j in range(n_samples)] for i in range(n_samples)]
+        A_old1 = A1
+        A_old2 = A2
+        
+        # for i in range(n_samples):
+        #     for j in range(n_samples):
+        #         A_old1[i][j] = A1[i][j]
+        #         A_old2[i][j] = A2[i][j]
         for i in range(n_samples):
             for k in range(n_samples):
                 sum_Rp1 = Sum([If(j != i, Max(R1[j][k], 0), 0) for j in range(n_samples)])
