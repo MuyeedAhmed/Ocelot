@@ -25,12 +25,9 @@ def Min(*args):
 def funct(X, n_samples, dimension, max_iter=1, damping=0.5):
         
     Sdist = -euclidean_distances(X, squared=True)
-    # print(Sdist)
     
     preference = np.median(Sdist)
     np.fill_diagonal(Sdist, preference)
-    
-    # print(Sdist)
     
     s = Solver()
     S1 = [[Real(f'S1_{i}_{j}') for j in range(n_samples)] for i in range(n_samples)]
@@ -43,15 +40,15 @@ def funct(X, n_samples, dimension, max_iter=1, damping=0.5):
             s.add(S1[i][j] == Sdist[i][j] + noise1[i][j])
             s.add(S2[i][j] == Sdist[i][j] + noise2[i][j])
             
-            s.add(noise1[i][j] >= -0.000000000000001)
-            s.add(noise1[i][j] <= 0.000000000000001)
-            s.add(noise2[i][j] >= -0.000000000000001)
-            s.add(noise2[i][j] <= 0.000000000000001)
+            # s.add(noise1[i][j] >= -0.000000000000001)
+            # s.add(noise1[i][j] <= 0.000000000000001)
+            # s.add(noise2[i][j] >= -0.000000000000001)
+            # s.add(noise2[i][j] <= 0.000000000000001)
 
-            # s.add(noise1[i][j] >= -0.0001)
-            # s.add(noise1[i][j] <= 0.0001)
-            # s.add(noise2[i][j] >= -0.0001)
-            # s.add(noise2[i][j] <= 0.0001)
+            s.add(noise1[i][j] >= -0.0001)
+            s.add(noise1[i][j] <= 0.0001)
+            s.add(noise2[i][j] >= -0.0001)
+            s.add(noise2[i][j] <= 0.0001)
             
     A1 = [[Real(f'A1_{i}_{j}') for j in range(n_samples)] for i in range(n_samples)]
     A2 = [[Real(f'A2_{i}_{j}') for j in range(n_samples)] for i in range(n_samples)]
@@ -78,6 +75,7 @@ def funct(X, n_samples, dimension, max_iter=1, damping=0.5):
                 
                 s.add(R_new1[i][k] == damping * R1[i][k] + (1 - damping) * (S1[i][k] - max_AS1))
                 s.add(R_new2[i][k] == damping * R2[i][k] + (1 - damping) * (S2[i][k] - max_AS2))
+
         R1 = R_new1
         R2 = R_new2
         A_new1 = [[Real(f'A_new1_{i}_{j}_{iteration}') for j in range(n_samples)] for i in range(n_samples)]
@@ -96,7 +94,7 @@ def funct(X, n_samples, dimension, max_iter=1, damping=0.5):
                     s.add(A_new2[i][k] == damping * A2[i][k] + (1 - damping) * sum_Rp2)
         A1 = A_new1
         A2 = A_new2
-        
+
     exemplars1 = [Bool(f'exemplar_{i}') for i in range(n_samples)]
     exemplars2 = [Bool(f'exemplar_{i}') for i in range(n_samples)]
     for i in range(n_samples):
@@ -168,37 +166,37 @@ t0 = time.time()
 funct(X, 6,2, max_iter=5)
 print("Iter 5: ", time.time()-t0)
 
-t0 = time.time()
-funct(X, 6,2, max_iter=6)
-print("Iter 6: ", time.time()-t0)
+# t0 = time.time()
+# funct(X, 6,2, max_iter=6)
+# print("Iter 6: ", time.time()-t0)
 
-t0 = time.time()
-funct(X, 6,2, max_iter=7)
-print("Iter 7: ", time.time()-t0)
+# t0 = time.time()
+# funct(X, 6,2, max_iter=7)
+# print("Iter 7: ", time.time()-t0)
 
-t0 = time.time()
-funct(X, 6,2, max_iter=8)
-print("Iter 8: ", time.time()-t0)
+# t0 = time.time()
+# funct(X, 6,2, max_iter=8)
+# print("Iter 8: ", time.time()-t0)
 
-t0 = time.time()
-funct(X, 6,2, max_iter=9)
-print("Iter 9: ", time.time()-t0)
+# t0 = time.time()
+# funct(X, 6,2, max_iter=9)
+# print("Iter 9: ", time.time()-t0)
 
-t0 = time.time()
-funct(X, 6,2, max_iter=10)
-print("Iter 10: ", time.time()-t0)
+# t0 = time.time()
+# funct(X, 6,2, max_iter=10)
+# print("Iter 10: ", time.time()-t0)
 
-t0 = time.time()
-funct(X, 6,2, max_iter=11)
-print("Iter 11: ", time.time()-t0)
+# t0 = time.time()
+# funct(X, 6,2, max_iter=11)
+# print("Iter 11: ", time.time()-t0)
 
-t0 = time.time()
-funct(X, 6,2, max_iter=12)
-print("Iter 12: ", time.time()-t0)
+# t0 = time.time()
+# funct(X, 6,2, max_iter=12)
+# print("Iter 12: ", time.time()-t0)
 
-t0 = time.time()
-funct(X, 6,2, max_iter=13)
-print("Iter 13: ", time.time()-t0)
+# t0 = time.time()
+# funct(X, 6,2, max_iter=13)
+# print("Iter 13: ", time.time()-t0)
 
 
 

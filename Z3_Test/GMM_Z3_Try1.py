@@ -2,14 +2,14 @@ from z3 import *
 import random
 
 
-def exp_approx(x, terms=4):
+def exp_approx(x, terms=10):
     return Sum([x**i / math.factorial(i) for i in range(terms)])
 
-def log_approx(x, terms=4):
+def log_approx(x, terms=10):
     return Sum([((-1)**(i+1) * (x - 1)**i) / i for i in range(1, terms + 1)])
 
 
-def check_sigma_zeros(dataset, k, max_iter=100):
+def gmm(dataset, k, max_iter=100):
     rows, columns = dataset.shape
     
     mu_init = [[Real(f'mu_{i}_{j}') for j in range(columns)] for i in range(k)]
@@ -101,7 +101,6 @@ def check_sigma_zeros(dataset, k, max_iter=100):
         lnvar1 = [If(var1[i] == 0, -999999999, log_approx(var1[i])) for i in range(rows)]
         new_loglikelihood = Sum(lnvar1)
 
-        # Check the difference in loglikelihood
         difference = new_loglikelihood - loglikelihood
         loglikelihood = new_loglikelihood
 
@@ -129,4 +128,4 @@ def check_sigma_zeros(dataset, k, max_iter=100):
 
 dataset = np.array([[11, 5], [9, 9], [0, 9], [4, 9], [1, 8], [5, 2], [2, 5], [1, 5]])
 k = 2
-check_sigma_zeros(dataset, k)
+gmm(dataset, k)
