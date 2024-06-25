@@ -148,7 +148,7 @@ X = [[0.99740942, 0.84332644],
 import time
 import sys
 
-filename = 'Time_Test_AP_'+sys.args[1]+'.txt'
+filename = 'Time_Test_AP_'+sys.argv[1]+'.txt'
 
 for i in range(6, 15):    
     t0 = time.time()
