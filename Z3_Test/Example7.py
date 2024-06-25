@@ -144,27 +144,33 @@ X = [[0.99740942, 0.84332644],
 # X = [[0.125 , -0.5],
 #  [0.5, -0.5],
 #  [1, 3.72973]]
+
 import time
+filename = 'Time_Test_AP_'+args[1]+'.txt'
 
-t0 = time.time()
-funct(X, 6,2, max_iter=1)
-print("Iter 1: ", time.time()-t0)
+for i in range(6, 15):    
+    t0 = time.time()
+    funct(X, 6,2, max_iter=i)
+    f = open(filename, "a")
+    f.write(f"Iter {i}: {time.time()-t0}\n")
+    f.close()
+    print()
 
-t0 = time.time()
-funct(X, 6,2, max_iter=2)
-print("Iter 2: ", time.time()-t0)
+# t0 = time.time()
+# funct(X, 6,2, max_iter=2)
+# print("Iter 2: ", time.time()-t0)
 
-t0 = time.time()
-funct(X, 6,2, max_iter=3)
-print("Iter 3: ", time.time()-t0)
+# t0 = time.time()
+# funct(X, 6,2, max_iter=3)
+# print("Iter 3: ", time.time()-t0)
 
-t0 = time.time()
-funct(X, 6,2, max_iter=4)
-print("Iter 4: ", time.time()-t0)
+# t0 = time.time()
+# funct(X, 6,2, max_iter=4)
+# print("Iter 4: ", time.time()-t0)
 
-t0 = time.time()
-funct(X, 6,2, max_iter=5)
-print("Iter 5: ", time.time()-t0)
+# t0 = time.time()
+# funct(X, 6,2, max_iter=5)
+# print("Iter 5: ", time.time()-t0)
 
 # t0 = time.time()
 # funct(X, 6,2, max_iter=6)
@@ -183,7 +189,7 @@ print("Iter 5: ", time.time()-t0)
 # print("Iter 9: ", time.time()-t0)
 
 # t0 = time.time()
-# funct(X, 6,2, max_iter=10)
+# funct(X, 6,2, max_iter=10)cd 
 # print("Iter 10: ", time.time()-t0)
 
 # t0 = time.time()
