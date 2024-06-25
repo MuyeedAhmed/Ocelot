@@ -150,7 +150,7 @@ import sys
 
 filename = 'Time_Test_AP_'+sys.argv[1]+'.txt'
 
-for i in range(6, 15):    
+for i in range(1, 15):    
     t0 = time.time()
     funct(X, 6,2, max_iter=i)
     f = open(filename, "a")
