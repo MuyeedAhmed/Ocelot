@@ -73,8 +73,8 @@ def funct(X, n_samples, dimension, max_iter=1, damping=0.5):
                 max_AS1 = If(n_samples > 1, Max(*[A1[i][kk] + S1[i][kk] for kk in range(n_samples) if kk != k]), 0)
                 max_AS2 = If(n_samples > 1, Max(*[A2[i][kk] + S2[i][kk] for kk in range(n_samples) if kk != k]), 0)
                 
-                s.add(R_new1[i][k] == damping * R1[i][k] + (1 - damping) * (S1[i][k] - max_AS1))
-                s.add(R_new2[i][k] == damping * R2[i][k] + (1 - damping) * (S2[i][k] - max_AS2))
+                R_new1[i][k] = damping * R1[i][k] + (1 - damping) * (S1[i][k] - max_AS1)
+                R_new2[i][k] = damping * R2[i][k] + (1 - damping) * (S2[i][k] - max_AS2)
 
         R1 = R_new1
         R2 = R_new2
@@ -87,11 +87,11 @@ def funct(X, n_samples, dimension, max_iter=1, damping=0.5):
                 sum_Rp1 = Sum([If(j != i, Max(R1[j][k], 0), 0) for j in range(n_samples)])
                 sum_Rp2 = Sum([If(j != i, Max(R2[j][k], 0), 0) for j in range(n_samples)])
                 if i != k:
-                    s.add(A_new1[i][k] == damping * A1[i][k] + (1 - damping) * Min(0, R1[k][k] + sum_Rp1))
-                    s.add(A_new2[i][k] == damping * A2[i][k] + (1 - damping) * Min(0, R2[k][k] + sum_Rp2))
+                    A_new1[i][k] = damping * A1[i][k] + (1 - damping) * Min(0, R1[k][k] + sum_Rp1)
+                    A_new2[i][k] = damping * A2[i][k] + (1 - damping) * Min(0, R2[k][k] + sum_Rp2)
                 else:
-                    s.add(A_new1[i][k] == damping * A1[i][k] + (1 - damping) * sum_Rp1)
-                    s.add(A_new2[i][k] == damping * A2[i][k] + (1 - damping) * sum_Rp2)
+                    A_new1[i][k] = damping * A1[i][k] + (1 - damping) * sum_Rp1
+                    A_new2[i][k] = damping * A2[i][k] + (1 - damping) * sum_Rp2
         A1 = A_new1
         A2 = A_new2
 
@@ -148,9 +148,10 @@ X = [[0.99740942, 0.84332644],
 import time
 import sys
 
-filename = 'Time_Test_AP_'+sys.argv[1]+'.txt'
+filename = 'Time_Test_AP_'+sys.argv[1]+'_2.txt'
+# filename = 'Time_Test_AP_M1.txt'
 
-for i in range(1, 15):    
+for i in range(1, 10):    
     t0 = time.time()
     funct(X, 6,2, max_iter=i)
     f = open(filename, "a")
