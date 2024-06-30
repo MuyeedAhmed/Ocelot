@@ -2,14 +2,14 @@ from z3 import *
 import random
 import numpy as np
 
-def exp_approx(x, terms=10):
+def exp_approx(x, terms=4):
     return Sum([x**i / math.factorial(i) for i in range(terms)])
 
-def log_approx(x, terms=10):
+def log_approx(x, terms=4):
     return Sum([((-1)**(i+1) * (x - 1)**i) / i for i in range(1, terms + 1)])
 
 
-def gmm(data, k, max_iter=4):
+def gmm(data, k, max_iter=2):
     rows, columns = data.shape
     
     s = Solver()
@@ -128,12 +128,12 @@ def gmm(data, k, max_iter=4):
     predictions1 = [Int(f'pred1_{i}') for i in range(rows)]
     predictions2 = [Int(f'pred2_{i}') for i in range(rows)]
     for i in range(rows):
-        # s.add(predictions1[i] == If(gamma_og1[i][0] > gamma_og1[i][1], 0, 1))
-        # s.add(predictions2[i] == If(gamma_og2[i][0] > gamma_og2[i][1], 0, 1))
-        predictions1[i] = If(gamma_og1[i][0] > gamma_og1[i][1], 0, 1)
-        predictions2[i] = If(gamma_og2[i][0] > gamma_og2[i][1], 0, 1)
+        s.add(predictions1[i] == If(gamma_og1[i][0] > gamma_og1[i][1], 0, 1))
+        s.add(predictions2[i] == If(gamma_og2[i][0] > gamma_og2[i][1], 0, 1))
+        # predictions1[i] = If(gamma_og1[i][0] > gamma_og1[i][1], 0, 1)
+        # predictions2[i] = If(gamma_og2[i][0] > gamma_og2[i][1], 0, 1)
 
-    s.add(Or([predictions1[i] == predictions2[i] for i in range(rows)]))
+    s.add(Or([predictions1[i] != predictions2[i] for i in range(rows)]))
     
     if s.check() == sat:
         print("True")
