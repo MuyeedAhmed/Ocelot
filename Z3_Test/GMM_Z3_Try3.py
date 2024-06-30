@@ -22,9 +22,9 @@ def gmm(data, k, max_iter=4):
     for i in range(k):
         for j in range(columns):
             mu1[i][j] = dataset[i][j]
-    for i in range(k, k+k):
+    for i in range(k):
         for j in range(columns):
-            mu2[i][j] = dataset[i][j]
+            mu2[i][j] = dataset[i+1][j]
 
     # dsi_k1_1 = Int('dsi1_1')
     # dsi_k2_1 = Int('dsi2_1')
@@ -128,8 +128,10 @@ def gmm(data, k, max_iter=4):
     predictions1 = [Int(f'pred1_{i}') for i in range(rows)]
     predictions2 = [Int(f'pred2_{i}') for i in range(rows)]
     for i in range(rows):
-        s.add(predictions1[i] == If(gamma_og1[i][0] > gamma_og1[i][1], 0, 1))
-        s.add(predictions2[i] == If(gamma_og2[i][0] > gamma_og2[i][1], 0, 1))
+        # s.add(predictions1[i] == If(gamma_og1[i][0] > gamma_og1[i][1], 0, 1))
+        # s.add(predictions2[i] == If(gamma_og2[i][0] > gamma_og2[i][1], 0, 1))
+        predictions1[i] = If(gamma_og1[i][0] > gamma_og1[i][1], 0, 1)
+        predictions2[i] = If(gamma_og2[i][0] > gamma_og2[i][1], 0, 1)
 
     s.add(Or([predictions1[i] == predictions2[i] for i in range(rows)]))
     
@@ -154,11 +156,11 @@ def gmm(data, k, max_iter=4):
         #     for j in range(k):
         #         print(f'gamma_og1_{i}_{j} = {model.evaluate(gamma_og2[i][j])}')
         
-        for itr in range(max_iter):
-            for i in range(rows):
-                for j in range(k):
-                    if i == 6 and j == 1:
-                        print(f'gamma1_{i}_{j}_{itr} = {model.evaluate(conditional_iters[itr][i][j])}')
+        # for itr in range(max_iter):
+        #     for i in range(rows):
+        #         for j in range(k):
+        #             if i == 6 and j == 1:
+        #                 print(f'gamma1_{i}_{j}_{itr} = {model.evaluate(conditional_iters[itr][i][j])}')
         
     else:
         print("False")
