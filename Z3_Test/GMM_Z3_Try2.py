@@ -12,7 +12,7 @@ def log_approx(x, terms=10):
 def gmm(dataset, k, max_iter=100):
     rows, columns = dataset.shape
     
-    mu_init = [[Real(f'mu_{i}_{j}') for j in range(columns)] for i in range(k)]
+    mu_init = [[Real(f'mu_init_{i}_{j}') for j in range(columns)] for i in range(k)]
     mu = [[Real(f'mu_{i}_{j}') for j in range(columns)] for i in range(k)]
     
     sigma = [[[Real(f'sigma_{i}_{j}_{l}') for l in range(columns)] for j in range(columns)] for i in range(k)]
@@ -31,7 +31,7 @@ def gmm(dataset, k, max_iter=100):
         
         s.add(If(dsi_k1 == index, And(mu[0][0] == dataset[index][0], mu[0][1] == dataset[index][1]), True))
         s.add(If(dsi_k2 == index, And(mu[1][0] == dataset[index][0], mu[1][1] == dataset[index][1]), True))
-    print()
+    
     for i in range(k):
         cov_matrix = np.cov(dataset, rowvar=False) + np.eye(columns) * 1e-6
         for r in range(columns):
@@ -68,7 +68,7 @@ def gmm(dataset, k, max_iter=100):
         pi_new = [Real(f"pi_new_1_{itr}"), Real("pi_new_2_{itr}")]
 
         for j in range(k):
-            s.add(pi_new[j] == Nk[j] / rows)
+            pi_new[j] = Nk[j] / rows
 
         mu_new = [[Real(f'mu_{i}_{j}_{itr}') for j in range(columns)] for i in range(k)]
         for j in range(k):
@@ -88,16 +88,16 @@ def gmm(dataset, k, max_iter=100):
         for j in range(k):
             for r in range(columns):
                 for c in range(columns):
-                    diff = [Real(f'diff_{i}_{r}_{c}_{itr}') for i in range(rows)]
+                    diff = [Real(f'diff_{i}_{r}_{c}') for i in range(rows)]
                     for i in range(rows):
                         diff[i] = dataset[i][r] - mu[j][r]
                     s.add(sigma_new[j][r][c] == (Sum([gamma[i][j] * diff[i] * (dataset[i][c] - mu[j][c]) for i in range(rows)]) / Nk[j]) + (If(r == c, 1e-6, 0)))
         sigma = sigma_new
-        # # Update loglikelihood
-        # cond_dist = [[Real(f'cond_dist_prod_{i}_{j}') for j in range(k)] for i in range(rows)]
-        # for i in range(rows):
-        #     for j in range(k):
-        #         cond_dist[i][j] = conditional_distribution[i][j] * pi_new[j]
+        # Update loglikelihood
+        cond_dist = [[Real(f'cond_dist_prod_{i}_{j}') for j in range(k)] for i in range(rows)]
+        for i in range(rows):
+            for j in range(k):
+                cond_dist[i][j] = conditional_distribution[i][j] * pi_new[j]
                 
         # var1 = [Sum([cond_dist[i][j] for j in range(k)]) for i in range(rows)]
         # lnvar1 = [If(var1[i] == 0, -999999999, log_approx(var1[i])) for i in range(rows)]

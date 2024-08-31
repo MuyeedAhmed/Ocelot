@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import multivariate_normal
 
-def fit_gaussian_mixture_model(dataset, k, tol=0.001, max_iter=1000):
+def fit_gaussian_mixture_model(dataset, k, tol=0.001, max_iter=2):
     # Initialization
     data = pd.DataFrame(dataset)
     rows, columns = data.shape
@@ -16,7 +16,9 @@ def fit_gaussian_mixture_model(dataset, k, tol=0.001, max_iter=1000):
     # Random initialization of means
     for i in range(k):
         mu[i] = data.sample().values[0]
-
+    # mu[0] = [9,9]
+    # mu[1] = [11,5]
+    
     sigma = []
     for i in range(k):
         sigma.append(np.cov(dataset, rowvar=False) + np.eye(columns) * 1e-6)
@@ -44,7 +46,6 @@ def fit_gaussian_mixture_model(dataset, k, tol=0.001, max_iter=1000):
         denominator = np.sum(numerator, axis=1)[:, np.newaxis]
         gamma = numerator / denominator
 
-        
         # m-step        
         Nk = np.sum(gamma, axis=0)
         pi = Nk / rows
@@ -69,13 +70,13 @@ def fit_gaussian_mixture_model(dataset, k, tol=0.001, max_iter=1000):
         iterations += 1
 
     # print('Fit in', iterations, 'iterations.')
-
+    print(gamma)
     predictions = np.argmax(gamma, axis=1)
 
     return mu, sigma, pi, predictions
 
 # Example usage
-dataset = np.array([[11,5], [9,9], [0,9], [4,9], [1,8], [5,2], [2,5], [1,5]])
+dataset = np.array([[11,5], [9,9], [0,9], [4,9]])
 k = 2
 mu, sigma, pi, predictions = fit_gaussian_mixture_model(dataset, k)
 # print("Means:", mu)
