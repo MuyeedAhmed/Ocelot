@@ -51,7 +51,7 @@ def pairwise_knn(X):
 
     _lrd = [Real(f'_lrd_{i}') for i in range(num_points)]
     for i in range(num_points):
-        s.add(_lrd[i] == 1/((reach_dist_array[i][0]+reach_dist_array[i][1])/2))
+        s.add(_lrd[i] == 1/((reach_dist_array[i][0]+reach_dist_array[i][1])/2 + 1e-10))
 
     lrd_ratios_array = [[Real(f'lrd_ratios_array_{i}_{j}') for j in range(2)] for i in range(num_points)]
     for i in range(num_points):
@@ -64,6 +64,10 @@ def pairwise_knn(X):
     for i in range(num_points):
         s.add(_nof[i] == -1*((lrd_ratios_array[i][0]+lrd_ratios_array[i][1])/2))
 
+    labels = [Int(f'labels_{i}') for i in range(num_points)]
+
+    for i in range(num_points):
+        s.add(If(_nof[i] > -1.5, labels[i] == 1, labels[i] == -1))
 
     if s.check() == sat:
         model = s.model()
@@ -89,6 +93,9 @@ def pairwise_knn(X):
 
         nof_result = [model.evaluate(_nof[i]) for i in range(num_points)]
         print(nof_result)
+
+        labels_result = [model.evaluate(labels[i]) for i in range(num_points)]
+        print(labels_result)
 
     else:
         print("No solution found.")
