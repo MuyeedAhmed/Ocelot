@@ -14,17 +14,14 @@ def Min(*args):
     return If(args[0] < args[1], args[0], args[1])
 
 def funct(n_samples, dimension, max_iter=1, damping=0.5):
-        
-    
     # preference = np.median(Sdist)
     # np.fill_diagonal(Sdist, preference)
-    
     s = Solver()
     X = [[Real(f'x_{i}_{j}') for j in range(dimension)] for i in range(n_samples)]
     # Sp1 = [[Real(f'S1_{i}_{j}') for j in range(n_samples)] for i in range(n_samples)]
     # Sp2 = [[Real(f'S2_{i}_{j}') for j in range(n_samples)] for i in range(n_samples)]
     
-    Sdist = [[Real(f'S1_{i}_{j}') for j in range(n_samples)] for i in range(n_samples)]
+    Sdist = [[Real(f'Sdist_{i}_{j}') for j in range(n_samples)] for i in range(n_samples)]
     
     for i in range(n_samples):
         for j in range(n_samples):
@@ -100,8 +97,8 @@ def funct(n_samples, dimension, max_iter=1, damping=0.5):
                 A_new1[i][k] = damping * A1[i][k] + (1 - damping) * sum_Rp1
                 A_new2[i][k] = damping * A2[i][k] + (1 - damping) * sum_Rp2
         
-        exemplars1 = [Bool(f'exemplar_{i}_{iteration}') for i in range(n_samples)]
-        exemplars2 = [Bool(f'exemplar_{i}_{iteration}') for i in range(n_samples)]
+        exemplars1 = [Bool(f'exemplar1_{i}_{iteration}') for i in range(n_samples)]
+        exemplars2 = [Bool(f'exemplar2_{i}_{iteration}') for i in range(n_samples)]
         for i in range(n_samples):
             exemplars1[i] = (A_new1[i][i] + R_new1[i][i] > 0)
             exemplars2[i] = (A_new2[i][i] + R_new2[i][i] > 0)
