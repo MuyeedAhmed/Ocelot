@@ -28,7 +28,7 @@ def HAC():
     distance = [[Real(f'distance_{i}_{j}') for j in range(n)] for i in range(n)]
     s = Solver()
     
-    
+
     for i in range(n):
         for j in range(n):
             distance[i][j] = Sum([(data_points[i][k] - data_points[j][k])**2 for k in range(d)])
@@ -114,28 +114,47 @@ def plot(result_X, clusters_single, clusters_ward):
     plt.figure(figsize=(4, 6))
     unique_clusters = np.unique(clusters_single)
     for cluster in unique_clusters:
+        if cluster == 0:
+            shape = 'v'
+            c = 'darkblue'
+        elif cluster == 1:
+            shape = '^'
+            c = 'orange'
+        else:
+            shape = '>'
+            c = 'green'
         points = result_X[clusters_single == cluster]
-        plt.scatter(points[:, 0], points[:, 1], label=f"Cluster {cluster}")
+        plt.scatter(points[:, 0], points[:, 1], s=70,marker=shape,c=c, label=f"Cluster {cluster}")
     # plt.xlabel('X-axis')
     # plt.ylabel('Y-axis')
     # plt.title('Clustered Data Points')
-    plt.legend()
+    plt.legend(fontsize=14)
+    plt.xticks(fontsize=12)
+    plt.yticks(fontsize=12)    
     plt.savefig('../Figures/Examples/HAC_Single.pdf', bbox_inches='tight')
-    plt.show()
+    # plt.show()
     # Ward
     plt.figure(figsize=(4, 6))
     unique_clusters = np.unique(clusters_ward)
-    print(unique_clusters)
     for cluster in unique_clusters:
-        print(cluster)
+        if cluster == 0:
+            shape = 'v'
+            c = 'darkblue'
+        elif cluster == 1:
+            shape = '^'
+            c = 'orange'
+        else:
+            shape = '>'
+            c = 'green'
         points = result_X[clusters_ward == cluster]
-        print(points)
-        plt.scatter(points[:, 0], points[:, 1], label=f"Cluster {cluster}")
+        plt.scatter(points[:, 0], points[:, 1], s=70,marker=shape,c=c, label=f"Cluster {cluster}")
     # plt.xlabel('X-axis')
     # plt.ylabel('Y-axis')
     # plt.title('Clustered Data Points')
-    plt.legend()
+    plt.legend(fontsize=14)
+    plt.xticks(fontsize=12)
+    plt.yticks(fontsize=12)
     plt.savefig('../Figures/Examples/HAC_Ward.pdf', bbox_inches='tight')
-    plt.show()
+    # plt.show()
     
 HAC()
