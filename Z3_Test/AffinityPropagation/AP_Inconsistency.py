@@ -1,6 +1,5 @@
 from z3 import *
-import numpy as np
-from sklearn.metrics.pairwise import euclidean_distances
+import numpy as np # type: ignore
 import time
 
 
@@ -15,6 +14,7 @@ def Min(*args):
 
 def funct(n_samples, dimension, max_iter=1, damping=0.5):
     s = Solver()
+
     X = [[Real(f'x_{i}_{j}') for j in range(dimension)] for i in range(n_samples)]
     # for i in range(n_samples-1):
     #     s.add(X[i][0] > X[i+1][0])

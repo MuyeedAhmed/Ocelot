@@ -16,27 +16,25 @@ def funct(n_samples, dimension, max_iter=1, damping=0.5):
     s = Solver()
 
     X = [[Real(f'x_{i}_{j}') for j in range(dimension)] for i in range(n_samples)]
-
+    preference = Real('preference')
     Sdist = [[Real(f'Sdist_{i}_{j}') for j in range(n_samples)] for i in range(n_samples)]
     
     for i in range(n_samples):
         for j in range(n_samples):
             Sdist[i][j] = Sum([(X[i][k] - X[j][k])**2 for k in range(dimension)])
    
-    """Mean"""
-    average = Sum([Sdist[i][j] for i in range(n_samples) for j in range(n_samples)])/(n_samples*n_samples)
-    for i in range(n_samples):
-        s.add(Sdist[i][i] == average)
 
     S = [[Real(f'S_{i}_{j}') for j in range(n_samples)] for i in range(n_samples)]
-    # noise = [[Real(f'noise_{i}_{j}') for j in range(n_samples)] for i in range(n_samples)]
     
     for i in range(n_samples):
         for j in range(n_samples):
+            if i != j:
             # s.add(S[i][j] == Sdist[i][j] + noise[i][j])            
             # s.add(Or(noise[i][j] == (2.220446049250313e-16 * S[i][j] + 2.2250738585072014e-308 * 100) * -6, noise[i][j] == (2.220446049250313e-16 * S[i][j] + 2.2250738585072014e-308 * 100) * 6))
-            s.add(S[i][j] == Sdist[i][j])            
-            
+                s.add(S[i][j] == Sdist[i][j])            
+            else:
+                s.add(S[i][j] == preference)            
+
     A = [[[Real(f'A_{i}_{j}_{iter}') for j in range(n_samples)] for i in range(n_samples)] for iter in range(max_iter+2)]
     R = [[[Real(f'R_{i}_{j}_{iter}') for j in range(n_samples)] for i in range(n_samples)] for iter in range(max_iter+2)]
     
@@ -117,5 +115,5 @@ def funct(n_samples, dimension, max_iter=1, damping=0.5):
 
 
 t0 = time.time()
-funct(5, 2, max_iter=20)
+funct(3, 2, max_iter=20)
 print(time.time()-t0)

@@ -3,6 +3,8 @@ import numpy as np # type: ignore
 import time
 
 
+
+
 def Max(*args):
     max_val = args[0]
     for i in range(1, len(args)):
@@ -13,36 +15,39 @@ def Min(*args):
     return If(args[0] < args[1], args[0], args[1])
 
 def funct(n_samples, dimension, max_iter=1, damping=0.5):
-    # preference = np.median(Sdist)
-    # np.fill_diagonal(Sdist, preference)
+    
     s = Solver()
     X = [[Real(f'x_{i}_{j}') for j in range(dimension)] for i in range(n_samples)]
-    # Sp1 = [[Real(f'S1_{i}_{j}') for j in range(n_samples)] for i in range(n_samples)]
-    # Sp2 = [[Real(f'S2_{i}_{j}') for j in range(n_samples)] for i in range(n_samples)]
     
+    preference = Real('preference')
     Sdist = [[Real(f'Sdist_{i}_{j}') for j in range(n_samples)] for i in range(n_samples)]
-    
-    for i in range(n_samples):
-        for j in range(n_samples):
-            distance = sum([(X[i][k] - X[j][k])**2 for k in range(dimension)])
-            Sdist[i][j] = distance
-    """Mean"""
-    average = Sum([Sdist[i][j] for i in range(n_samples) for j in range(n_samples)])/(n_samples*n_samples)
-    for i in range(n_samples):
-        s.add(Sdist[i][i] == average)
-
     S1 = [[Real(f'S1_{i}_{j}') for j in range(n_samples)] for i in range(n_samples)]
     S2 = [[Real(f'S2_{i}_{j}') for j in range(n_samples)] for i in range(n_samples)]
-    noise1 = [[Real(f'noise1_{i}_{j}') for j in range(n_samples)] for i in range(n_samples)]
-    noise2 = [[Real(f'noise2_{i}_{j}') for j in range(n_samples)] for i in range(n_samples)]
+    # noise1 = [[Real(f'noise1_{i}_{j}') for j in range(n_samples)] for i in range(n_samples)]
+    # noise2 = [[Real(f'noise2_{i}_{j}') for j in range(n_samples)] for i in range(n_samples)]
 
     for i in range(n_samples):
         for j in range(n_samples):
-            s.add(S1[i][j] == Sdist[i][j] + noise1[i][j])
-            s.add(S2[i][j] == Sdist[i][j] + noise2[i][j])
+            s.add(Sdist[i][j] == -1*Sum([(X[i][k] - X[j][k])**2 for k in range(dimension)]))
+
+    for i in range(n_samples):
+        for j in range(n_samples):
+            # s.add(Or(noise1[i][j] == (2.220446049250313e-16 * Sdist[i][j] + 2.2250738585072014e-308 * 100) * -6, noise1[i][j] == (2.220446049250313e-16 * Sdist[i][j] + 2.2250738585072014e-308 * 100) * 6))
+            # s.add(Or(noise2[i][j] == (2.220446049250313e-16 * Sdist[i][j] + 2.2250738585072014e-308 * 100) * -6, noise2[i][j] == (2.220446049250313e-16 * Sdist[i][j] + 2.2250738585072014e-308 * 100) * 6))
+            # s.add(Or(noise1[i][j] == -0.6, noise1[i][j] == 0.6))
+            # s.add(Or(noise2[i][j] == -0.00006, noise2[i][j] == 0.00006))
             
-            s.add(Or(noise1[i][j] == (2.220446049250313e-16 * S1[i][j] + 2.2250738585072014e-308 * 100) * -6, noise1[i][j] == (2.220446049250313e-16 * S1[i][j] + 2.2250738585072014e-308 * 100) * 6))
-            s.add(Or(noise2[i][j] == (2.220446049250313e-16 * S2[i][j] + 2.2250738585072014e-308 * 100) * -6, noise2[i][j] == (2.220446049250313e-16 * S2[i][j] + 2.2250738585072014e-308 * 100) * 6))
+            if i != j:
+                s.add(S1[i][j] == -1*Sum([(X[i][k] - X[j][k])**2 for k in range(dimension)]) + (2.220446049250313e-16 * Sdist[i][j] + 2.2250738585072014e-308 * 100) * 6)
+                s.add(S2[i][j] == -1*Sum([(X[i][k] - X[j][k])**2 for k in range(dimension)]) - (2.220446049250313e-16 * Sdist[i][j] + 2.2250738585072014e-308 * 100) * 6)
+                # s.add(S1[i][j] == -1*Sum([(X[i][k] - X[j][k])**2 for k in range(dimension)]) + noise1[i][j])
+                # s.add(S2[i][j] == -1*Sum([(X[i][k] - X[j][k])**2 for k in range(dimension)]) + noise2[i][j])
+            else:
+                # s.add(S1[i][j] == preference + noise1[i][j])
+                # s.add(S2[i][j] == preference + noise2[i][j])
+                s.add(S1[i][j] == preference + (2.220446049250313e-16 * Sdist[i][j] + 2.2250738585072014e-308 * 100) * 6)
+                s.add(S2[i][j] == preference - (2.220446049250313e-16 * Sdist[i][j] + 2.2250738585072014e-308 * 100) * 6)
+                
             
     A1 = [[[Real(f'A1_{i}_{j}_{iter}') for j in range(n_samples)] for i in range(n_samples)] for iter in range(max_iter+1)]
     A2 = [[[Real(f'A2_{i}_{j}_{iter}') for j in range(n_samples)] for i in range(n_samples)] for iter in range(max_iter+1)]
@@ -51,10 +56,10 @@ def funct(n_samples, dimension, max_iter=1, damping=0.5):
     
     for i in range(n_samples):
         for j in range(n_samples):
-            s.add(A1[0][i][j] == 0)
-            s.add(R1[0][i][j] == 0)
-            s.add(A2[0][i][j] == 0)
-            s.add(R2[0][i][j] == 0)
+            A1[0][i][j] = RealVal(0)
+            R1[0][i][j] = RealVal(0)
+            A2[0][i][j] = RealVal(0)
+            R2[0][i][j] = RealVal(0)
             
     for iteration in range(max_iter):
         for i in range(n_samples):
@@ -79,15 +84,15 @@ def funct(n_samples, dimension, max_iter=1, damping=0.5):
 
                 s.add(A1[iteration+1][i][k] == damping * A1[iteration][i][k] + (1 - damping) * sum_Rp1)
                 s.add(A2[iteration+1][i][k] == damping * A2[iteration][i][k] + (1 - damping) * sum_Rp2)
-        
+        if i < 2:
+            continue
 
         s.push()
         exemplars1 = [Bool(f'exemplar1_{i}_{iteration}') for i in range(n_samples)]
         exemplars2 = [Bool(f'exemplar2_{i}_{iteration}') for i in range(n_samples)]
         for i in range(n_samples):
             s.add(exemplars1[i] == (A1[iteration][i][i] + R1[iteration][i][i] > 0))
-            s.add(exemplars2[i] == (A2[iteration+1][i][i] + R2[iteration+1][i][i] > 0))
-
+            s.add(exemplars2[i] == (A2[iteration][i][i] + R2[iteration][i][i] > 0))
 
         s.add(Or([exemplars1[i] != exemplars2[i] for i in range(n_samples)]))
         if s.check() == sat:
@@ -108,5 +113,6 @@ def funct(n_samples, dimension, max_iter=1, damping=0.5):
 
 
 t0 = time.time()
-funct(3, 1, max_iter=20)
+funct(5, 2, max_iter=20)
 print(time.time()-t0)
+
