@@ -84,8 +84,7 @@ def funct(n_samples, dimension, max_iter=1, damping=0.5):
 
                 s.add(A1[iteration+1][i][k] == damping * A1[iteration][i][k] + (1 - damping) * sum_Rp1)
                 s.add(A2[iteration+1][i][k] == damping * A2[iteration][i][k] + (1 - damping) * sum_Rp2)
-        if i < 2:
-            continue
+        
 
         s.push()
         exemplars1 = [Bool(f'exemplar1_{i}_{iteration}') for i in range(n_samples)]
@@ -113,6 +112,5 @@ def funct(n_samples, dimension, max_iter=1, damping=0.5):
 
 
 t0 = time.time()
-funct(5, 2, max_iter=20)
+funct(3, 2, max_iter=20)
 print(time.time()-t0)
-
