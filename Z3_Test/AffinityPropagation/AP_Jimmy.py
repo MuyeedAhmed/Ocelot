@@ -122,6 +122,6 @@ def funct(n_samples, dimension, max_iter=1, damping=0.5):
 
 
 t0 = time.time()
-funct(3, 2, max_iter=4)
+funct(3, 2, max_iter=3)
 print(time.time()-t0)
 
