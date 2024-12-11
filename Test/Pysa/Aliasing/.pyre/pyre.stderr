@@ -1,0 +1,674 @@
+2024-06-02 00:02:41,470 [PID 52083] INFO No binary specified, looking for `pyre.bin` in PATH
+2024-06-02 00:02:41,471 [PID 52083] INFO Pyre binary is located at `/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/bin/pyre.bin`
+2024-06-02 00:02:41,471 [PID 52083] INFO Could not determine the number of Pyre workers from configuration. Auto-set the value to 7.
+2024-06-02 00:02:41,484 [PID 52083] INFO No typeshed specified, looking for it...
+2024-06-02 00:02:41,484 [PID 52083] INFO Found: `/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed`
+2024-06-02 00:02:41,498 [PID 52083] INFO Writing arguments into /var/folders/sl/252wdjh91f11c0qkl8k8_y4h0000gn/T/pyre_arguments_4_mm5hw9.json...
+2024-06-02 00:02:41,498 [PID 52083] DEBUG Arguments:
+{
+  "source_paths": {
+    "kind": "simple",
+    "paths": [
+      "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/Aliasing"
+    ]
+  },
+  "search_paths": [
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$markupsafe",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$mypy_django_plugin",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$tomli",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$dataclasses_json",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$blinker",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$pure_eval",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$graphql",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$pip",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$click",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$typeguard",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$stack_data",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$asttokens",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$promise",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$django_stubs_ext",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$yaml-stubs",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$prompt_toolkit",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$pytz-stubs",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$parso",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$testslide",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$marshmallow",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$django-stubs",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$flask",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$executing",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$libcst",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$traitlets",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$itsdangerous",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$packaging",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$importlib_metadata",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$asgiref",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$werkzeug",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$zstandard",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$jinja2",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stdlib",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/D3DShot",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/DateTimeRange",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/Deprecated",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/ExifRead",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/Flask-Cors",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/Flask-Migrate",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/Flask-SQLAlchemy",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/JACK-Client",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/Markdown",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/Pillow",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/PyAutoGUI",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/PyMySQL",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/PyScreeze",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/PyYAML",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/Pygments",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/SQLAlchemy",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/Send2Trash",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/aiofiles",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/annoy",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/appdirs",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/aws-xray-sdk",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/babel",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/backports.ssl_match_hostname",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/beautifulsoup4",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/bleach",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/boto",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/braintree",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/cachetools",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/caldav",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/cffi",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/chardet",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/chevron",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/click-spinner",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/colorama",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/commonmark",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/console-menu",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/contextvars",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/croniter",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/dateparser",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/decorator",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/dj-database-url",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/dockerfile-parse",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/docopt",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/docutils",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/editdistance",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/emoji",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/entrypoints",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/first",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/flake8-2020",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/flake8-bugbear",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/flake8-builtins",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/flake8-docstrings",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/flake8-plugin-utils",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/flake8-rst-docstrings",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/flake8-simplify",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/flake8-typing-imports",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/fpdf2",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/gdb",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/google-cloud-ndb",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/hdbcli",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/html5lib",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/httplib2",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/humanfriendly",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/ibm-db",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/influxdb-client",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/invoke",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/jmespath",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/jsonschema",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/keyboard",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/ldap3",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/mock",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/mypy-extensions",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/mysqlclient",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/netaddr",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/oauthlib",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/openpyxl",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/opentracing",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/paho-mqtt",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/paramiko",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/parsimonious",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/passlib",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/passpy",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/peewee",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/pep8-naming",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/pika",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/playsound",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/polib",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/prettytable",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/protobuf",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/psutil",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/psycopg2",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/pyOpenSSL",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/pyRFC3339",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/pyasn1",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/pyaudio",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/pycocotools",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/pycurl",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/pyfarmhash",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/pyflakes",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/pyinstaller",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/pynput",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/pyserial",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/pysftp",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/pytest-lazy-fixture",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/python-crontab",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/python-datemath",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/python-dateutil",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/python-gflags",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/python-jose",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/python-nmap",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/python-slugify",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/python-xlib",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/pytz",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/pyvmomi",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/pywin32",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/redis",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/regex",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/requests",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/retry",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/setuptools",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/simplejson",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/singledispatch",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/six",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/slumber",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/stdlib-list",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/stripe",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/tabulate",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/tensorflow",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/termcolor",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/toml",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/toposort",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/tqdm",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/tree-sitter",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/tree-sitter-languages",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/ttkthemes",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/typed-ast",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/tzlocal",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/ujson",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/untangle",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/urllib3",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/vobject",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/waitress",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/whatthepatch",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/xmltodict",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/xxhash",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/zstd",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/zxcvbn"
+  ],
+  "excludes": [],
+  "checked_directory_allowlist": [
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/Aliasing"
+  ],
+  "checked_directory_blocklist": [],
+  "extensions": [],
+  "log_path": "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/Aliasing/.pyre",
+  "global_root": "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/Aliasing",
+  "debug": false,
+  "python_version": {
+    "major": 3,
+    "minor": 8,
+    "micro": 10
+  },
+  "shared_memory": {},
+  "parallel": true,
+  "number_of_workers": 7,
+  "inline_decorators": false,
+  "no_verify": true,
+  "verify_dsl": false,
+  "verify_taint_config_only": false,
+  "save_results_to": "./pysa-runs",
+  "strict": false,
+  "taint_model_paths": [
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/Aliasing"
+  ],
+  "use_cache": false,
+  "build_cache_only": false,
+  "check_invariants": false,
+  "limit_entrypoints": false,
+  "compact_ocaml_heap": false,
+  "saved_state": {
+    "watchman_root": null,
+    "project_name": null,
+    "cache_critical_files": []
+  }
+}
+2024-06-02 00:02:42,216 [PID 52083] INFO  Initializing shared memory (heap_size: 8589934592, dep_table_pow: 27, hash_table_pow: 26)
+2024-06-02 00:02:42,227 [PID 52083] INFO  Verifying taint configuration.
+2024-06-02 00:02:42,244 [PID 52083] PERFORMANCE  Verified taint configuration: 0.015s
+2024-06-02 00:02:42,248 [PID 52083] INFO  Verifying model syntax.
+2024-06-02 00:02:42,252 [PID 52083] INFO  Finding taint models in `/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/Aliasing`.
+2024-06-02 00:02:42,272 [PID 52083] PERFORMANCE  Verified model syntax: 0.026s
+2024-06-02 00:02:42,272 [PID 52083] INFO  Parsing taint models for decorator modes...
+2024-06-02 00:02:42,272 [PID 52083] INFO  Finding taint models in `/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/Aliasing`.
+2024-06-02 00:02:42,273 [PID 52083] PERFORMANCE  Parsed taint models for decorator modes: 0.001s
+2024-06-02 00:02:42,274 [PID 52083] INFO  Starting type checking...
+2024-06-02 00:02:42,284 [PID 52083] INFO  Creating environment...
+2024-06-02 00:02:42,285 [PID 52083] INFO  Building module tracker...
+2024-06-02 00:02:42,605 [PID 52083] PERFORMANCE  Module tracker built: 0.320s
+2024-06-02 00:02:42,688 [PID 52083] PERFORMANCE  Full environment built: 0.411s
+2024-06-02 00:02:42,689 [PID 52083] INFO  Found 5604 modules
+2024-06-02 00:02:42,689 [PID 52083] INFO  Collecting all definitions...
+2024-06-02 00:02:47,635 [PID 52083] PERFORMANCE  Collected definitions (defines: 96573): 4.943s
+2024-06-02 00:02:47,637 [PID 52083] INFO  Checking 96573 functions...
+2024-06-02 00:03:02,341 [PID 52083] INFO  Processed 4829 of 96573 functions
+2024-06-02 00:03:08,715 [PID 52083] INFO  Processed 9658 of 96573 functions
+2024-06-02 00:03:14,404 [PID 52083] INFO  Processed 14487 of 96573 functions
+2024-06-02 00:03:15,129 [PID 52083] INFO  Processed 19316 of 96573 functions
+2024-06-02 00:03:16,312 [PID 52083] INFO  Processed 24145 of 96573 functions
+2024-06-02 00:03:18,756 [PID 52083] INFO  Processed 28974 of 96573 functions
+2024-06-02 00:03:19,492 [PID 52083] INFO  Processed 33803 of 96573 functions
+2024-06-02 00:03:28,900 [PID 52083] INFO  Processed 38632 of 96573 functions
+2024-06-02 00:03:33,756 [PID 52083] INFO  Processed 43461 of 96573 functions
+2024-06-02 00:03:36,853 [PID 52083] INFO  Processed 48290 of 96573 functions
+2024-06-02 00:03:38,162 [PID 52083] INFO  Processed 53119 of 96573 functions
+2024-06-02 00:03:39,194 [PID 52083] INFO  Processed 57948 of 96573 functions
+2024-06-02 00:03:43,275 [PID 52083] INFO  Processed 62777 of 96573 functions
+2024-06-02 00:03:47,959 [PID 52083] INFO  Processed 67606 of 96573 functions
+2024-06-02 00:03:48,440 [PID 52083] INFO  Processed 72435 of 96573 functions
+2024-06-02 00:03:54,152 [PID 52083] INFO  Processed 77264 of 96573 functions
+2024-06-02 00:03:54,779 [PID 52083] INFO  Processed 82093 of 96573 functions
+2024-06-02 00:03:54,966 [PID 52083] INFO  Processed 86922 of 96573 functions
+2024-06-02 00:03:55,570 [PID 52083] INFO  Processed 91751 of 96573 functions
+2024-06-02 00:03:55,935 [PID 52083] INFO  Processed 96573 of 96573 functions
+2024-06-02 00:03:55,935 [PID 52083] PERFORMANCE  Check_TypeCheck: 68.303s
+2024-06-02 00:03:55,935 [PID 52083] MEMORY  Shared memory size post-typecheck (size: 236)
+2024-06-02 00:03:55,937 [PID 52083] INFO  Computing class hierarchy graph...
+2024-06-02 00:03:57,568 [PID 52083] PERFORMANCE  Computed class hierarchy graph: 1.630s
+2024-06-02 00:03:57,568 [PID 52083] INFO  Computing class intervals...
+2024-06-02 00:03:57,911 [PID 52083] PERFORMANCE  Computed class intervals: 0.344s
+2024-06-02 00:03:58,019 [PID 52083] INFO  Fetching initial callables to analyze...
+2024-06-02 00:03:58,603 [PID 52083] WARNING  In module `jinja2.environment`, the parameter name `filter_func` is used as a function name. This function will NOT be analyzed.
+2024-06-02 00:03:58,604 [PID 52083] WARNING  In module `jinja2.environment`, the parameter name `log_function` is used as a function name. This function will NOT be analyzed.
+2024-06-02 00:03:59,524 [PID 52083] WARNING  In module `pip._vendor.distlib._backport.shutil`, the parameter name `onerror` is used as a function name. This function will NOT be analyzed.
+2024-06-02 00:03:59,958 [PID 52083] PERFORMANCE  Fetched initial callables to analyze (definitions: 21550, internals: 4, stubs: 55923): 1.938s
+2024-06-02 00:03:59,958 [PID 52083] INFO  Parsing taint models...
+2024-06-02 00:04:01,008 [PID 52083] INFO  Finding taint models in `/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/Aliasing`.
+2024-06-02 00:04:01,014 [PID 52083] PERFORMANCE  Parsed taint models (models: 2, queries: 0): 1.056s
+2024-06-02 00:04:01,014 [PID 52083] INFO  Computing inferred models...
+2024-06-02 00:04:02,011 [PID 52083] PERFORMANCE  Computed inferred models (models: 804): 0.997s
+2024-06-02 00:04:02,248 [PID 52083] INFO  Computing overrides...
+2024-06-02 00:04:03,634 [PID 52083] WARNING  `google.protobuf.message.Message.ClearField` has 57 overrides, this might slow down the analysis considerably.
+2024-06-02 00:04:03,636 [PID 52083] WARNING  `google.protobuf.message.Message.__init__` has 58 overrides, this might slow down the analysis considerably.
+2024-06-02 00:04:03,636 [PID 52083] WARNING  `libcst._nodes.base.CSTNode._codegen_impl` has 102 overrides, this might slow down the analysis considerably.
+2024-06-02 00:04:03,636 [PID 52083] WARNING  `libcst._nodes.base.CSTNode._visit_and_replace_children` has 119 overrides, this might slow down the analysis considerably.
+2024-06-02 00:04:03,636 [PID 52083] WARNING  `object.__eq__` has 601 overrides, this might slow down the analysis considerably.
+2024-06-02 00:04:03,636 [PID 52083] WARNING  `object.__hash__` has 163 overrides, this might slow down the analysis considerably.
+2024-06-02 00:04:03,636 [PID 52083] WARNING  `object.__init__` has 2367 overrides, this might slow down the analysis considerably.
+2024-06-02 00:04:03,636 [PID 52083] WARNING  `object.__ne__` has 375 overrides, this might slow down the analysis considerably.
+2024-06-02 00:04:03,636 [PID 52083] WARNING  `object.__reduce__` has 53 overrides, this might slow down the analysis considerably.
+2024-06-02 00:04:03,636 [PID 52083] WARNING  `object.__repr__` has 306 overrides, this might slow down the analysis considerably.
+2024-06-02 00:04:03,636 [PID 52083] WARNING  `object.__setattr__` has 67 overrides, this might slow down the analysis considerably.
+2024-06-02 00:04:03,636 [PID 52083] WARNING  `object.__str__` has 104 overrides, this might slow down the analysis considerably.
+2024-06-02 00:04:03,636 [PID 52083] WARNING  `pika.amqp_object.Method.synchronous` has 66 overrides, this might slow down the analysis considerably.
+2024-06-02 00:04:03,638 [PID 52083] WARNING  `type.__call__` has 286 overrides, this might slow down the analysis considerably.
+2024-06-02 00:04:03,638 [PID 52083] WARNING  `type.__init__` has 2108 overrides, this might slow down the analysis considerably.
+2024-06-02 00:04:03,638 [PID 52083] WARNING  `type.__new__` has 308 overrides, this might slow down the analysis considerably.
+2024-06-02 00:04:03,638 [PID 52083] WARNING  `typing.Collection.__len__` has 69 overrides, this might slow down the analysis considerably.
+2024-06-02 00:04:03,638 [PID 52083] WARNING  `typing.GenericMeta.__getitem__` has 82 overrides, this might slow down the analysis considerably.
+2024-06-02 00:04:03,638 [PID 52083] WARNING  `typing.Iterable.__iter__` has 68 overrides, this might slow down the analysis considerably.
+2024-06-02 00:04:03,638 [PID 52083] WARNING  `typing.NamedTuple.__init__` has 243 overrides, this might slow down the analysis considerably.
+2024-06-02 00:04:03,697 [PID 52083] INFO  Writing the override graph to `./pysa-runs/override-graph.json`
+2024-06-02 00:04:03,783 [PID 52083] PERFORMANCE  Overrides computed: 1.535s
+2024-06-02 00:04:03,783 [PID 52083] INFO  Indexing global constants...
+2024-06-02 00:04:04,868 [PID 52083] PERFORMANCE  Finished constant propagation analysis: 1.085s
+2024-06-02 00:04:04,868 [PID 52083] INFO  Building call graph...
+2024-06-02 00:04:21,073 [PID 52083] INFO  Writing the call graph to `./pysa-runs`
+2024-06-02 00:04:22,833 [PID 52083] PERFORMANCE  Call graph built: 17.965s
+2024-06-02 00:04:22,833 [PID 52083] INFO  Computing dependencies...
+2024-06-02 00:04:22,948 [PID 52083] INFO  Writing the dependency graph to `./pysa-runs/dependency-graph.json`
+2024-06-02 00:04:22,948 [PID 52083] PERFORMANCE  Computed dependencies: 0.116s
+2024-06-02 00:04:22,949 [PID 52083] INFO  Purging shared memory...
+2024-06-02 00:04:23,010 [PID 52083] PERFORMANCE  Purged shared memory: 0.062s
+2024-06-02 00:04:23,010 [PID 52083] INFO  Purging shared memory...
+2024-06-02 00:04:23,022 [PID 52083] PERFORMANCE  Purged shared memory: 0.012s
+2024-06-02 00:04:23,023 [PID 52083] INFO  Analysis fixpoint started for 21760 overrides and 6 functions...
+2024-06-02 00:04:24,574 [PID 52083] PERFORMANCE  Recorded initial models: 1.550s
+2024-06-02 00:04:24,574 [PID 52083] INFO  Iteration #0. 4 callables [Example.kmeans1, Example.kmeans2, Example.run, Example.$toplevel]
+2024-06-02 00:04:24,585 [PID 52083] INFO  Processed 4 of 4 callables
+2024-06-02 00:04:24,585 [PID 52083] INFO  Iteration #0, 4 callables, heap size 0.264GB took 0.01s
+2024-06-02 00:04:24,585 [PID 52083] INFO  Iteration #1. 3 callables [Example.kmeans1, Example.kmeans2, Example.run]
+2024-06-02 00:04:24,586 [PID 52083] INFO  Processed 3 of 3 callables
+2024-06-02 00:04:24,586 [PID 52083] INFO  Iteration #1, 3 callables, heap size 0.264GB took 0.00s
+2024-06-02 00:04:24,587 [PID 52083] INFO  Post-processing issues for multi-source rules...
+2024-06-02 00:04:24,908 [PID 52083] PERFORMANCE  Finished issue post-processing for multi-source rules: 0.321s
+2024-06-02 00:04:25,013 [PID 52083] INFO  Found 2 issues
+2024-06-02 00:04:25,014 [PID 52083] PERFORMANCE  Analysis fixpoint complete (iterations: 2, heap size: 264112640, issues: 2): 1.990s
+2024-06-02 00:04:25,047 [PID 52083] INFO  Analysis results were written to `./pysa-runs`.
+2024-06-02 00:04:25,047 [PID 52083] PERFORMANCE  Wrote analysis results: 0.034s
+2024-06-02 00:04:25,051 [PID 52083] PERFORMANCE  Analyze: 102.828s
+2024-06-02 00:14:22,293 [PID 52287] INFO No binary specified, looking for `pyre.bin` in PATH
+2024-06-02 00:14:22,293 [PID 52287] INFO Pyre binary is located at `/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/bin/pyre.bin`
+2024-06-02 00:14:22,293 [PID 52287] INFO Could not determine the number of Pyre workers from configuration. Auto-set the value to 7.
+2024-06-02 00:14:22,297 [PID 52287] INFO No typeshed specified, looking for it...
+2024-06-02 00:14:22,297 [PID 52287] INFO Found: `/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed`
+2024-06-02 00:14:22,299 [PID 52287] INFO Writing arguments into /var/folders/sl/252wdjh91f11c0qkl8k8_y4h0000gn/T/pyre_arguments_ztgchz_h.json...
+2024-06-02 00:14:22,299 [PID 52287] DEBUG Arguments:
+{
+  "source_paths": {
+    "kind": "simple",
+    "paths": [
+      "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/Aliasing"
+    ]
+  },
+  "search_paths": [
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$flask",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$asgiref",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$click",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$pip",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$prompt_toolkit",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$stack_data",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$packaging",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$itsdangerous",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$django_stubs_ext",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$werkzeug",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$promise",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$zstandard",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$graphql",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$importlib_metadata",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$marshmallow",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$blinker",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$traitlets",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$testslide",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$dataclasses_json",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$yaml-stubs",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$asttokens",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$markupsafe",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$typeguard",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$libcst",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$pure_eval",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$executing",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$parso",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$pytz-stubs",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$tomli",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$mypy_django_plugin",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$django-stubs",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/python3.8/site-packages$jinja2",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stdlib",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/D3DShot",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/DateTimeRange",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/Deprecated",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/ExifRead",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/Flask-Cors",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/Flask-Migrate",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/Flask-SQLAlchemy",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/JACK-Client",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/Markdown",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/Pillow",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/PyAutoGUI",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/PyMySQL",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/PyScreeze",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/PyYAML",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/Pygments",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/SQLAlchemy",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/Send2Trash",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/aiofiles",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/annoy",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/appdirs",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/aws-xray-sdk",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/babel",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/backports.ssl_match_hostname",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/beautifulsoup4",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/bleach",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/boto",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/braintree",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/cachetools",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/caldav",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/cffi",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/chardet",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/chevron",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/click-spinner",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/colorama",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/commonmark",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/console-menu",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/contextvars",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/croniter",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/dateparser",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/decorator",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/dj-database-url",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/dockerfile-parse",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/docopt",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/docutils",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/editdistance",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/emoji",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/entrypoints",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/first",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/flake8-2020",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/flake8-bugbear",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/flake8-builtins",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/flake8-docstrings",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/flake8-plugin-utils",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/flake8-rst-docstrings",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/flake8-simplify",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/flake8-typing-imports",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/fpdf2",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/gdb",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/google-cloud-ndb",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/hdbcli",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/html5lib",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/httplib2",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/humanfriendly",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/ibm-db",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/influxdb-client",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/invoke",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/jmespath",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/jsonschema",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/keyboard",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/ldap3",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/mock",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/mypy-extensions",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/mysqlclient",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/netaddr",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/oauthlib",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/openpyxl",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/opentracing",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/paho-mqtt",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/paramiko",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/parsimonious",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/passlib",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/passpy",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/peewee",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/pep8-naming",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/pika",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/playsound",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/polib",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/prettytable",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/protobuf",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/psutil",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/psycopg2",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/pyOpenSSL",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/pyRFC3339",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/pyasn1",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/pyaudio",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/pycocotools",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/pycurl",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/pyfarmhash",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/pyflakes",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/pyinstaller",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/pynput",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/pyserial",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/pysftp",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/pytest-lazy-fixture",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/python-crontab",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/python-datemath",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/python-dateutil",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/python-gflags",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/python-jose",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/python-nmap",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/python-slugify",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/python-xlib",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/pytz",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/pyvmomi",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/pywin32",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/redis",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/regex",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/requests",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/retry",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/setuptools",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/simplejson",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/singledispatch",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/six",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/slumber",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/stdlib-list",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/stripe",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/tabulate",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/tensorflow",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/termcolor",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/toml",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/toposort",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/tqdm",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/tree-sitter",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/tree-sitter-languages",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/ttkthemes",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/typed-ast",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/tzlocal",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/ujson",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/untangle",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/urllib3",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/vobject",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/waitress",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/whatthepatch",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/xmltodict",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/xxhash",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/zstd",
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/pysa/lib/pyre_check/typeshed/stubs/zxcvbn"
+  ],
+  "excludes": [],
+  "checked_directory_allowlist": [
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/Aliasing"
+  ],
+  "checked_directory_blocklist": [],
+  "extensions": [],
+  "log_path": "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/Aliasing/.pyre",
+  "global_root": "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/Aliasing",
+  "debug": false,
+  "python_version": {
+    "major": 3,
+    "minor": 8,
+    "micro": 10
+  },
+  "shared_memory": {},
+  "parallel": true,
+  "number_of_workers": 7,
+  "inline_decorators": false,
+  "no_verify": true,
+  "verify_dsl": false,
+  "verify_taint_config_only": false,
+  "save_results_to": "./pysa-runs",
+  "strict": false,
+  "taint_model_paths": [
+    "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/Aliasing"
+  ],
+  "use_cache": false,
+  "build_cache_only": false,
+  "check_invariants": false,
+  "limit_entrypoints": false,
+  "compact_ocaml_heap": false,
+  "saved_state": {
+    "watchman_root": null,
+    "project_name": null,
+    "cache_critical_files": []
+  }
+}
+2024-06-02 00:14:22,972 [PID 52287] INFO  Initializing shared memory (heap_size: 8589934592, dep_table_pow: 27, hash_table_pow: 26)
+2024-06-02 00:14:22,982 [PID 52287] INFO  Verifying taint configuration.
+2024-06-02 00:14:23,002 [PID 52287] PERFORMANCE  Verified taint configuration: 0.012s
+2024-06-02 00:14:23,004 [PID 52287] INFO  Verifying model syntax.
+2024-06-02 00:14:23,007 [PID 52287] INFO  Finding taint models in `/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/Aliasing`.
+2024-06-02 00:14:23,047 [PID 52287] PERFORMANCE  Verified model syntax: 0.044s
+2024-06-02 00:14:23,047 [PID 52287] INFO  Parsing taint models for decorator modes...
+2024-06-02 00:14:23,048 [PID 52287] INFO  Finding taint models in `/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/Aliasing`.
+2024-06-02 00:14:23,048 [PID 52287] PERFORMANCE  Parsed taint models for decorator modes: 0.001s
+2024-06-02 00:14:23,048 [PID 52287] INFO  Starting type checking...
+2024-06-02 00:14:23,051 [PID 52287] INFO  Creating environment...
+2024-06-02 00:14:23,052 [PID 52287] INFO  Building module tracker...
+2024-06-02 00:14:23,347 [PID 52287] PERFORMANCE  Module tracker built: 0.294s
+2024-06-02 00:14:23,433 [PID 52287] PERFORMANCE  Full environment built: 0.383s
+2024-06-02 00:14:23,434 [PID 52287] INFO  Found 5604 modules
+2024-06-02 00:14:23,434 [PID 52287] INFO  Collecting all definitions...
+2024-06-02 00:14:28,349 [PID 52287] PERFORMANCE  Collected definitions (defines: 96573): 4.914s
+2024-06-02 00:14:28,351 [PID 52287] INFO  Checking 96573 functions...
+2024-06-02 00:14:42,996 [PID 52287] INFO  Processed 4829 of 96573 functions
+2024-06-02 00:14:49,867 [PID 52287] INFO  Processed 9658 of 96573 functions
+2024-06-02 00:14:55,508 [PID 52287] INFO  Processed 14487 of 96573 functions
+2024-06-02 00:14:56,686 [PID 52287] INFO  Processed 19316 of 96573 functions
+2024-06-02 00:14:57,880 [PID 52287] INFO  Processed 24145 of 96573 functions
+2024-06-02 00:15:00,654 [PID 52287] INFO  Processed 28974 of 96573 functions
+2024-06-02 00:15:01,551 [PID 52287] INFO  Processed 33803 of 96573 functions
+2024-06-02 00:15:11,019 [PID 52287] INFO  Processed 38632 of 96573 functions
+2024-06-02 00:15:15,632 [PID 52287] INFO  Processed 43461 of 96573 functions
+2024-06-02 00:15:18,802 [PID 52287] INFO  Processed 48290 of 96573 functions
+2024-06-02 00:15:20,345 [PID 52287] INFO  Processed 53119 of 96573 functions
+2024-06-02 00:15:21,226 [PID 52287] INFO  Processed 57948 of 96573 functions
+2024-06-02 00:15:25,140 [PID 52287] INFO  Processed 62777 of 96573 functions
+2024-06-02 00:15:29,979 [PID 52287] INFO  Processed 67606 of 96573 functions
+2024-06-02 00:15:30,310 [PID 52287] INFO  Processed 72435 of 96573 functions
+2024-06-02 00:15:36,373 [PID 52287] INFO  Processed 77264 of 96573 functions
+2024-06-02 00:15:36,998 [PID 52287] INFO  Processed 82093 of 96573 functions
+2024-06-02 00:15:37,218 [PID 52287] INFO  Processed 86922 of 96573 functions
+2024-06-02 00:15:37,884 [PID 52287] INFO  Processed 91751 of 96573 functions
+2024-06-02 00:15:38,132 [PID 52287] INFO  Processed 96573 of 96573 functions
+2024-06-02 00:15:38,132 [PID 52287] PERFORMANCE  Check_TypeCheck: 69.785s
+2024-06-02 00:15:38,132 [PID 52287] MEMORY  Shared memory size post-typecheck (size: 236)
+2024-06-02 00:15:38,134 [PID 52287] INFO  Computing class hierarchy graph...
+2024-06-02 00:15:39,545 [PID 52287] PERFORMANCE  Computed class hierarchy graph: 1.411s
+2024-06-02 00:15:39,545 [PID 52287] INFO  Computing class intervals...
+2024-06-02 00:15:39,900 [PID 52287] PERFORMANCE  Computed class intervals: 0.355s
+2024-06-02 00:15:40,006 [PID 52287] INFO  Fetching initial callables to analyze...
+2024-06-02 00:15:40,618 [PID 52287] WARNING  In module `jinja2.environment`, the parameter name `filter_func` is used as a function name. This function will NOT be analyzed.
+2024-06-02 00:15:40,618 [PID 52287] WARNING  In module `jinja2.environment`, the parameter name `log_function` is used as a function name. This function will NOT be analyzed.
+2024-06-02 00:15:41,445 [PID 52287] WARNING  In module `pip._vendor.distlib._backport.shutil`, the parameter name `onerror` is used as a function name. This function will NOT be analyzed.
+2024-06-02 00:15:41,954 [PID 52287] PERFORMANCE  Fetched initial callables to analyze (definitions: 21550, internals: 4, stubs: 55923): 1.948s
+2024-06-02 00:15:41,954 [PID 52287] INFO  Parsing taint models...
+2024-06-02 00:15:43,011 [PID 52287] INFO  Finding taint models in `/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Test/Pysa/Aliasing`.
+2024-06-02 00:15:43,019 [PID 52287] PERFORMANCE  Parsed taint models (models: 2, queries: 0): 1.065s
+2024-06-02 00:15:43,019 [PID 52287] INFO  Computing inferred models...
+2024-06-02 00:15:43,963 [PID 52287] PERFORMANCE  Computed inferred models (models: 804): 0.944s
+2024-06-02 00:15:44,200 [PID 52287] INFO  Computing overrides...
+2024-06-02 00:15:45,572 [PID 52287] WARNING  `google.protobuf.message.Message.ClearField` has 57 overrides, this might slow down the analysis considerably.
+2024-06-02 00:15:45,573 [PID 52287] WARNING  `google.protobuf.message.Message.__init__` has 58 overrides, this might slow down the analysis considerably.
+2024-06-02 00:15:45,573 [PID 52287] WARNING  `libcst._nodes.base.CSTNode._codegen_impl` has 102 overrides, this might slow down the analysis considerably.
+2024-06-02 00:15:45,573 [PID 52287] WARNING  `libcst._nodes.base.CSTNode._visit_and_replace_children` has 119 overrides, this might slow down the analysis considerably.
+2024-06-02 00:15:45,574 [PID 52287] WARNING  `object.__eq__` has 601 overrides, this might slow down the analysis considerably.
+2024-06-02 00:15:45,574 [PID 52287] WARNING  `object.__hash__` has 163 overrides, this might slow down the analysis considerably.
+2024-06-02 00:15:45,574 [PID 52287] WARNING  `object.__init__` has 2367 overrides, this might slow down the analysis considerably.
+2024-06-02 00:15:45,574 [PID 52287] WARNING  `object.__ne__` has 375 overrides, this might slow down the analysis considerably.
+2024-06-02 00:15:45,574 [PID 52287] WARNING  `object.__reduce__` has 53 overrides, this might slow down the analysis considerably.
+2024-06-02 00:15:45,574 [PID 52287] WARNING  `object.__repr__` has 306 overrides, this might slow down the analysis considerably.
+2024-06-02 00:15:45,574 [PID 52287] WARNING  `object.__setattr__` has 67 overrides, this might slow down the analysis considerably.
+2024-06-02 00:15:45,574 [PID 52287] WARNING  `object.__str__` has 104 overrides, this might slow down the analysis considerably.
+2024-06-02 00:15:45,574 [PID 52287] WARNING  `pika.amqp_object.Method.synchronous` has 66 overrides, this might slow down the analysis considerably.
+2024-06-02 00:15:45,576 [PID 52287] WARNING  `type.__call__` has 286 overrides, this might slow down the analysis considerably.
+2024-06-02 00:15:45,576 [PID 52287] WARNING  `type.__init__` has 2108 overrides, this might slow down the analysis considerably.
+2024-06-02 00:15:45,576 [PID 52287] WARNING  `type.__new__` has 308 overrides, this might slow down the analysis considerably.
+2024-06-02 00:15:45,576 [PID 52287] WARNING  `typing.Collection.__len__` has 69 overrides, this might slow down the analysis considerably.
+2024-06-02 00:15:45,576 [PID 52287] WARNING  `typing.GenericMeta.__getitem__` has 82 overrides, this might slow down the analysis considerably.
+2024-06-02 00:15:45,577 [PID 52287] WARNING  `typing.Iterable.__iter__` has 68 overrides, this might slow down the analysis considerably.
+2024-06-02 00:15:45,577 [PID 52287] WARNING  `typing.NamedTuple.__init__` has 243 overrides, this might slow down the analysis considerably.
+2024-06-02 00:15:45,633 [PID 52287] INFO  Writing the override graph to `./pysa-runs/override-graph.json`
+2024-06-02 00:15:45,740 [PID 52287] PERFORMANCE  Overrides computed: 1.540s
+2024-06-02 00:15:45,740 [PID 52287] INFO  Indexing global constants...
+2024-06-02 00:15:46,722 [PID 52287] PERFORMANCE  Finished constant propagation analysis: 0.982s
+2024-06-02 00:15:46,722 [PID 52287] INFO  Building call graph...
+2024-06-02 00:16:03,467 [PID 52287] INFO  Writing the call graph to `./pysa-runs`
+2024-06-02 00:16:05,277 [PID 52287] PERFORMANCE  Call graph built: 18.555s
+2024-06-02 00:16:05,277 [PID 52287] INFO  Computing dependencies...
+2024-06-02 00:16:05,402 [PID 52287] INFO  Writing the dependency graph to `./pysa-runs/dependency-graph.json`
+2024-06-02 00:16:05,403 [PID 52287] PERFORMANCE  Computed dependencies: 0.126s
+2024-06-02 00:16:05,403 [PID 52287] INFO  Purging shared memory...
+2024-06-02 00:16:05,466 [PID 52287] PERFORMANCE  Purged shared memory: 0.062s
+2024-06-02 00:16:05,466 [PID 52287] INFO  Purging shared memory...
+2024-06-02 00:16:05,478 [PID 52287] PERFORMANCE  Purged shared memory: 0.012s
+2024-06-02 00:16:05,479 [PID 52287] INFO  Analysis fixpoint started for 21760 overrides and 6 functions...
+2024-06-02 00:16:07,296 [PID 52287] PERFORMANCE  Recorded initial models: 1.817s
+2024-06-02 00:16:07,296 [PID 52287] INFO  Iteration #0. 4 callables [Example.kmeans1, Example.kmeans2, Example.run, Example.$toplevel]
+2024-06-02 00:16:07,318 [PID 52287] INFO  Processed 4 of 4 callables
+2024-06-02 00:16:07,318 [PID 52287] INFO  Iteration #0, 4 callables, heap size 0.264GB took 0.02s
+2024-06-02 00:16:07,318 [PID 52287] INFO  Iteration #1. 3 callables [Example.kmeans1, Example.kmeans2, Example.run]
+2024-06-02 00:16:07,318 [PID 52287] INFO  Processed 3 of 3 callables
+2024-06-02 00:16:07,318 [PID 52287] INFO  Iteration #1, 3 callables, heap size 0.264GB took 0.00s
+2024-06-02 00:16:07,319 [PID 52287] INFO  Post-processing issues for multi-source rules...
+2024-06-02 00:16:07,639 [PID 52287] PERFORMANCE  Finished issue post-processing for multi-source rules: 0.320s
+2024-06-02 00:16:07,775 [PID 52287] INFO  Found 1 issues
+2024-06-02 00:16:07,775 [PID 52287] PERFORMANCE  Analysis fixpoint complete (iterations: 2, heap size: 264111744, issues: 1): 2.296s
+2024-06-02 00:16:07,817 [PID 52287] INFO  Analysis results were written to `./pysa-runs`.
+2024-06-02 00:16:07,817 [PID 52287] PERFORMANCE  Wrote analysis results: 0.042s
+2024-06-02 00:16:07,818 [PID 52287] PERFORMANCE  Analyze: 104.839s

@@ -17,3 +17,6 @@ sapp analyze ./pysa-runs/taint-output.json
 
 sapp server
 
+
+# import subprocess
+# result = subprocess.getoutput(self.labels_)

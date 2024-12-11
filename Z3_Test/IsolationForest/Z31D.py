@@ -1,9 +1,5 @@
 from z3 import *
 
-def RunIF(solver, X, rows, columns, n_trees, start, end):
-    
-    
-    return rank_accumulated
 
 def IF(rows, columns, n_trees):
     solver = Solver()

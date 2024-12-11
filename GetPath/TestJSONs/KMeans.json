@@ -1,0 +1,158 @@
+{
+  "kind": "issue",
+  "data": {
+    "callable": "sklearn.cluster._kmeans.KMeans.fit",
+    "callable_line": 1444,
+    "code": 5000,
+    "line": 1571,
+    "start": 38,
+    "end": 50,
+    "filename": "sklearn/cluster/_kmeans.py",
+    "message": "Data from [UserControlled] source(s) may reach [ShellExecution] sink(s)",
+    "traces": [
+      {
+        "name": "forward",
+        "roots": [
+          {
+            "caller_interval": [
+              {
+                "lower": 8064,
+                "upper": 8065
+              }
+            ],
+            "is_self_call": false,
+            "kinds": [
+              {
+                "leaves": [
+                  {
+                    "name": "input",
+                    "port": "leaf:return"
+                  }
+                ],
+                "kind": "UserControlled"
+              }
+            ],
+            "local_features": [
+              {
+                "has": "first-field"
+              },
+              {
+                "first-field": "mean"
+              },
+              {
+                "first-field": "__isub__"
+              },
+              {
+                "via": "model-shaping"
+              },
+              {
+                "always-via": "tito"
+              },
+              {
+                "via": "broadening"
+              },
+              {
+                "via": "model-tito-shaping"
+              },
+              {
+                "always-via": "obscure:unknown-callee"
+              }
+            ],
+            "tito_positions": [
+              {
+                "line": 1495,
+                "start": 21,
+                "end": 27
+              },
+              {
+                "line": 1497,
+                "start": 12,
+                "end": 13
+              },
+              {
+                "line": 1497,
+                "start": 17,
+                "end": 23
+              },
+              {
+                "line": 1527,
+                "start": 16,
+                "end": 17
+              }
+            ],
+            "origin": {
+              "filename": "sklearn/cluster/_kmeans.py",
+              "line": 1479,
+              "start": 12,
+              "end": 21
+            }
+          }
+        ]
+      },
+      {
+        "name": "backward",
+        "roots": [
+          {
+            "caller_interval": [
+              {
+                "lower": 8064,
+                "upper": 8065
+              }
+            ],
+            "is_self_call": false,
+            "kinds": [
+              {
+                "leaves": [
+                  {
+                    "name": "subprocess.getoutput",
+                    "port": "leaf:cmd"
+                  }
+                ],
+                "kind": "ShellExecution"
+              }
+            ],
+            "origin": {
+              "filename": "sklearn/cluster/_kmeans.py",
+              "line": 1571,
+              "start": 38,
+              "end": 50
+            }
+          }
+        ]
+      }
+    ],
+    "features": [
+      {
+        "has": "first-field"
+      },
+      {
+        "first-field": "mean"
+      },
+      {
+        "first-field": "__isub__"
+      },
+      {
+        "via": "model-shaping"
+      },
+      {
+        "always-via": "tito"
+      },
+      {
+        "via": "broadening"
+      },
+      {
+        "via": "model-tito-shaping"
+      },
+      {
+        "always-via": "obscure:unknown-callee"
+      }
+    ],
+    "sink_handle": {
+      "kind": "Call",
+      "callee": "subprocess.getoutput",
+      "index": 0,
+      "parameter": "formal(cmd)"
+    },
+    "master_handle": "sklearn.cluster._kmeans.KMeans.fit:5000:0:Call|subprocess.getoutput|0|formal(cmd):6c46ad20d8511df2b6792dd28c1683fb"
+  }
+}
