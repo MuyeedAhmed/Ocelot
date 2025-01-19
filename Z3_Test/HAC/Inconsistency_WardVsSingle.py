@@ -19,8 +19,8 @@ def ward_distance(data, id1, id2, iter2=True):
     return ward_dist
 
 
-def HAC():
-    n = 5
+def HAC(n=4):
+    # n = 4
     d = 2
     k = 2
     data_points = [[Real(f'x_{i}_{j}') for j in range(d)] for i in range(n)]
@@ -156,5 +156,11 @@ def plot(result_X, clusters_single, clusters_ward):
     plt.yticks(fontsize=12)
     plt.savefig('../Figures/Examples/HAC_Ward.pdf', bbox_inches='tight')
     # plt.show()
-    
-HAC()
+
+HAC(4)
+
+# import time
+# for i in range(4,10):
+#     t0 = time.time()
+#     HAC(i)
+#     print(i, time.time()-t0)
