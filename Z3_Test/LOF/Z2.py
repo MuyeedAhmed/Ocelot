@@ -1,14 +1,24 @@
 from z3 import *
+import sys
 
-def pairwise_knn(X):
+def Min(values):
+    if len(values) == 1:
+        return values[0]
+    else:
+        return If(values[0] < Min(values[1:]), values[0], Min(values[1:]))
+
+def pairwise_knn(X, contamination):
     s = Solver()
-    X = [[-1], [2], [100], [3]]
-
-    num_points = len(X)
+    num_points = 4
+    X = [[Real(f'X_{i}_{j}') for j in range(1)] for i in range(num_points)]
+    for i in range(num_points):
+        for j in range(1):
+            s.add(And(X[i][j] >= -100, X[i][j] <= 100))
+    # X = [[-1], [2], [100], [3]]
     distances = [[Real(f'distance_{i}_{j}') for j in range(num_points)] for i in range(num_points)]
 
     for i in range(num_points):
-        s.add(distances[i][i] == 9999999)
+        s.add(distances[i][i] == 9999)
         for j in range(i + 1, num_points):
             dist = (X[i][0] - X[j][0])
             
@@ -64,38 +74,53 @@ def pairwise_knn(X):
     for i in range(num_points):
         s.add(_nof[i] == -1*((lrd_ratios_array[i][0]+lrd_ratios_array[i][1])/2))
 
-    labels = [Int(f'labels_{i}') for i in range(num_points)]
+    labels_sk = [Int(f'labels_sk_{i}') for i in range(num_points)]
+    labels_mat = [Int(f'labels_mat_{i}') for i in range(num_points)]
 
     for i in range(num_points):
-        s.add(If(_nof[i] > -1.5, labels[i] == 1, labels[i] == -1))
+        s.add(If(_nof[i] < -1.5, labels_sk[i] == -1, labels_sk[i] == 1))
+    s.add(Or([labels_sk[i] == -1 for i in range(4)]))
+
+    threshold = Real('threshold')
+    s.add(If(contamination < 0.25, threshold == Min(_nof), threshold == -1.5))
+    for i in range(num_points):
+        s.add(If(_nof[i] < threshold, labels_mat[i] == -1, labels_mat[i] == 1))
 
     if s.check() == sat:
+        # print(s.assertions())
         model = s.model()
-        distances_result = [[model.evaluate(distances[i][j]).as_decimal(6) for j in range(2)] for i in range(num_points)]
-        print(distances_result)
-        knn_result = [[model.evaluate(knn[i][j]).as_decimal(6) for j in range(2)] for i in range(num_points)]
-        knn_indices_result = [[model.evaluate(knn_indices[i][j]) for j in range(2)] for i in range(num_points)]
+        print("Dataset:")
+        X_result = [[model.evaluate(X[i][j]).as_decimal(6) for j in range(1)] for i in range(num_points)]
+        print(X_result)
+
+        # distances_result = [[model.evaluate(distances[i][j]).as_decimal(6) for j in range(2)] for i in range(num_points)]
+        # print(distances_result)
+        # knn_result = [[model.evaluate(knn[i][j]).as_decimal(6) for j in range(2)] for i in range(num_points)]
+        # knn_indices_result = [[model.evaluate(knn_indices[i][j]) for j in range(2)] for i in range(num_points)]
         
-        print(knn_result)
-        print(knn_indices_result)
+        # print(knn_result)
+        # print(knn_indices_result)
 
-        dist_k_result = [[model.evaluate(dist_k[i][j]) for j in range(2)] for i in range(num_points)]
-        print(dist_k_result)
+        # dist_k_result = [[model.evaluate(dist_k[i][j]) for j in range(2)] for i in range(num_points)]
+        # print(dist_k_result)
     
-        reach_dist_array_result = [[model.evaluate(reach_dist_array[i][j]) for j in range(2)] for i in range(num_points)]
-        print(reach_dist_array_result)
+        # reach_dist_array_result = [[model.evaluate(reach_dist_array[i][j]) for j in range(2)] for i in range(num_points)]
+        # print(reach_dist_array_result)
 
-        lrd_result = [model.evaluate(_lrd[i]) for i in range(num_points)]
-        print(lrd_result)
+        # lrd_result = [model.evaluate(_lrd[i]) for i in range(num_points)]
+        # print(lrd_result)
 
-        lrd_ratios_array_result = [[model.evaluate(lrd_ratios_array[i][j]) for j in range(2)] for i in range(num_points)]
-        print(lrd_ratios_array_result)
+        # lrd_ratios_array_result = [[model.evaluate(lrd_ratios_array[i][j]) for j in range(2)] for i in range(num_points)]
+        # print(lrd_ratios_array_result)
 
-        nof_result = [model.evaluate(_nof[i]) for i in range(num_points)]
-        print(nof_result)
+        # nof_result = [model.evaluate(_nof[i]) for i in range(num_points)]
+        # print(nof_result)
 
-        labels_result = [model.evaluate(labels[i]) for i in range(num_points)]
-        print(labels_result)
+        labels_sk_result = [model.evaluate(labels_sk[i]) for i in range(num_points)]
+        print(labels_sk_result)
+
+        labels_mat_result = [model.evaluate(labels_mat[i]) for i in range(num_points)]
+        print(labels_mat_result)
 
     else:
         print("No solution found.")
@@ -105,4 +130,4 @@ X = [[1], [3], [100], [4]]  # 1D data points
 k = 2  # Number of nearest neighbors to find for each point
 
 # Solve for pairwise k-nearest neighbors
-pairwise_knn(X)
+pairwise_knn(X, 0.1)

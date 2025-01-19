@@ -97,6 +97,8 @@ if __name__ == "__main__":
             libFile = "/Users/muyeedahmed/Desktop/Gitcode/ForkedLibrary/scikit-learn/sklearn/cluster/_kmeans.py"
         elif args[1] == "GM":
             libFile = "/Users/muyeedahmed/Desktop/Gitcode/ForkedLibrary/scikit-learn/sklearn/mixture/_base.py"
+        elif args[1] == "IF":
+            libFile = "/Users/muyeedahmed/Desktop/Gitcode/ForkedLibrary/scikit-learn/sklearn/ensemble/_iforest.py"
         
     if libFile == "":
         print("Invalid source code directory")
