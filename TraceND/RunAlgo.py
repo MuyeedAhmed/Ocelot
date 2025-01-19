@@ -11,6 +11,8 @@ from sklearn.tree import DecisionTreeClassifier
 
 from sklearn.datasets import load_iris # dataset
 
+from sklearn.ensemble import IsolationForest
+
 if __name__ == "__main__":
     args = sys.argv
     # args=["", "AP"]
@@ -31,3 +33,5 @@ if __name__ == "__main__":
     elif args[1] == "DT":
         X, y = load_iris(return_X_y=True)
         clf = DecisionTreeClassifier(solver="saga").fit(X, y)
+    elif args[1] == "IF":
+        clustering = IsolationForest().fit(X)

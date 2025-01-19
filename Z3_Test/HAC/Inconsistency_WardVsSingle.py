@@ -88,6 +88,8 @@ def HAC(n=4):
 
     if s.check() == sat:
         m = s.model()
+        print(s.assertions())
+
         print("Data Points:")
         result_X = np.array([[m.evaluate(data_points[i][j]).as_decimal(5) for j in range(d)] for i in range(n)])
         print(result_X)
@@ -104,7 +106,6 @@ def HAC(n=4):
         result_dist = np.array([[m.evaluate(distance_ward[i][j]).as_decimal(5) for j in range(n-1)] for i in range(n-1)])
         print(result_dist)
 
-        plot(result_X, [0,0,0,1,2], [0,0,1,1,2])
 
     else:
         print("Unsat")

@@ -95,6 +95,9 @@ def funct(n_samples, dimension, max_iter=1, damping=0.5):
 
         s.add(Or([exemplars1[i] != exemplars2[i] for i in range(n_samples)]))
         if s.check() == sat:
+            # print("Constraints:")
+            # for constraint in s.assertions():
+            #     print(constraint)
             print(f"Iteration {iteration + 1}: Exemplars are different.")
             m = s.model()
             result_X = np.array([[m.evaluate(X[i][j]).as_decimal(5) for j in range(dimension)] for i in range(n_samples)])

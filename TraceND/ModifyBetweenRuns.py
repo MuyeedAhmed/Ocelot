@@ -101,7 +101,8 @@ if __name__ == "__main__":
             libFile = "/Users/muyeedahmed/Desktop/Gitcode/ForkedLibrary/scikit-learn/sklearn/linear_model/_logistic.py"
         elif args[1] == "DT":
             libFile = "/Users/muyeedahmed/Desktop/Gitcode/ForkedLibrary/scikit-learn/sklearn/tree/_classes.py"
-    # print(libFile, args[2])
+        elif args[1] == "IF":
+            libFile = "/Users/muyeedahmed/Desktop/Gitcode/ForkedLibrary/scikit-learn/sklearn/ensemble/_iforest.py"
     if libFile == "":
         print("Invalid source code directory")
         sys.exit()

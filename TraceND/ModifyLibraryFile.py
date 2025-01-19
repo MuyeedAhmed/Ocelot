@@ -2,6 +2,7 @@ import os
 import ast
 import shutil
 import pandas as pd
+import csv
 
 class ModifyLibraryFile:
     def __init__(self, FilePath):
@@ -51,7 +52,7 @@ class ModifyLibraryFile:
         Second run: Compare variables with run1
         '''
         
-        self.NewFile.write("def second_run_compare(variable, variableName, functionName, lineCount):\n")
+        self.NewFile.write("def compare_to_previous(variable, variableName, functionName, lineCount):\n")
         self.NewFile.write("    if type(variable).__module__== '_thread' or type(variable).__module__ == 'threadpoolctl':\n")
         self.NewFile.write("        return\n")
         self.NewFile.write("    filePath = f'VariableValues/{functionName}_{variableName}_{lineCount}.pkl'\n")
@@ -136,7 +137,7 @@ class ModifyLibraryFile:
                 
         
     def add_decorator(self, spaces, functionName, variableName, lineCount):
-        self.NewFile.write(f"#<SecondRun>{spaces}second_run_compare({variableName}, '{variableName}', '{functionName}', {lineCount})\n") 
+        self.NewFile.write(f"#<SecondRun>{spaces}compare_to_previous({variableName}, '{variableName}', '{functionName}', {lineCount})\n") 
         self.NewFile.write(f"{spaces}_store_variable({variableName}, '{variableName}', '{functionName}', {lineCount}) #<FirstRun>\n")
 
 
@@ -228,6 +229,16 @@ class ModifyLibraryFile:
         
         os.remove(self.FilePath)
         os.rename(self.OutputFilePath, self.FilePath)
+
+        # # Store LOC
+        # loc = sum(1 for line in self.code.splitlines() if line.strip())
+        # with open("/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/TraceND/LOC/loc.csv", mode='a', newline='') as csv_file:
+        #     writer = csv.writer(csv_file)
+            
+        #     if csv_file.tell() == 0:
+        #         writer.writerow(['FilePath', 'LOC'])
+            
+        #     writer.writerow([self.FilePath, loc])
         
 
         

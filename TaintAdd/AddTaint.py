@@ -192,7 +192,7 @@ class AddTaint:
                 spaces = ' ' * num_spaces
                 for index, row in filtered_df.iterrows():
                     libFileName = self.FilePath.split("/")[-1]
-                    nd = self.NDTrace[(self.NDTrace["VariableName"] == row["VariableName"]) & (self.NDTrace["FileName"] == libFileName) & (self.NDTrace["LineNo"] == row["LineNumber"])]
+                    nd = self.NDTrace[(self.NDTrace["VariableName"] == row["VariableName"]) & (self.NDTrace["FileName"] == libFileName)] # For IF I had to remove LineNumber # Need to Fix
                     if nd.empty == 0:
                         # print(row["VariableName"], libFileName, row["LineNumber"])
                         if nd['ND'].iloc[-1] == 0: # Check the last value of the iteration

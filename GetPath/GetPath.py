@@ -113,13 +113,14 @@ class SourceToSink:
                                 line = tito_pos["line"]-1
                                 start = tito_pos["start"]
                                 end = tito_pos["end"]
-
-                                code_line = code_lines[line]
-                                variable_string = code_line[start:end]
-                                comment_taint = f" # {port}: {variable_string}"
-                                if comment_taint not in code_lines[line]:
-                                    code_lines[line] = code_line.rstrip('\n') + comment_taint + '\n'
-                            
+                                try:
+                                    code_line = code_lines[line]
+                                    variable_string = code_line[start:end]
+                                    comment_taint = f" # {port}: {variable_string}"
+                                    if comment_taint not in code_lines[line]:
+                                        code_lines[line] = code_line.rstrip('\n') + comment_taint + '\n'
+                                except:
+                                    print("Error:", code_lines)                            
         with open(new_code_file_path, 'w') as file:
             file.writelines(code_lines)            
 
@@ -263,9 +264,9 @@ class SourceToSink:
     """
         
 s2s = SourceToSink("sklearn", ProjectPath)
-# s2s.GetSourceToSink()
+s2s.GetSourceToSink()
 # s2s.RemoveRedundantJsonEntry()
-s2s.GetMethodSequence()
+# s2s.GetMethodSequence()
 
 
     

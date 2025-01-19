@@ -42,6 +42,7 @@ def build_tree(values, depth=0):
     left_values = [values[i] for i in range(len(values)) if i < len(values) // 2]
     right_values = [values[i] for i in range(len(values)) if i >= len(values) // 2]
 
+
     left_child = build_tree(left_values, depth + 1)
     right_child = build_tree(right_values, depth + 1)
 

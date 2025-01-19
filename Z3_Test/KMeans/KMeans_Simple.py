@@ -38,6 +38,9 @@ def kmeans():
     
     solver.add(Or([labels1[i] != labels2[i] for i in range(num_points)]))
     if solver.check() == sat:
+        print("Constraints:")
+        for constraint in solver.assertions():
+            print(constraint)
         model = solver.model()
         result_labels1 = [model[label].as_long() for label in labels1]
         result_labels2 = [model[label].as_long() for label in labels2]

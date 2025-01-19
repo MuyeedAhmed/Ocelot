@@ -63,13 +63,15 @@ if __name__ == "__main__":
         libFile = args[1]
     else:
         if args[1] == "AP":
-            libFile = "/Users/muyeedahmed/Desktop/Gitcode/ForkedLibrary/scikit-learn/sklearn/cluster/_affinity_propagation.py"
+            libFile = "/Users/muyeedahmed/Desktop/Gitcode/Sklearn_pysa/scikit-learn/sklearn/cluster/_affinity_propagation.py"
         elif args[1] == "SC":
             libFile = "/Users/muyeedahmed/Desktop/Gitcode/Sklearn_pysa/scikit-learn/sklearn/cluster/_spectral.py"
         elif args[1] == "KM":
             libFile = "/Users/muyeedahmed/Desktop/Gitcode/Sklearn_pysa/scikit-learn/sklearn/cluster/_kmeans.py"
         elif args[1] == "GM":
             libFile = "/Users/muyeedahmed/Desktop/Gitcode/Sklearn_pysa/scikit-learn/sklearn/mixture/_base.py"
+        elif args[1] == "IF":
+            libFile = "/Users/muyeedahmed/Desktop/Gitcode/Sklearn_pysa/scikit-learn/sklearn/ensemble/_iforest.py"
         elif args[1] == "test":
             libFile = "/Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/Script_Test/File.py"
         
