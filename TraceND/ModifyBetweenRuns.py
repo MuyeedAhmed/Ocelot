@@ -14,7 +14,7 @@ def EditBeforeRun1(libFile):
     imported_modules = pd.DataFrame(imported_modules)
     imported_modules_path = list(set(imported_modules["Path"].to_numpy()))
     imported_modules_path.remove("")
-    
+    # print(imported_modules_path)
     mlf = ModifyLibraryFile(FilePath=libFile)
     mlf.fit()
     
@@ -97,9 +97,12 @@ if __name__ == "__main__":
             libFile = "/Users/muyeedahmed/Desktop/Gitcode/ForkedLibrary/scikit-learn/sklearn/cluster/_kmeans.py"
         elif args[1] == "GM":
             libFile = "/Users/muyeedahmed/Desktop/Gitcode/ForkedLibrary/scikit-learn/sklearn/mixture/_base.py"
+        elif args[1] == "LogReg":
+            libFile = "/Users/muyeedahmed/Desktop/Gitcode/ForkedLibrary/scikit-learn/sklearn/linear_model/_logistic.py"
+        elif args[1] == "DT":
+            libFile = "/Users/muyeedahmed/Desktop/Gitcode/ForkedLibrary/scikit-learn/sklearn/tree/_classes.py"
         elif args[1] == "IF":
             libFile = "/Users/muyeedahmed/Desktop/Gitcode/ForkedLibrary/scikit-learn/sklearn/ensemble/_iforest.py"
-        
     if libFile == "":
         print("Invalid source code directory")
         sys.exit()

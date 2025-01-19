@@ -1,5 +1,6 @@
 from z3 import *
 import math
+import time
 
 def anomaly_score_z3(depth):
     return z3.If(depth == 1, z3.RealVal(0.7423985733387842),
@@ -21,8 +22,7 @@ def anomaly_score_z3(depth):
 
 
 
-def IF():
-    rows = 5
+def IF(rows):
     solver = Solver()
 
     X = [Real(f'X_{i}') for i in range(rows)]
@@ -139,5 +139,11 @@ def IF():
     else:
         print("No solution")
 
-IF()
+
+IF(5)
+
+# for i in range(5, 10):
+#     t0 = time.time()
+#     IF(i)
+#     print(i, time.time()-t0)
 

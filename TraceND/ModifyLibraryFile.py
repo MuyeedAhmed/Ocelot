@@ -37,7 +37,10 @@ class ModifyLibraryFile:
         self.NewFile.write("                return\n")
         self.NewFile.write("            saveFileName = 'VariableValues/'+args[2]+'_'+args[1]+'_'+str(args[3])+'.pkl'\n")
         self.NewFile.write("            output = open(saveFileName, 'ab')\n")
-        self.NewFile.write("            pickle.dump(args[0], output)\n")
+        self.NewFile.write("            try:\n")
+        self.NewFile.write("                pickle.dump(args[0], output)\n")
+        self.NewFile.write("            except:\n")
+        self.NewFile.write("                pass\n")
         self.NewFile.write("            output.close()\n")
         self.NewFile.write("        return init\n")
         self.NewFile.write("    return inner\n")
@@ -73,15 +76,18 @@ class ModifyLibraryFile:
         self.NewFile.write("                try:\n")
         self.NewFile.write("                    _old_variable = pickle.load(f)\n")
         self.NewFile.write("                except EOFError:\n")
-        self.NewFile.write("                    print(f'During Run 1, variable {variableName} in line {lineCount} changed {iteration-1} times. But in Run 2 it changed more than that')\n")    
+        # self.NewFile.write("                    print(f'During Run 1, variable {variableName} in line {lineCount} changed {iteration-1} times. But in Run 2 it changed more than that')\n")    
         self.NewFile.write("                    break\n")
         self.NewFile.write("        if type(variable) is not numpy.ndarray:\n")
         self.NewFile.write("            if type(variable) is tuple:\n")
-        self.NewFile.write("                for e1, e2 in zip(_old_variable, variable):\n")
-        self.NewFile.write("                    if not e1 != e2:\n")
-        self.NewFile.write("                        sameValue = 0\n")
-        # self.NewFile.write("                        print(f'Difference at line {lineCount} and variable {variableName}')\n")
-        self.NewFile.write("                        break\n")
+        self.NewFile.write("                try:\n")
+        self.NewFile.write("                    for e1, e2 in zip(_old_variable, variable):\n")
+        self.NewFile.write("                        if not e1 != e2:\n")
+        self.NewFile.write("                            sameValue = 0\n")
+        # self.NewFile.write("                            print(f'Difference at line {lineCount} and variable {variableName}')\n")
+        self.NewFile.write("                            break\n")
+        self.NewFile.write("                except:\n")
+        self.NewFile.write("                    pass\n")
         self.NewFile.write("            elif isinstance(variable, dict):\n")
         self.NewFile.write("                try:\n")
         self.NewFile.write("                    if _old_variable != variable:\n")
@@ -113,7 +119,7 @@ class ModifyLibraryFile:
         self.NewFile.write("                    sameValue = 0\n")
         # self.NewFile.write("                    print(f'Difference at line {lineCount} and variable {variableName}')\n")
         self.NewFile.write("        trace = open('TraceOutput/Trace.csv', 'a')\n")
-        self.NewFile.write("        trace.write(f\"{str(variableName)},{str(os.path.basename(__file__))},{str(lineCount)},{str(iteration)},{str(sameValue)}\\n\")\n")
+        self.NewFile.write("        trace.write(f\"{str(variableName)},{str(os.path.basename(__file__))},{str(os.path.abspath(__file__))},{str(lineCount)},{str(iteration)},{str(sameValue)}\\n\")\n")
         self.NewFile.write("        trace.close()\n")
         
         self.NewFile.write("def recursive_dict_compare(dict1, dict2):\n")
@@ -172,8 +178,8 @@ class ModifyLibraryFile:
                             for v in variable_names:
                                 var_dict['LineNumber'].append(node.end_lineno)
                                 var_dict['VariableName'].append(v)
-                        except:
-                            print("Error in ", node.lineno, self.FilePath)
+                        except Exception as e:
+                            print("Error in ", node.lineno, self.FilePath, "\nError:", e)
                             pass
             elif isinstance(node, ast.AugAssign):
                 if isinstance(node.target, ast.Name):
