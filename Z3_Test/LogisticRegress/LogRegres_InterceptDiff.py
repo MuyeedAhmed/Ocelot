@@ -96,7 +96,7 @@ def logistic_regression(learning_rate=0.01, max_iter=100, tol=1e-4):
     # solver.add(intercept!= intercept_b)
     
     # solver.add(intercept[idx - 1] != intercept_b[idx_b - 1])
-    print(solver.assertions())
+    # print(solver.assertions())
     if solver.check() == sat:
         model = solver.model()
         print("Sat")
