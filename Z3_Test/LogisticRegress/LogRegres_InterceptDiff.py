@@ -14,8 +14,8 @@ def sigmoid(z):
 
 def logistic_regression(learning_rate=0.01, max_iter=100, tol=1e-4):
     solver = Solver()
-    rows = 4
-    n_features = 2
+    rows = 3
+    n_features = 1
 
     X = [[Real(f"X_{i}_{j}") for j in range(n_features)] for i in range(rows)]
     X_b = [[Real(f"X_b_{i}_{j}") for j in range(n_features)] for i in range(rows)]
@@ -77,6 +77,9 @@ def logistic_regression(learning_rate=0.01, max_iter=100, tol=1e-4):
         start_time = time.time()
         # solver.add(intercept!= intercept_b)
         solver.add(intercept[idx - 1] != intercept_b[idx_b - 1])
+
+        # print(solver.statistics())
+        
         if solver.check() == sat:
             model = solver.model()
             # print(f"\tlinear_output[{i}] = {model.evaluate(linear_output)}")
@@ -85,7 +88,8 @@ def logistic_regression(learning_rate=0.01, max_iter=100, tol=1e-4):
             # for j in range(n_features):
             #     print("\t", model[coef[idx-1][j]], end='')
             # print()
-            # print(f"\tintercept[{idx-1}] = {model[intercept[idx-1]]}")
+            print(f"\tintercept_a[{idx-1}] = {model[intercept[idx-1]]}")
+            print(f"\tintercept_b[{idx_b-1}] = {model[intercept_b[idx_b-1]]}")
         else:
             print("Unsat at iteration", iteration)
 
