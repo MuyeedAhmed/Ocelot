@@ -14,7 +14,7 @@ def sigmoid(z):
 
 def logistic_regression(learning_rate=0.01, max_iter=100, tol=1e-4):
     solver = Solver()
-    rows = 3
+    rows = 2
     n_features = 1
 
     X = [[Real(f"X_{i}_{j}") for j in range(n_features)] for i in range(rows)]
@@ -94,7 +94,11 @@ def logistic_regression(learning_rate=0.01, max_iter=100, tol=1e-4):
             print("Unsat at iteration", iteration)
 
         end_time = time.time()
-        print(f"Time for iteration {iteration}: {end_time - start_time:.6f} seconds")
+        # print(f"Time for iteration {iteration}: {end_time - start_time:.6f} seconds")
+        with open("TimeLog.txt", "a") as log_file:
+            log_file.write(f"Iteration {iteration}: {end_time - start_time:.6f} seconds\n")
+
+
         solver.pop()
     
     # solver.add(intercept!= intercept_b)
