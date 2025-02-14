@@ -3,19 +3,19 @@ from z3 import *
 import math
 import time
 
-def z3_exp(z, terms=4):
+def z3_exp(z, terms=10):
     return Sum([(z**i) / math.factorial(i) for i in range(terms)])
 
 def sigmoid(z):
-    # return 1 / (1 + z3_exp(-z))
-    return If(z < -10, 0, If(z > 10, 1, 0.5 + z / 20))
-    # return 1 / 1 + z*z
+    return 1 / (1 + z3_exp(-z))
+    # return If(z < -10, 0, If(z > 10, 1, 0.5 + z / 20))
+    # # return 1 / 1 + z*z
 
 
 def logistic_regression(learning_rate=0.01, max_iter=100, tol=1e-4):
     solver = Solver()
-    rows = 2
-    n_features = 1
+    rows = 4
+    n_features = 2
 
     X = [[Real(f"X_{i}_{j}") for j in range(n_features)] for i in range(rows)]
     X_b = [[Real(f"X_b_{i}_{j}") for j in range(n_features)] for i in range(rows)]
@@ -78,7 +78,7 @@ def logistic_regression(learning_rate=0.01, max_iter=100, tol=1e-4):
         # solver.add(intercept!= intercept_b)
         solver.add(intercept[idx - 1] != intercept_b[idx_b - 1])
 
-        # print(solver.statistics())
+        print(solver.statistics())
         
         if solver.check() == sat:
             model = solver.model()
@@ -95,7 +95,7 @@ def logistic_regression(learning_rate=0.01, max_iter=100, tol=1e-4):
 
         end_time = time.time()
         # print(f"Time for iteration {iteration}: {end_time - start_time:.6f} seconds")
-        with open("TimeLog.txt", "a") as log_file:
+        with open("TimeLogs/TimeLog_InterceptDiff.txt", "a") as log_file:
             log_file.write(f"Iteration {iteration}: {end_time - start_time:.6f} seconds\n")
 
 
@@ -103,7 +103,7 @@ def logistic_regression(learning_rate=0.01, max_iter=100, tol=1e-4):
     
     # solver.add(intercept!= intercept_b)
     
-    # solver.add(intercept[idx - 1] != intercept_b[idx_b - 1])
+    solver.add(intercept[idx - 1] != intercept_b[idx_b - 1])
     # print(solver.assertions())
     if solver.check() == sat:
         model = solver.model()
@@ -118,4 +118,4 @@ def logistic_regression(learning_rate=0.01, max_iter=100, tol=1e-4):
     else:
         print("Unsat")
 
-logistic_regression(learning_rate=0.1, max_iter=3, tol=1e-4)
+logistic_regression(learning_rate=0.1, max_iter=100, tol=1e-4)
