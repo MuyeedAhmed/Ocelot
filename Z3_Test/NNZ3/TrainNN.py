@@ -18,7 +18,7 @@ class TrainNN:
         X = scaler.fit_transform(X)
         # X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
 
-        nn = NN(input_size=X.shape[1], hidden_size1=2, hidden_size2=3, output_size=3, learning_rate=0.1)
+        nn = NN(input_size=X.shape[1], hidden_size1=3, hidden_size2=3, output_size=1, learning_rate=0.1)
         
         # nn.train(X_train, y_train, epochs=1000)
         nn.train(X, y, epochs=1000)
