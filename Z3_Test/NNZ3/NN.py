@@ -15,7 +15,7 @@ def sigmoid_derivative(x):
 class NN:
     def __init__(self, input_size, hidden_size1, hidden_size2, output_size, learning_rate=0.01):
         self.learning_rate = learning_rate
-        
+        np.random.seed(0)
         self.W1 = np.random.randn(input_size, hidden_size1) * 0.01
         self.b1 = np.zeros((1, hidden_size1))
         self.W2 = np.random.randn(hidden_size1, hidden_size2) * 0.01
