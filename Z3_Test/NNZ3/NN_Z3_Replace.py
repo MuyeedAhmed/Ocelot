@@ -102,7 +102,7 @@ for n_sample in range(10, 500, 10):
     else:
         print("No solution found.-------")
     # solver.pop()
-
-    print("Runtime", time.time()-time0)
+    runtime = time.time()-time0
+    print("Runtime", runtime)
     write_to_file(f"Runtime: {runtime}\n")
 
