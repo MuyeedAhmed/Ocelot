@@ -1,4 +1,6 @@
 import numpy as np
+from sklearn.preprocessing import StandardScaler
+
 
 def relu(x):
     return np.maximum(0, x)
@@ -26,12 +28,13 @@ class NN:
     def forward(self, X):
         self.Z1 = X @ self.W1 + self.b1
         self.A1 = relu(self.Z1)
-        
+
         self.Z2 = self.A1 @ self.W2 + self.b2
         self.A2 = relu(self.Z2)
         
         self.Z3 = self.A2 @ self.W3 + self.b3
         self.A3 = sigmoid(self.Z3)
+
         return self.A3
     
     def backward(self, X, y, output):
@@ -70,3 +73,31 @@ class NN:
     def predict(self, X):
         return (self.forward(X) >= 0.5).astype(int)
 
+class RunNN:
+    def __init__(self, X, y, hs1=2, hs2=1, out_size=1, lr = 0.1, epoch=1000):
+        self.X = X
+        self.y = y
+        self.hs1 = hs1
+        self.hs2 = hs2
+        self.out_size = out_size
+        self.lr = lr
+        self.epoch = epoch
+
+    def TrainReturnWeights(self):
+        scaler = StandardScaler()
+        self.X = scaler.fit_transform(self.X)
+
+        nn = NN(input_size=self.X.shape[1], hidden_size1=self.hs1, hidden_size2=self.hs2, output_size=self.out_size, learning_rate=self.lr)
+        nn.train(self.X, self.y, epochs=self.epoch)
+
+        predictions = nn.predict(self.X)
+        incorrect_indices = np.where(predictions.flatten() != self.y.flatten())[0]
+        correct_indices = np.where(predictions.flatten() == self.y.flatten())[0]
+
+        X_wrong = self.X[incorrect_indices]
+        y_wrong = self.y[incorrect_indices]
+
+        X_filtered = self.X[correct_indices]
+        y_filtered = self.y[correct_indices]
+        
+        return nn, predictions, X_filtered, y_filtered, X_wrong, y_wrong

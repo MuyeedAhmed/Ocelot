@@ -1,43 +1,9 @@
+from NN.Network import NN, RunNN
 from z3 import *
 import numpy as np
 from sklearn.datasets import load_breast_cancer
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
-from NN import NN
-
-6: 19329
-
-class TrainNN:
-    def __init__(self):
-        self.data = load_breast_cancer()
-        
-    def ReturnWeights(self):
-        X = self.data.data[:10]
-        # print(len(X[0]))
-        y = self.data.target.reshape(-1, 1)[:10]
-        # print(len(self.data.data[:10]))
-
-        scaler = StandardScaler()
-        X = scaler.fit_transform(X)
-        # X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
-
-        nn = NN(input_size=X.shape[1], hidden_size1=2, hidden_size2=1, output_size=1, learning_rate=0.1)
-        
-        # nn.train(X_train, y_train, epochs=1000)
-        nn.train(X, y, epochs=1000)
-
-        # predictions = nn.predict(X_test)
-        predictions = nn.predict(X)
-        incorrect_indices = np.where(predictions.flatten() != y.flatten())[0]
-        correct_indices = np.where(predictions.flatten() == y.flatten())[0]
-
-        X_wrong = X[incorrect_indices]
-        y_wrong = y[incorrect_indices]
-
-        X_filtered = X[correct_indices]
-        y_filtered = y[correct_indices]
-        
-        return X_filtered, y_filtered, X_wrong, y_wrong, nn
 
 
 def relu(x):
@@ -46,7 +12,8 @@ def relu(x):
 def sigmoid_approx(x):
     return x / (1 + Abs(x))
 
-def forward_pass_with_constraints(X, y, W1, b1, W2, b2, solver):
+
+def forward_pass_with_constraints(X, y, W1, b1, W2, b2, W3, b3, solver):
     l1_size = len(W1[0])
     l2_size = len(W2[0])
     # print("l1_size, l2_size", l1_size, l2_size, len(W1), len(W2))
@@ -67,7 +34,7 @@ def forward_pass_with_constraints(X, y, W1, b1, W2, b2, solver):
         # Z1 = [Real(f'Z1_{row_idx}_{j}') for j in range(l1_size)]
         Z1 = [
             sum([
-                RealVal(float(X_row[i])) * NewW1[i][j]  # Ensure X_row[i] is converted properly
+                RealVal(float(X_row[i])) * W1[i][j]
                 for i in range(len(X_row))
             ]) + RealVal(float(b1[0, j]))
             for j in range(len(W1[0]))
@@ -77,34 +44,54 @@ def forward_pass_with_constraints(X, y, W1, b1, W2, b2, solver):
         A1 = [relu(Z1[j]) for j in range(len(Z1))]
         Z2 = [
             sum([
-                A1[i] * NewW2[i][j]  # Use A1 after ensuring it's assigned
+                A1[i] * W2[i][j] 
                 for i in range(len(A1))
-            ]) + RealVal(float(b2[0, j]))  # Corrected indexing for b2
+            ]) + RealVal(float(b2[0, j])) 
             for j in range(len(W2[0]))
         ]
         # Z2 = [sum(A1[i] * NewW2[i][j] for i in range(len(A1))) + b2[j] for j in range(l2_size)]
         A2 = [relu(Z2[j]) for j in range(len(Z2))]
 
-        Z3 = sum(A2)
-        y_prob = sigmoid_approx(Z3)
+        Z3 = [
+            sum([
+                A2[i] * W3[i][j] 
+                for i in range(len(A2))
+            ]) + RealVal(float(b3[0, j]))
+            for j in range(len(W3[0])) 
+        ]
+        A3 = [sigmoid_approx(Z3[j]) for j in range(len(Z3))]  
+        y_predict[row_idx] = If(A3[0] >= 0.5, 1, 0)
+
+        # A3 = [Real(f'A3_{i}') for i in range(len(Z3))]
         
-        y_predict[row_idx] = If(y_prob >= 0.5, 1, 0)
-        if row_idx == 9:
-            # print("yes")
-            solver.add(y_predict[row_idx] != y_row[0])
-        else:
-            solver.add(y_predict[row_idx] == y_row[0])
+        # for j in range(len(Z3)):
+        #     solver.add(A3[j] == 1 / (1 + 2.71828**(-Z3[j])))
+        # y_predict[row_idx] = If(A3[0] >= 0.5, 1, 0)
+
+        # Z3 = sum(A2)
+        # y_prob = sigmoid_approx(Z3)
+        
+        # y_predict[row_idx] = If(y_prob >= 0.5, 1, 0)
+        # if row_idx == 9:
+        #     # print("yes")
+        #     solver.add(y_predict[row_idx] != y_row[0])
+        # else:
+        solver.add(y_predict[row_idx] == y_row[0])
 
     return W1_offset, W2_offset, y_predict
 
-trn = TrainNN()
-X_filtered, y_filtered, X_wrong, y_wrong, nn = trn.ReturnWeights()
-# print("NN done")
-# print(len(X_filtered), len(X_wrong))
+data = load_breast_cancer()
+X = data.data
+y = data.target.reshape(-1, 1)
+
+trn = RunNN(X, y, hs1=2, hs2=1, out_size=1, lr = 0.1, epoch=1000)
+X_filtered, y_filtered, X_wrong, y_wrong, nn = trn.TrainReturnWeights()
+
+print("NN done", len(X_filtered), len(X_wrong))
+
 solver = Solver()
 
-
-W1_offset, W2_offset, y_predict = forward_pass_with_constraints(X_filtered, y_filtered, nn.W1, nn.b1, nn.W2, nn.b2, solver)
+W1_offset, W2_offset, y_predict = forward_pass_with_constraints(X_filtered, y_filtered, nn.W1, nn.b1, nn.W2, nn.b2, nn.W3, nn.b3, solver)
 
 if solver.check() == sat:
     model = solver.model()
