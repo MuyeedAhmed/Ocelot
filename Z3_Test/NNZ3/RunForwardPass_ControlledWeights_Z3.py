@@ -75,9 +75,13 @@ limitb2 = [[0 for i in range(l2_size)]]
 limitb3 = [[0 for i in range(l3_size)]]
 
 
+f = open("Weights.txt", "w")
+
 for i in range(20):
     print("------------------------------")
+    f.write("------------------------------\n")
     print("Iter", i)
+    f.write(f"Iter {i}\n")
     solver.push()
     if i != 0:
         for i in range(len(nn.W1)):
@@ -105,6 +109,7 @@ for i in range(20):
     if solver.check() == sat:
         model = solver.model()
         print("Solution found:")
+        f.write("Solution found:\n")
         # for i in range(len(W1_offset)):
         #     for j in range(len(W1_offset[0])):
         #         print(f"W1_offset[{i}][{j}] =", model[W1_offset[i][j]])
@@ -116,27 +121,43 @@ for i in range(20):
         #     print("]")
         print("Divide")
         print("W1")
+        f.write("W1\n")
         for i in range(len(W1_offset)):
             print("\t[", end="")
+            f.write("\t[")
             for j in range(len(W1_offset[0])):
-                limitW1[i][j] = model[W1_offset[i][j]].as_fraction()/1.1
-                print(model[W1_offset[i][j]].as_fraction()/nn.W1[i][j], end=", ")
+                limitW1[i][j] = model[W1_offset[i][j]].as_fraction() / 1.1
+                value = model[W1_offset[i][j]].as_fraction() / nn.W1[i][j]
+                print(value, end=", ")
+                f.write(f"{value}, ")
             print("]")
+            f.write("]\n")
+
         print("W2")
+        f.write("W2\n")
         for i in range(len(W2_offset)):
             print("\t[", end="")
+            f.write("\t[")
             for j in range(len(W2_offset[0])):
-                limitW2[i][j] = model[W2_offset[i][j]].as_fraction()/1.1
-                print(model[W2_offset[i][j]].as_fraction()/nn.W2[i][j], end=", ")
+                limitW2[i][j] = model[W2_offset[i][j]].as_fraction() / 1.1
+                value = model[W2_offset[i][j]].as_fraction() / nn.W2[i][j]
+                print(value, end=", ")
+                f.write(f"{value}, ")
             print("]")
+            f.write("]\n")
 
         print("W3")
+        f.write("W3\n")
         for i in range(len(W3_offset)):
             print("\t[", end="")
+            f.write("\t[")
             for j in range(len(W3_offset[0])):
-                limitW3[i][j] = model[W3_offset[i][j]].as_fraction()/1.1
-                print(model[W3_offset[i][j]].as_fraction()/nn.W3[i][j], end=", ")
+                limitW3[i][j] = model[W3_offset[i][j]].as_fraction() / 1.1
+                value = model[W3_offset[i][j]].as_fraction() / nn.W3[i][j]
+                print(value, end=", ")
+                f.write(f"{value}, ")
             print("]")
+            f.write("]\n")
         
         print("b1: [", end='')
         for i in range(l1_size):
@@ -170,5 +191,5 @@ for i in range(20):
         # for i in range(len(W3_offset)):
         #     for j in range(len(W3_offset[0])):
         #         limitW3[i][j] = model[W3_offset[i][j]].as_fraction()*1.5
-
     solver.pop()
+f.close()
