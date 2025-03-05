@@ -45,22 +45,41 @@ Newb2 = [[nn.b2[0, i] + b2_offset[i] for i in range(l2_size)]]
 Newb3 = [[nn.b3[0, i] + b3_offset[i] for i in range(l3_size)]]
 
 y_predict = forward_pass_with_constraints(X_test, y_test, NewW1, Newb1, NewW2, Newb2, NewW3, Newb3, solver)
-# W1_offset, W2_offset, y_predict = forward_pass_with_constraints(X_filtered[:10], y_filtered[:10], nn.W1, nn.b1, nn.W2, nn.b2, nn.W3, nn.b3, solver)
+
+# for row_idx in range(len(X_test)):
+#     if row_idx == 4:
+#         solver.add(y_predict[row_idx] != y_test[row_idx][0])
+#     else:
+#         solver.add(y_predict[row_idx] == y_test[row_idx][0])
+
+''' Flip any one'''
+flip_idx = Int('flip_idx')
+solver.add(flip_idx >= 0, flip_idx < len(X_test))
 
 for row_idx in range(len(X_test)):
-    if row_idx == 9:
-        solver.add(y_predict[row_idx] != y_test[row_idx][0])
-    else:
-        solver.add(y_predict[row_idx] == y_test[row_idx][0])
+    solver.add(
+        If(row_idx == flip_idx, y_predict[row_idx] != y_test[row_idx][0], 
+                              y_predict[row_idx] == y_test[row_idx][0])
+    )
 
+''' Flip any two'''
+# flip_idx1 = Int('flip_idx1')
+# flip_idx2 = Int('flip_idx2')
+
+# solver.add(flip_idx1 >= 0, flip_idx1 < len(X_test))
+# solver.add(flip_idx2 >= 0, flip_idx2 < len(X_test))
+# solver.add(flip_idx1 != flip_idx2)
+
+# for row_idx in range(len(X_test)):
+#     solver.add(
+#         If(Or(row_idx == flip_idx1, row_idx == flip_idx2), 
+#            y_predict[row_idx] != y_test[row_idx][0],
+#            y_predict[row_idx] == y_test[row_idx][0])
+#     )
 
 if solver.check() == sat:
     model = solver.model()
     print("Solution found:")
-    # for i in range(len(W1_offset)):
-    #     for j in range(len(W1_offset[0])):
-    #         print(f"W1_offset[{i}][{j}] =", model[W1_offset[i][j]])
-
     # for i in range(len(W2_offset)):
     #     print("[", end="")
     #     for j in range(len(W2_offset[0])):
@@ -71,14 +90,12 @@ if solver.check() == sat:
     for i in range(len(W1_offset)):
         print("\t[", end="")
         for j in range(len(W1_offset[0])):
-            # print(model[W1_offset[i][j]]/nn.W1[i][j], end=", ")
             print(model[W1_offset[i][j]].as_fraction()/nn.W1[i][j], end=", ")
         print("]")
     print("W2")
     for i in range(len(W2_offset)):
         print("\t[", end="")
         for j in range(len(W2_offset[0])):
-            # print(model[W2_offset[i][j]]/nn.W2[i][j], end=", ")
             print(model[W2_offset[i][j]].as_fraction()/nn.W2[i][j], end=", ")
         print("]")
 
@@ -86,10 +103,8 @@ if solver.check() == sat:
     for i in range(len(W3_offset)):
         print("\t[", end="")
         for j in range(len(W3_offset[0])):
-            # print(model[W3_offset[i][j]]/nn.W3[i][j], end=", ")
             print(model[W3_offset[i][j]].as_fraction()/nn.W3[i][j], end=", ")
         print("]")
-    
     
     print("y pred: [", end="")
     for i in range(10):
