@@ -12,7 +12,8 @@ import pandas as pd
 # X = (X - np.min(X)) / (np.max(X) - np.min(X))
 # y = data.target.reshape(-1, 1)
 
-df = pd.read_csv("/Users/muyeedahmed/Desktop/Gitcode/AD_Attack/Dataset/appendicitis.csv")
+# df = pd.read_csv("/Users/muyeedahmed/Desktop/Gitcode/AD_Attack/Dataset/appendicitis.csv")
+df = pd.read_csv("Dataset/appendicitis.csv")
 X = df.iloc[:, :-1].to_numpy()
 y = df.iloc[:, -1].to_numpy().reshape(-1, 1)
 
