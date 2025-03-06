@@ -40,7 +40,7 @@ def forward_pass_with_constraints(X, y, W1, b1, W2, b2, W3, b3, solver):
             for j in range(len(W3[0])) 
         ]
         
-        # A3 = [sigmoid_approx(Z3[j]) for j in range(len(Z3))]  
+        # A3 = [sigmoid_approx(Z3[j]) for j in range(len(Z3))]
         solver.add(y_predict[row_idx] == If(Z3[0] >= 0.5, 1, 0))
 
         # A3 = [Real(f'A3_{i}') for i in range(len(Z3))]

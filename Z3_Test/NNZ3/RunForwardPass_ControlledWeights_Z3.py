@@ -5,6 +5,8 @@ import numpy as np
 from sklearn.datasets import load_breast_cancer
 from sklearn.datasets import load_iris
 import pandas as pd
+import pandas as pd
+from sklearn.preprocessing import StandardScaler
 
 # data = load_iris()
 # data = load_breast_cancer()
@@ -15,14 +17,33 @@ import pandas as pd
 # df = pd.read_csv("/Users/muyeedahmed/Desktop/Gitcode/AD_Attack/Dataset/appendicitis.csv")
 df = pd.read_csv("Dataset/appendicitis.csv")
 X = df.iloc[:, :-1].to_numpy()
+scaler = StandardScaler()
+X = scaler.fit_transform(X)
 y = df.iloc[:, -1].to_numpy().reshape(-1, 1)
 
 trn = RunNN(X, y, hs1=3, hs2=2, out_size=1, lr = 0.1, epoch=10000)
-nn, predictions, X_filtered, y_filtered, X_wrong, y_wrong = trn.TrainReturnWeights()
-print("NN done", len(X_filtered), len(X_wrong))
+nn, predictions = trn.TrainReturnWeights()
+# print("NN done", len(X_filtered), len(X_wrong))
+
+print("W1")
+print(nn.W1)
+print("W2")
+print(nn.W2)
+print("W3")
+print(nn.W3)
+print("b1")
+print(nn.b1)
+print("b2")
+print(nn.b2)
+print("b3")
+print(nn.b3)
+
 
 X_test = X[15:20]
 y_test = predictions[15:20]
+# print("Y true", y[15:20].reshape(1, -1))
+# print("Y pred", y_test.reshape(1, -1))
+# print("Y pred again", nn.predict(X_test).reshape(1, -1))
 
 solver = Solver()
 
@@ -60,19 +81,12 @@ for row_idx in range(len(X_test)):
     )
 
 
-NewW1 = [[nn.W1[i][j] + W1_offset[i][j] for j in range(l1_size)] for i in range(len(nn.W1))]
-NewW2 = [[nn.W2[i][j] + W2_offset[i][j] for j in range(l2_size)] for i in range(len(nn.W2))]
-NewW3 = [[nn.W3[i][j] + W3_offset[i][j] for j in range(l3_size)] for i in range(len(nn.W3))]
-Newb1 = [[nn.b1[0, i] + b1_offset[i] for i in range(l1_size)]]
-Newb2 = [[nn.b2[0, i] + b2_offset[i] for i in range(l2_size)]]
-Newb3 = [[nn.b3[0, i] + b3_offset[i] for i in range(l3_size)]]
-
 limitW1 = [[0 for j in range(l1_size)] for i in range(len(nn.W1))]
 limitW2 = [[0 for j in range(l2_size)] for i in range(len(nn.W2))]
 limitW3 = [[0 for j in range(l3_size)] for i in range(len(nn.W3))]
-limitb1 = [[0 for i in range(l1_size)]]
-limitb2 = [[0 for i in range(l2_size)]]
-limitb3 = [[0 for i in range(l3_size)]]
+limitb1 = [0 for i in range(l1_size)]
+limitb2 = [0 for i in range(l2_size)]
+limitb3 = [0 for i in range(l3_size)]
 
 
 f = open("Weights.txt", "w")
@@ -105,6 +119,25 @@ for i in range(20):
                     solver.add(And(W3_offset[i][j] == 0))
                     continue
                 solver.add(And(W3_offset[i][j] > -bound, W3_offset[i][j] < bound))
+        ''' bias '''
+        for i in range(l1_size):
+            bound = abs(limitb1[i])
+            if bound == 0:
+                solver.add(And(b1_offset[i] == 0))
+                continue
+            solver.add(And(b1_offset[i] > -bound, b1_offset[i] < bound))
+        for i in range(l2_size):
+            bound = abs(limitb2[i])
+            if bound == 0:
+                solver.add(And(b2_offset[i] == 0))
+                continue
+            solver.add(And(b2_offset[i] > -bound, b2_offset[i] < bound))
+        for i in range(l3_size):
+            bound = abs(limitb3[i])
+            if bound == 0:
+                solver.add(And(b3_offset[i] == 0))
+                continue
+            solver.add(And(b3_offset[i] > -bound, b3_offset[i] < bound))
 
     if solver.check() == sat:
         model = solver.model()
@@ -126,9 +159,10 @@ for i in range(20):
             print("\t[", end="")
             f.write("\t[")
             for j in range(len(W1_offset[0])):
-                limitW1[i][j] = model[W1_offset[i][j]].as_fraction() / 1.1
+                limitW1[i][j] = model[W1_offset[i][j]].as_fraction() / 4
                 value = model[W1_offset[i][j]].as_fraction() / nn.W1[i][j]
-                print(value, end=", ")
+                print(model[W1_offset[i][j]].as_fraction() + nn.W1[i][j], end=", ")
+                # print(value, end=", ")
                 f.write(f"{value}, ")
             print("]")
             f.write("]\n")
@@ -139,9 +173,10 @@ for i in range(20):
             print("\t[", end="")
             f.write("\t[")
             for j in range(len(W2_offset[0])):
-                limitW2[i][j] = model[W2_offset[i][j]].as_fraction() / 1.1
+                limitW2[i][j] = model[W2_offset[i][j]].as_fraction() / 4
                 value = model[W2_offset[i][j]].as_fraction() / nn.W2[i][j]
-                print(value, end=", ")
+                print(model[W2_offset[i][j]].as_fraction() + nn.W2[i][j], end=", ")
+                # print(value, end=", ")
                 f.write(f"{value}, ")
             print("]")
             f.write("]\n")
@@ -152,27 +187,31 @@ for i in range(20):
             print("\t[", end="")
             f.write("\t[")
             for j in range(len(W3_offset[0])):
-                limitW3[i][j] = model[W3_offset[i][j]].as_fraction() / 1.1
+                limitW3[i][j] = model[W3_offset[i][j]].as_fraction() / 4
                 value = model[W3_offset[i][j]].as_fraction() / nn.W3[i][j]
-                print(value, end=", ")
+                print(model[W3_offset[i][j]].as_fraction() + nn.W3[i][j], end=", ")
+                # print(value, end=", ")
                 f.write(f"{value}, ")
             print("]")
             f.write("]\n")
         
         print("b1: [", end='')
         for i in range(l1_size):
-            # limitW3[i][j] = model[W3_offset[i][j]].as_fraction()/2
-            print(model[b1_offset[i]].as_fraction()/nn.b1[0, i], end=", ")
+            limitb1[i] = model[b1_offset[i]].as_fraction()/2
+            print(model[b1_offset[i]].as_fraction()+nn.b1[0, i], end=", ")
+            # print(model[b1_offset[i]].as_fraction()/nn.b1[0, i], end=", ")
         print("]")
         print("b2: [", end='')
         for i in range(l2_size):
-            # limitW3[i][j] = model[W3_offset[i][j]].as_fraction()/2
-            print(model[b2_offset[i]].as_fraction()/nn.b2[0, i], end=", ")
+            limitb2[i] = model[b2_offset[i]].as_fraction()/2
+            print(model[b2_offset[i]].as_fraction()+nn.b2[0, i], end=", ")
+            # print(model[b2_offset[i]].as_fraction()/nn.b2[0, i], end=", ")
         print("]")
         print("b3: [", end='')
         for i in range(l3_size):
-            # limitW3[i][j] = model[W3_offset[i][j]].as_fraction()/2
-            print(model[b3_offset[i]].as_fraction()/nn.b3[0, i], end=", ")
+            limitb3[i] = model[b3_offset[i]].as_fraction()/2
+            print(model[b3_offset[i]].as_fraction()+nn.b3[0, i], end=", ")
+            # print(model[b3_offset[i]].as_fraction()/nn.b3[0, i], end=", ")
         print("]")
         
         print("y pred: [", end="")
