@@ -5,7 +5,6 @@ import numpy as np
 from sklearn.datasets import load_breast_cancer
 from sklearn.datasets import load_iris
 import pandas as pd
-import pandas as pd
 from sklearn.preprocessing import StandardScaler
 
 # data = load_iris()
