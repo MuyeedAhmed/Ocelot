@@ -88,9 +88,7 @@ class RunNN:
         nn.train(self.X, self.y, epochs=self.epoch)
 
         predictions = nn.predict(self.X)
-        print(predictions.reshape(1, -1))
-        predictions = nn.predict(self.X)
-        print(predictions.reshape(1, -1))
+        # print("NN Pred", predictions.reshape(1, -1))
 
         # incorrect_indices = np.where(predictions.flatten() != self.y.flatten())[0]
         # correct_indices = np.where(predictions.flatten() == self.y.flatten())[0]
