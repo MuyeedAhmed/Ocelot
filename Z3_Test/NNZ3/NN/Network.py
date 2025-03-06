@@ -84,20 +84,22 @@ class RunNN:
         self.epoch = epoch
 
     def TrainReturnWeights(self):
-        scaler = StandardScaler()
-        self.X = scaler.fit_transform(self.X)
-
         nn = NN(input_size=self.X.shape[1], hidden_size1=self.hs1, hidden_size2=self.hs2, output_size=self.out_size, learning_rate=self.lr)
         nn.train(self.X, self.y, epochs=self.epoch)
 
         predictions = nn.predict(self.X)
-        incorrect_indices = np.where(predictions.flatten() != self.y.flatten())[0]
-        correct_indices = np.where(predictions.flatten() == self.y.flatten())[0]
+        print(predictions.reshape(1, -1))
+        predictions = nn.predict(self.X)
+        print(predictions.reshape(1, -1))
 
-        X_wrong = self.X[incorrect_indices]
-        y_wrong = self.y[incorrect_indices]
+        # incorrect_indices = np.where(predictions.flatten() != self.y.flatten())[0]
+        # correct_indices = np.where(predictions.flatten() == self.y.flatten())[0]
 
-        X_filtered = self.X[correct_indices]
-        y_filtered = self.y[correct_indices]
+        # X_wrong = self.X[incorrect_indices]
+        # y_wrong = self.y[incorrect_indices]
+
+        # X_filtered = self.X[correct_indices]
+        # y_filtered = self.y[correct_indices]
         
-        return nn, predictions, X_filtered, y_filtered, X_wrong, y_wrong
+        # return nn, predictions, X_filtered, y_filtered, X_wrong, y_wrong
+        return nn, predictions
