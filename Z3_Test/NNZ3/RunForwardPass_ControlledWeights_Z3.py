@@ -38,9 +38,9 @@ print("b3")
 print(nn.b3)
 
 
-X_test = X[15:20]
-y_test = predictions[15:20]
-# print("Y true", y[15:20].reshape(1, -1))
+X_test = X[10:20]
+y_test = predictions[10:20]
+# print("Y true", y[10:20].reshape(1, -1))
 # print("Y pred", y_test.reshape(1, -1))
 # print("Y pred again", nn.predict(X_test).reshape(1, -1))
 
@@ -217,7 +217,7 @@ for i in range(20):
         for i in range(len(y_test)):
             print(model.eval(y_predict[i]), end=" ")
         print("]")
-        print("y true:", predictions[15:20].reshape(1,-1)[0]) 
+        print("y true:", predictions[10:20].reshape(1,-1)[0]) 
     else:
         print("No solution found.")
         # for i in range(len(W1_offset)):

@@ -147,7 +147,7 @@ X = scaler.fit_transform(X)
 y = df.iloc[:, -1].to_numpy().reshape(-1, 1)
 X_test = X[15:20]
 y_test = y[15:20]
-print(y_test.reshape(1, -1))
+# print(y_test.reshape(1, -1))
 
 nn_before = NeuralNetwork_BeforeNoise()
 print(nn_before.predict(X_test).reshape(1, -1))

@@ -5,6 +5,7 @@ import numpy as np
 from sklearn.datasets import load_breast_cancer
 from sklearn.datasets import load_iris
 import pandas as pd
+from sklearn.preprocessing import StandardScaler
 
 # data = load_iris()
 # data = load_breast_cancer()
@@ -14,15 +15,17 @@ import pandas as pd
 
 df = pd.read_csv("/Users/muyeedahmed/Desktop/Gitcode/AD_Attack/Dataset/appendicitis.csv")
 X = df.iloc[:, :-1].to_numpy()
+scaler = StandardScaler()
+X = scaler.fit_transform(X)
 y = df.iloc[:, -1].to_numpy().reshape(-1, 1)
 
 trn = RunNN(X, y, hs1=3, hs2=2, out_size=1, lr = 0.1, epoch=10000)
-nn, predictions, X_filtered, y_filtered, X_wrong, y_wrong = trn.TrainReturnWeights()
+nn, predictions = trn.TrainReturnWeights()
 # print(predictions.reshape(1, -1))
-print("NN done", len(X_filtered), len(X_wrong))
+# print("NN done", len(X_filtered), len(X_wrong))
 
-X_test = X[10:20]
-y_test = predictions[10:20]
+X_test = X[15:20]
+y_test = predictions[15:20]
 
 solver = Solver()
 
@@ -44,7 +47,13 @@ Newb1 = [[nn.b1[0, i] + b1_offset[i] for i in range(l1_size)]]
 Newb2 = [[nn.b2[0, i] + b2_offset[i] for i in range(l2_size)]]
 Newb3 = [[nn.b3[0, i] + b3_offset[i] for i in range(l3_size)]]
 
-y_predict = forward_pass_with_constraints(X_test, y_test, NewW1, Newb1, NewW2, Newb2, NewW3, Newb3, solver)
+# NewW1 = [[nn.W1[i][j] for j in range(l1_size)] for i in range(len(nn.W1))]
+# NewW2 = [[nn.W2[i][j] for j in range(l2_size)] for i in range(len(nn.W2))]
+# NewW3 = [[nn.W3[i][j] for j in range(l3_size)] for i in range(len(nn.W3))]
+# Newb1 = [[nn.b1[0, i] for i in range(l1_size)]]
+# Newb2 = [[nn.b2[0, i] for i in range(l2_size)]]
+# Newb3 = [[nn.b3[0, i] for i in range(l3_size)]]
+y_predict, Z3 = forward_pass_with_constraints(X_test, y_test, NewW1, Newb1, NewW2, Newb2, NewW3, Newb3, solver)
 
 # for row_idx in range(len(X_test)):
 #     if row_idx == 4:
@@ -80,11 +89,6 @@ for row_idx in range(len(X_test)):
 if solver.check() == sat:
     model = solver.model()
     print("Solution found:")
-    # for i in range(len(W2_offset)):
-    #     print("[", end="")
-    #     for j in range(len(W2_offset[0])):
-    #         print(model[W2_offset[i][j]], end=", ")
-    #     print("]")
     print("Divide")
     print("W1")
     for i in range(len(W1_offset)):
@@ -105,12 +109,16 @@ if solver.check() == sat:
         for j in range(len(W3_offset[0])):
             print(model[W3_offset[i][j]].as_fraction()/nn.W3[i][j], end=", ")
         print("]")
-    
+    print("Z3: [", end="")
+    for i in range(len(y_test)):
+        print(float(model[Z3[i]].as_fraction()), end=" ")
+    print("]")
+
     print("y pred: [", end="")
-    for i in range(10):
+    for i in range(len(y_test)):
         print(model.eval(y_predict[i]), end=" ")
     print("]")
-    print("y true:", predictions[10:20].reshape(1,-1)) 
+    print("y true:", predictions[15:20].reshape(1,-1)) 
 else:
     print("No solution found.")
 
