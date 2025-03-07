@@ -9,6 +9,7 @@ def forward_pass_with_constraints(X, y, W1, b1, W2, b2, W3, b3, solver):
     l2_size = len(W2[0])
 
     y_predict = [Real(f'y_pred_{j}') for j in range(len(y))] 
+    Z3 = [Real(f'Z3_{j}') for j in range(len(y))] 
 
     for row_idx in range(len(X)):
         X_row = X[row_idx]
@@ -31,17 +32,21 @@ def forward_pass_with_constraints(X, y, W1, b1, W2, b2, W3, b3, solver):
             for j in range(len(W2[0]))
         ]
         A2 = [relu(Z2[j]) for j in range(len(Z2))]
-
-        Z3 = [
-            sum([
-                A2[i] * W3[i][j] 
+        
+        solver.add(Z3[row_idx] == sum([
+                A2[i] * W3[i][0] 
                 for i in range(len(A2))
-            ]) + b3[0][j]
-            for j in range(len(W3[0])) 
-        ]
+            ]) + b3[0][0])
+        # Z3 = [
+        #     sum([
+        #         A2[i] * W3[i][j] 
+        #         for i in range(len(A2))
+        #     ]) + b3[0][j]
+        #     for j in range(len(W3[0])) 
+        # ]
         
         # A3 = [sigmoid_approx(Z3[j]) for j in range(len(Z3))]
-        solver.add(y_predict[row_idx] == If(Z3[0] >= 0.5, 1, 0))
+        solver.add(y_predict[row_idx] == If(Z3[row_idx] >= 0, 1, 0))
 
         # A3 = [Real(f'A3_{i}') for i in range(len(Z3))]
         
@@ -56,4 +61,4 @@ def forward_pass_with_constraints(X, y, W1, b1, W2, b2, W3, b3, solver):
         # else:
         # solver.add(y_predict[row_idx] == y_row[0])
 
-    return y_predict
+    return y_predict, Z3
