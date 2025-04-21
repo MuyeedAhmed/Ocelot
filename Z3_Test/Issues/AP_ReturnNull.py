@@ -1,3 +1,9 @@
+"""
+PR: https://github.com/scikit-learn/scikit-learn/pull/22217/files
+
+Version: 1.0.2 to 1.1.0
+"""
+
 from z3 import *
 
 def simulate_affinity_propagation_old(S, E, never_converged):

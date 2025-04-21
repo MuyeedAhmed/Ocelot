@@ -14,6 +14,9 @@ output after this PR:
 [0 0 0 0 0 0 0 0]
 
 https://stats.stackexchange.com/questions/156924/affinity-propagation-sklearn-strange-behavior/323665
+
+Version 1.4.0 to 1.4.1
+
 """
 
 from z3 import *

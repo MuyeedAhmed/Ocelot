@@ -1,5 +1,7 @@
 """
 PR: https://github.com/mhahsler/dbscan/commit/e865cd3766a9a2c0c7220485aeaaf17a59c3c91c
+
+Version: dbscan_0.9-6 to dbscan_0.9-7 
 """
 
 from z3 import *
