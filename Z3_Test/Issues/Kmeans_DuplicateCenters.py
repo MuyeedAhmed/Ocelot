@@ -1,3 +1,10 @@
+"""
+https://cran.r-project.org/src/base/R-2/
+
+Version: 2.0.1 - 2.1.0
+
+"""
+
 from z3 import *
 import numpy as np # type: ignore
 import random
@@ -5,7 +12,7 @@ import random
 
 def kmeans():
     solver = Solver()
-    num_points = 4
+    num_points = 3
     num_features = 1
     num_clusters = 2
     max_iter = 1
@@ -22,7 +29,17 @@ def kmeans():
             options.append(match)
         solver.add(Or(options))
 
-    
+    for j in range(num_clusters):
+        options = []
+        for i in range(num_points):
+            match = And([new_centroids_init[j][f] == data[i][f] for f in range(num_features)])
+            options.append(match)
+        solver.add(Or(options))
+
+    for i in range(num_clusters):
+        for j in range(i + 1, num_clusters):
+            solver.add(Or([new_centroids_init[i][f] != new_centroids_init[j][f] for f in range(num_features)]))
+            
     centroids_1 = [[Real(f'c1_{j}_{f}') for f in range(num_features)] for j in range(num_clusters)]
     centroids_2 = [[Real(f'c2_{j}_{f}') for f in range(num_features)] for j in range(num_clusters)]
 
@@ -60,14 +77,14 @@ def kmeans():
         print("Centroids 2:", result_centroids2)
         dataset = []
         for i in range(num_points):
-            point = [float(model[data[i][j]].as_decimal(10)) for j in range(num_features)] 
+            point = [(model[data[i][j]]) for j in range(num_features)] 
             dataset.append(point)
             print(f"Data point {i}: {point}")
     else:
         print("False.")
     solver.pop()
 
-    
+
     labels1 = [Int(f'label1_{i}') for i in range(num_points)]
     labels2 = [Int(f'label2_{i}') for i in range(num_points)]
 
@@ -94,6 +111,15 @@ def kmeans():
             solver.add(Implies(distance2_c1 > distance2_c2, labels2_new[i] == 0))
             solver.add(Implies(distance2_c1 <= distance2_c2, labels2_new[i] == 1))
             # # solver.add(Implies(distance2_c1 == distance2_c2, labels2_new[i] == labels2[i]))
+
+        solver.push()
+        if solver.check() == sat:
+            model = solver.model()
+            result_labels1 = [model[label].as_long() for label in labels1_new]
+            result_labels2 = [model[label].as_long() for label in labels2_new]
+            print("Cluster labels1:", result_labels1)
+            print("Cluster labels2:", result_labels2)
+        solver.pop()
 
         centroids_1_new = [[Real(f'c1_{j}_{f}_{iter}') for f in range(num_features)] for j in range(num_clusters)]
         centroids_2_new = [[Real(f'c2_{j}_{f}_{iter}') for f in range(num_features)] for j in range(num_clusters)]
@@ -123,15 +149,19 @@ def kmeans():
         dataset = []
         centers = []
         for i in range(num_points):
-            point = [float(model[data[i][j]].as_decimal(10)) for j in range(num_features)] 
+            point = [(model[data[i][j]]) for j in range(num_features)] 
             dataset.append(point)
             print(f"Data point {i}: {point}")
         print("Centers")
         for i in range(num_clusters):
-            center = [float(model[centroids_init[i][j]].as_decimal(10)) for j in range(num_features)]
+            center = [(model[centroids_init[i][j]].as_decimal(10)) for j in range(num_features)]
             centers.append(center)
             print(f"{i}: {point}")
-
+        print("Unique centers")
+        for i in range(num_clusters):
+            center = [(model[new_centroids_init[i][j]]) for j in range(num_features)]
+            centers.append(center)
+            print(f"{i}: {point}")
         # from sklearn.cluster import KMeans
         # kmeans = KMeans(n_clusters=2, init=centers, n_init=1, random_state=42)
         # kmeans.fit(dataset)
