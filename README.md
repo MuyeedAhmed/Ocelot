@@ -1,7 +1,7 @@
 # Ocelot - Determinism and Inconsistency Checker
 
 This repository contains the official implementation of the paper:
-**"Checking Unsupervised Learning for Nondeterminism and Inconsistency via SMT Solving"** (ICSE 2026).
+**[Checking Unsupervised Learning for Nondeterminism and Inconsistency via SMT Solving](https://muyeedahmed.github.io/Papers/icse26ahmed.pdf)** (ICSE 2026).
 
 [![Paper DOI](https://img.shields.io/badge/DOI-10.1145%2F3744916.3787844-blue.svg)](https://doi.org/10.1145/3744916.3787844)
 [![Conference](https://img.shields.io/badge/ICSE-2026-orange.svg)](https://conf.researchr.org/details/icse-2026/icse-2026-research-track/316/Checking-Unsupervised-Learning-for-Nondeterminism-and-Inconsistency-via-SMT-Solving)
@@ -68,7 +68,7 @@ To trace how nondeterminism propagates to program outputs/labels:
 
 ---
 
-## 3. Checking as SMT Satisfiability (Z3 Encodings)
+## Checking as SMT Satisfiability (Z3 Encodings)
 
 Z3 SMT encodings for various unsupervised learning algorithms to verify nondeterminism and inconsistency bugs are implementated in the `Z3_Encodings/` directory.
 
@@ -110,5 +110,5 @@ If you find our research helpful, please cite our paper:
   publisher = {ACM},
   address   = {New York, NY, USA},
   doi       = {10.1145/3744916.3787844},
-  url       = {[https://doi.org/10.1145/3744916.3787844](https://doi.org/10.1145/3744916.3787844)}
+  url       = {https://doi.org/10.1145/3744916.3787844}
 }
