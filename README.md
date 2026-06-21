@@ -11,11 +11,6 @@ This repository contains the official implementation of the paper:
 * **Step 2**: Extracting the Nondeterministic Kernel
 * **Step 3**: Checking as SMT Satisfiability
 
-
-
-### Paper Citation
-Muyeed Ahmed and Iulian Neamtiu. 2026. Checking Unsupervised Learning for Nondeterminism and Inconsistency via SMT Solving. In 2026 IEEE/ACM 48th International Conference on Software Engineering (ICSE ’26), April 12–18, 2026, Rio de Janeiro, Brazil. ACM, New York, NY, USA, 13 pages. https://doi.org/10.1145/3744916.3787844
-
 ---
 
 ## Installation & Setup
