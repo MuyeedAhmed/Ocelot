@@ -28,7 +28,7 @@ n_samples = 10
 n_features = 2 
 k = 2
 # tol=1e-4
-tol = RealVal(0)
+tol = RealVal(1e-4)
 
 X = [[Real(f"x_{i}_{j}") for j in range(n_features)] for i in range(n_samples)]
 
@@ -56,7 +56,7 @@ a = total_shift < tol * avg_var # Initial implementation
 b = total_shift < tol # Edit 1: Sparse matrix support in KMeans. Commit: 5d47ce279042ed0ea9eb33f411b5ec67c40bdde7
 c = total_shift <= tol # Edit 2: Fix bug https://github.com/scikit-learn/scikit-learn/issues/3374 for tol = 0
 
-solver.add(Xor(a, b)) # True
+# solver.add(Xor(a, b)) # True
 solver.add(Xor(b, c)) # True
 
 

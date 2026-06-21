@@ -13,7 +13,7 @@ def Min(values):
     else:
         return If(values[0] < Min(values[1:]), values[0], Min(values[1:]))
 
-def pairwise_knn(X):
+def pairwise_knn():
     s = Solver()
     n_samples = 4
     X = [[Real(f'X_{i}_{j}') for j in range(1)] for i in range(n_samples)]
@@ -114,6 +114,4 @@ def pairwise_knn(X):
     else:
         print("No solution found.")
 
-k = 2 
-
-pairwise_knn(X)
+pairwise_knn()

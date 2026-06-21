@@ -7,7 +7,7 @@ def kmeans():
     solver = Solver()
     
     
-    num_points = 20
+    num_points = 5
     num_features = 3
     num_clusters = 3
     
@@ -38,9 +38,9 @@ def kmeans():
     
     solver.add(Or([labels1[i] != labels2[i] for i in range(num_points)]))
     if solver.check() == sat:
-        print("Constraints:")
-        for constraint in solver.assertions():
-            print(constraint)
+        # print("Constraints:")
+        # for constraint in solver.assertions():
+        #     print(constraint)
         model = solver.model()
         result_labels1 = [model[label].as_long() for label in labels1]
         result_labels2 = [model[label].as_long() for label in labels2]
@@ -48,7 +48,7 @@ def kmeans():
         print("Cluster labels2:", result_labels2)
         
         for i in range(num_points):
-            point = [model[data[i][j]] for j in range(dimension)]
+            point = [model[data[i][j]] for j in range(num_features)]
             print(f"Data point {i}: {point}")
     else:
         print("False.")
