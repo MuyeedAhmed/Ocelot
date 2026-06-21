@@ -1,248 +1,119 @@
-# Ocelot
+# Ocelot - Determinism and Inconsistency Checker
 
-**Steps**
-- Dynamic Analysis: Identifying Nondeterministic (ND) Variables
-- Extracting the Nondeterministic Kernel
-- Checking as SMT Satisfiability
+This repository contains the official implementation of the paper:
+**"Checking Unsupervised Learning for Nondeterminism and Inconsistency via SMT Solving"** (ICSE 2026).
+
+[![Paper DOI](https://img.shields.io/badge/DOI-10.1145%2F3744916.3787844-blue.svg)](https://doi.org/10.1145/3744916.3787844)
+[![Conference](https://img.shields.io/badge/ICSE-2026-orange.svg)](https://conf.researchr.org/details/icse-2026/icse-2026-research-track/316/Checking-Unsupervised-Learning-for-Nondeterminism-and-Inconsistency-via-SMT-Solving)
+
+### Steps
+* **Step 1**: Dynamic Analysis: Identifying Nondeterministic (ND) Variables
+* **Step 2**: Extracting the Nondeterministic Kernel
+* **Step 3**: Checking as SMT Satisfiability
+
+
+
+### Paper Citation
+Muyeed Ahmed and Iulian Neamtiu. 2026. Checking Unsupervised Learning for Nondeterminism and Inconsistency via SMT Solving. In 2026 IEEE/ACM 48th International Conference on Software Engineering (ICSE ’26), April 12–18, 2026, Rio de Janeiro, Brazil. ACM, New York, NY, USA, 13 pages. https://doi.org/10.1145/3744916.3787844
 
 ---
 
-## 1. Dynamic Analysis: Identifying Nondeterministic (ND) Variables
+## Installation & Setup
 
-The purpose of this step is to identify variables in Python algorithms that exhibit nondeterministic behavior across multiple executions. The approach combines AST-level code instrumentation with serialized variable tracing and cross-run comparison.
-
-**Inputs:**  
-- Python source code of the target algorithm  
-- Arbitrary dataset for execution  
-
-**Outputs:**  
-- `trace_run1.pkl`: Serialized variable states from the first execution  
-- `trace_run2.pkl`: Serialized variable states from the second execution  
-- `nd_report.csv`: Table listing deterministic and nondeterministic variables  
-- `diff_log.txt`: Optional log with detailed per-variable value differences  
-
-### 1.1. Initial Instrumentation (Run 1)
-
-In the first run, Ocelot instruments the target algorithm’s source code to capture the state of all relevant variables at runtime.  
-
-#### Steps
-1. **Import and dependency analysis**  
-   - Ocelot parses the target Python module to identify internal dependencies (e.g., imported functions or helper files).  
-   - Each relevant file is queued for instrumentation.
-
-2. **AST traversal and variable detection**  
-   - For each line in the AST, assignment nodes (`Assign`, `AugAssign`, etc.) are identified.   
-   - Every assigned variable is marked as a *trace target*.
-
-3. **Instrumentation insertion**  
-   - Immediately after each assignment, Ocelot injects a function call:
-     ```python
-     _store_variable(var_name, 'var_name', line_number)
-     ```
-   - This ensures the value, variable name, and line number are captured right after every assignment.
-
-4. **Helper function injection**  
-   - At the top of each instrumented file, Ocelot inserts:
-     ```python
-     def _store_variable(var, var_name, line_no):
-         with open(output_path, 'ab') as f:
-             pickle.dump((var_name, line_no, var), f)
-     ```
-   - The function serializes variable data into a binary log using Python’s Pickle library, ensuring complex data types (NumPy arrays, dicts, lists, etc.) are preserved.
-
-5. **Execution and logging**  
-   - The instrumented program is executed once.  
-   - All variable traces are collected into an output directory (one file per module or context).
-
-### 1.2. Comparison Phase (Run 2)
-
-In the second run, Ocelot reuses the AST-modification framework but replaces the store calls with comparison calls.
-
-#### Steps
-1. **Re-instrumentation**
-   - All `_store_variable` calls are replaced with `_compare_to_previous` calls:
-     ```python
-     _compare_to_previous(var_name, 'var_name', line_number)
-     ```
-   - The new function retrieves the previously stored variable value from Run 1.
-
-2. **Comparison logic**
-   - **Primitive data types** (int, float, str, bool) are compared directly.  
-   - **Compound structures** (NumPy arrays, lists, dicts, tuples) are compared recursively:
-     - Arrays → element-wise equality.  
-     - Dictionaries → key-by-key recursive comparison.  
-     - Nested containers → recursive descent to check all elements.
-
-3. **Helper function**
-   ```python
-   def _compare_to_previous(var, var_name, line_no):
-       with open(previous_trace_path, 'rb') as f:
-           prev_values = pickle.load(f)
-       old_value = find_entry(prev_values, var_name, line_no)
-       if not deep_equal(var, old_value):
-           log_nd_variable(var_name, line_no)
-   ```
-
-4. **Deep equality function**
-   - `deep_equal(a, b)` handles:
-     - Element-wise NumPy comparison  
-     - Recursive dict/list/tuple comparisons  
-     - Type mismatches and missing keys
-
-5. **Logging ND results**
-   - Each mismatch is logged in a structured CSV or text file:
-     ```
-     variable_name, file_name, line_number, deterministic_flag
-     ```
-   - Example:
-     ```
-     S, _affinity_propagation.py, 81, False
-     random_state, _affinity_propagation.py, 512, False
-     preference, _affinity_propagation.py, 510, True
-     ```
-
-### 1.3. Over-Approximation and Filtering
-
-The dynamic phase captures **all** variables that differ between runs — including:
-- Variables that introduce true nondeterminism (e.g., random seeds, uninitialized states).  
-- Variables that change as side effects of those nondeterministic sources.
-
-To isolate the true ND sources, Ocelot passes this log to a **taint analysis** module.  
-This phase prunes variables that do not affect the algorithm’s final output (e.g., clustering labels).
-
-### 1.4. Output Artifacts
-
-After both runs, the following artifacts are generated:
-
-| File | Description |
-|------|--------------|
-| `trace_run1.pkl` | Serialized variable states for Run 1 |
-| `trace_run2.pkl` | Serialized variable states for Run 2 |
-| `nd_report.csv` | Summary table of deterministic vs nondeterministic variables |
-| `diff_log.txt` | Optional detailed log of variable differences |
-
-### Example Instrumented Code
-
-**Before instrumentation:**
-```python
-S += (np.finfo(S.dtype).eps * S + np.finfo(S.dtype).tiny * 100) * random_state.standard_normal(size=(n, n))
+### Local Setup
+Install the dependencies:
+```bash
+pip install -r requirements.txt
 ```
 
-**After Run 1 instrumentation:**
-```python
-S += (np.finfo(S.dtype).eps * S + np.finfo(S.dtype).tiny * 100) * random_state.standard_normal(size=(n, n))
-_store_variable(S, 'S', 81)
-```
-
-**After Run 2 instrumentation:**
-```python
-S += (np.finfo(S.dtype).eps * S + np.finfo(S.dtype).tiny * 100) * random_state.standard_normal(size=(n, n))
-_compare_to_previous(S, 'S', 81)
+### Docker Setup
+Build the Docker image:
+```bash
+docker build -t var-determinism-checker .
 ```
 
 ---
 
+## Running Step 1 & 2
 
-## 2. Nondeterministic Kernel Extraction Process
+### Dynamic Analysis: Identifying Nondeterministic (ND) Variables
 
-The process integrates dynamic results (ND variables) with static taint analysis using **Pysa**, Meta’s open-source taint analyzer for Python to isolate the *nondeterministic kernel*—the minimal subset of code responsible for propagating nondeterminism from input variables to the final algorithm outputs.
+This step runs the target Python algorithm twice under the same inputs, tracking variables dynamically via AST-level instrumentation to detect variables that yield different values across runs.
 
-**Inputs:**  
-- List of ND variables (from dynamic analysis phase)  
-- Target Python source code  
+### Extracting the Nondeterministic Kernel
 
-**Outputs:**  
-- Annotated source code showing ND propagation paths  
-- Taint dependency graph (`taint-output.json`)  
-- Function call graph (`call-graph.json`)  
-- Extracted nondeterministic kernel summary (`nd_kernel_report.json`)
+This step isolates the Nondeterministic Kernel, i.e., the propagation path from the nondeterministic sources to the final program outputs, using Meta's [PySA](https://pyre-check.org/) static taint analysis engine.
 
-### 2.1. Defining Sources and Sinks
+### Running the Unified Workflow (Recommended)
+You can run both Step 1 and Step 2 in a single unified script ```NDK.py```:
 
-1. **Sources:**  
-   All variables identified as nondeterministic in the previous phase are treated as *taint sources*.  
-   Each ND variable is automatically wrapped with a `# taint: source` comment or lightweight model definition for Pysa.
+```bash
+python3 NDK.py --target <dotted.function.name> --project-dir <project_directory>
+```
 
-2. **Sinks:**  
-   The algorithm’s final outputs—such as `labels_`, `scores_`, or any returned clustering results—are marked as *taint sinks*.  
-   These represent the observable outputs potentially affected by nondeterminism.
+#### Running the Sample Project
+```bash
+python3 NDK.py --target sample_module.target_function --project-dir sample_project
+```
 
-3. **Automatic model generation:**  
-   Ocelot automatically writes a `taint.config` model file for Pysa with entries like:
-   ```text
-   mymodule._affinity_propagation.S: TaintSource[UserControlled]
-   mymodule.fit.labels_: TaintSink[ClusterOutput]
-   ```
-   This configuration ensures taint propagation begins only from known ND variables and terminates at meaningful outputs.
+* **Output Location**: The annotated kernel file is written to `KernelOutput/` (e.g., `KernelOutput/sample_module_ndtrace.py`) with `# ndtrace:` inline comments outlining the propagation path.
+* **Instrumentation**: Temporary instrumentation will be added to the target source code and will be reverted automatically at the end of the run.
+* To run each phases individually, see [src/README.md](file:///Users/muyeedahmed/Desktop/Gitcode/Trace_ND_Source/src/README.md).
 
-
-### 2.2. Running Pysa Analysis
-
-#### Steps
-
-1. **AST and model injection**
-   - Ocelot parses the target codebase and injects inline comments or model annotations for ND variables and outputs.
-   - The modified project is placed into a temporary directory for static analysis.
-
-2. **Pysa execution**
-   - Pysa is invoked as:
-     ```bash
-     pysa analyze --taint-models taint.config --save-results-to taint_results/
-     ```
-   - Pysa builds:
-     - A **call graph** (`call-graph.json`) showing inter-function dependencies.
-     - A **data dependency graph** (`dependency-graph.json`) linking variables and assignments.
-     - A **taint output** file (`taint-output.json`) listing all tainted source-to-sink paths.
-
-3. **Filtering irrelevant dependencies**
-   - Ocelot filters out edges from external or third-party modules (e.g., NumPy, math, sklearn) to focus analysis on the project’s own files.
-   - This avoids noise and ensures the resulting ND kernel represents intrinsic nondeterminism, not library-level randomness.
+### PySA Sink Requirement
+To trace how nondeterminism propagates to program outputs/labels:
+> **Your target output/label variable must be passed to a supported PySA sink function.**
+> 
+> By default, the tool treats `subprocess.getoutput(cmd)` as the Sink. You should temporarily modify your target code to pass the output variable to this call so PySA can trace the flow:
+> ```python
+> # Example: Force the output/label variable to act as a sink
+> subprocess.getoutput(output_label)
+> ```
 
 
-### 2.3. Parsing and Visualizing the Results
+---
 
-#### Steps
-1. **Parse Pysa outputs**
-   - The tool reads JSON outputs to locate all function calls, arguments, and return values involved in taint propagation.
-   - Example entry:
-     ```json
-     {
-       "source": "S",
-       "sink": "labels_",
-       "path": ["update_similarity", "fit", "compute_labels"]
-     }
-     ```
+## 3. Checking as SMT Satisfiability (Z3 Encodings)
 
-2. **Trace reconstruction**
-   - Each propagation path is reconstructed by following edges in the dependency graph.
-   - Direct and indirect function calls (including nested class methods) are included.
+Z3 SMT encodings for various unsupervised learning algorithms to verify nondeterminism and inconsistency bugs are implementated in the `Z3_Encodings/` directory.
 
-3. **Code annotation**
-   - The original source files are augmented with inline comments marking tainted flows:
-     ```python
-     S = update_similarity(X)
-     # TAINT: propagated from ND variable 'S'
-     labels_ = compute_labels(S)
-     # TAINT: nondeterminism reaches output
-     ```
+### NonDeterminism Encodings
+* Affinity Propagation (AP)
+* Isolation Forest (IF)
+* K-Means
 
-4. **ND kernel construction**
-   - The ND kernel is defined as all functions, classes, and statements appearing on at least one taint path from an ND variable to a clustering output.
-   - This kernel is serialized as:
-     ```json
-     {
-       "kernel_functions": ["update_similarity", "compute_labels"],
-       "kernel_lines": [81, 512, 523]
-     }
-     ```
+### Inconsistency Encodings
+* Density-Based Spatial Clustering of Applications with Noise (DBSCAN) 
+* Hierarchical Agglomerative Clustering (HAC)
+* Isolation Forest
+* K-Means
+* Local Outlier Factor (LOF)
+
+### Verified Regression Tests & Issues
+
+* `RegressionTesting_AP_22217.py`: [scikit-learn PR #22217](https://github.com/scikit-learn/scikit-learn/pull/22217/files)
+* `RegressionTesting_AP_28121.py`: [scikit-learn PR #28121](https://github.com/scikit-learn/scikit-learn/pull/28121)
+* `RegressionTesting_Kmeans_5d47.py`: [scikit-learn Commit 94d3bd](https://github.com/scikit-learn/scikit-learn/commit/94d3bd42f863e90fbd7ad3659cee17d8b79d931b)
+* `RegressionTesting_Kmeans_201.py`: [R-2 Source (Version 2.0.1 - 2.1.0)](https://cran.r-project.org/src/base/R-2/)
+* `RegressionTesting_Kmeans_0242.py`: [scikit-learn PR #20200](https://github.com/scikit-learn/scikit-learn/pull/20200/files)
+* `RegressionTesting_LOF_e865c.py`: [dbscan Commit e865cd](https://github.com/mhahsler/dbscan/commit/e865cd3766a9a2c0c7220485aeaaf17a59c3c91c)
 
 
-### 2.4. Output Artifacts
+## Citation
 
-| File | Description |
-|------|--------------|
-| `taint-output.json` | Pysa’s taint propagation results |
-| `call-graph.json` | Function-level call relationships |
-| `dependency-graph.json` | Variable-level dependencies |
-| `nd_kernel_report.json` | Consolidated nondeterministic kernel summary |
-| Annotated `.py` files | Original code marked with `# TAINT:` comments |
+If you find our research helpful, please cite our paper:
+
+```bibtex
+@inproceedings{ahmed2026checking,
+  author    = {Ahmed, Muyeed and Neamtiu, Iulian},
+  title     = {Checking Unsupervised Learning for Nondeterminism and Inconsistency via SMT Solving},
+  booktitle = {Proceedings of the 2026 IEEE/ACM 48th International Conference on Software Engineering},
+  series    = {ICSE '26},
+  year      = {2026},
+  pages     = {13},
+  location  = {Rio de Janeiro, Brazil},
+  publisher = {ACM},
+  address   = {New York, NY, USA},
+  doi       = {10.1145/3744916.3787844},
+  url       = {[https://doi.org/10.1145/3744916.3787844](https://doi.org/10.1145/3744916.3787844)}
+}
