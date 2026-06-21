@@ -116,26 +116,26 @@ def IF(rows):
 
     if solver.check() == sat:
         model = solver.model()
-        print("Constraints:")
-        for constraint in solver.assertions():
-            print(constraint)
-        # X_result = [model[x].as_decimal(3) for x in X]
-        # print("X:", X_result)
+        # print("Constraints:")
+        # for constraint in solver.assertions():
+        #     print(constraint)
+        X_result = [model[x].as_decimal(3) for x in X]
+        print("X:", X_result)
         
-        # thr_result = [model[t].as_decimal(3) for t in thr]
-        # print("thr:", thr_result)          
+        thr_result = [model[t].as_decimal(3) for t in thr]
+        print("thr:", thr_result)          
         
-        # split_thr1_result = [[model[split_thr1[j][i]].as_decimal(3) for i in range(rows)] for j in range(rows-1)]
-        # print(split_thr1_result)
+        split_thr1_result = [[model[split_thr1[j][i]].as_decimal(3) for i in range(rows)] for j in range(rows-1)]
+        print(split_thr1_result)
 
-        # depth_run_1_result = [[model[depth_run_1[j][i]] for i in range(rows)] for j in range(rows-1)]
-        # print(depth_run_1_result)
+        depth_run_1_result = [[model[depth_run_1[j][i]] for i in range(rows)] for j in range(rows-1)]
+        print(depth_run_1_result)
 
-        # inlier_r1_result = [model[a] for a in inlier_r1]
-        # print("inlier_r1:", inlier_r1_result)          
+        inlier_r1_result = [model[a] for a in inlier_r1]
+        print("inlier_r1:", inlier_r1_result)          
         
-        # inlier_r2_result = [model[a] for a in inlier_r2]
-        # print("inlier_r2:", inlier_r2_result)
+        inlier_r2_result = [model[a] for a in inlier_r2]
+        print("inlier_r2:", inlier_r2_result)
     else:
         print("No solution")
 

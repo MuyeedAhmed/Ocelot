@@ -10,11 +10,11 @@ def Min(values):
 def pairwise_knn(X, contamination):
     s = Solver()
     num_points = 4
-    X = [[Real(f'X_{i}_{j}') for j in range(1)] for i in range(num_points)]
+    # X = [[Real(f'X_{i}_{j}') for j in range(1)] for i in range(num_points)]
     for i in range(num_points):
         for j in range(1):
             s.add(And(X[i][j] >= -100, X[i][j] <= 100))
-    # X = [[-1], [2], [100], [3]]
+
     distances = [[Real(f'distance_{i}_{j}') for j in range(num_points)] for i in range(num_points)]
 
     for i in range(num_points):
@@ -87,11 +87,11 @@ def pairwise_knn(X, contamination):
         s.add(If(_nof[i] < threshold, labels_mat[i] == -1, labels_mat[i] == 1))
 
     if s.check() == sat:
-        # print(s.assertions())
         model = s.model()
-        print("Dataset:")
-        X_result = [[model.evaluate(X[i][j]).as_decimal(6) for j in range(1)] for i in range(num_points)]
-        print(X_result)
+        print("Found mismatch when:\n")
+        print("X:")
+        # X_result = [[model.evaluate(X[i][j]).as_decimal(6) for j in range(1)] for i in range(num_points)]
+        # print(X_result)
 
         # distances_result = [[model.evaluate(distances[i][j]).as_decimal(6) for j in range(2)] for i in range(num_points)]
         # print(distances_result)
@@ -123,11 +123,9 @@ def pairwise_knn(X, contamination):
         print(labels_mat_result)
 
     else:
-        print("No solution found.")
+        print("Unsatisfiable")
 
-# Example usage
-X = [[1], [3], [100], [4]]  # 1D data points
-k = 2  # Number of nearest neighbors to find for each point
+X = [[1], [3], [100], [4]]
+k = 2 
 
-# Solve for pairwise k-nearest neighbors
 pairwise_knn(X, 0.1)

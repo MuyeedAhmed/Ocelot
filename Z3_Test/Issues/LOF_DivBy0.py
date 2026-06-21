@@ -1,5 +1,7 @@
 """
 PR: https://github.com/mhahsler/dbscan/commit/e865cd3766a9a2c0c7220485aeaaf17a59c3c91c
+
+Version: dbscan_0.9-6 to dbscan_0.9-7 
 """
 
 from z3 import *
@@ -11,7 +13,7 @@ def Min(values):
     else:
         return If(values[0] < Min(values[1:]), values[0], Min(values[1:]))
 
-def pairwise_knn(X):
+def pairwise_knn():
     s = Solver()
     n_samples = 4
     X = [[Real(f'X_{i}_{j}') for j in range(1)] for i in range(n_samples)]
@@ -112,6 +114,4 @@ def pairwise_knn(X):
     else:
         print("No solution found.")
 
-k = 2 
-
-pairwise_knn(X)
+pairwise_knn()

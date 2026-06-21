@@ -1,6 +1,8 @@
 """
 PR: https://github.com/scikit-learn/scikit-learn/pull/20200/files
 
+Version: 0.24.2 to 1.0.0
+
 """
 
 from z3 import *
